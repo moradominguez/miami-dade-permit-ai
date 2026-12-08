@@ -1,0 +1,5 @@
+Arm,Scope,CV MAE (November),Frozen text setup,Change (November),Folds better,Fold changes,Change (snapshot-matched),Margin,Passes keep rule
+Word + char comments + category (added),All permits,23.77800455782704,23.772848022881863,0.005156534945179203,2,-0.036 +0.054 +0.029 -0.046 +0.025,0.005686997908970426,0.053,False
+Word + char comments + category (added),ALTER permits,32.84716004971344,32.89317505007522,-0.046015000361786206,4,-0.052 +0.133 -0.123 -0.161 -0.027,-0.05058367371874013,0.03964335490895546,True
+Char comments + category (instead of word),All permits,23.77087497382357,23.772848022881863,-0.0019730490582936964,2,-0.055 -0.011 +0.042 +0.000 +0.014,-0.008056841706332918,0.053,False
+Char comments + category (instead of word),ALTER permits,32.840007585211694,32.89317505007522,-0.053167464863521016,4,-0.095 +0.060 -0.101 -0.101 -0.029,-0.05091549350116011,0.03964335490895546,True

@@ -1,0 +1,51 @@
+{
+  "point_model": "RF (tuned)",
+  "lightgbm_params": {
+    "colsample_bytree": 0.724502112384538,
+    "learning_rate": 0.0409293594057058,
+    "min_child_samples": 19,
+    "num_leaves": 223,
+    "reg_lambda": 0.3883330022828307,
+    "subsample": 0.7247803550911194,
+    "n_estimators": 170
+  },
+  "rf_params": {
+    "depth": 21,
+    "max_features": 0.2635591653821217,
+    "leaf": 2
+  },
+  "features_numeric": [
+    "log_value",
+    "value_missing",
+    "log_sqft",
+    "sqft_missing",
+    "log_units",
+    "StructureFloors",
+    "category_count",
+    "text_len",
+    "comments_missing",
+    "has_master_permit",
+    "contractor_mean_log_days",
+    "contractor_log_n_prior",
+    "contractor_new"
+  ],
+  "features_categorical": [
+    "PermitType",
+    "ResidentialCommercial",
+    "ApplicationTypeCode",
+    "ProposedUseCode",
+    "PrimaryCategory",
+    "application_dayofweek"
+  ],
+  "chosen_feature_steps": [
+    "F1 minus application_month"
+  ],
+  "range": "CQR protocol A: 0.1/0.9 LightGBM quantiles, correction from pooled OOF scores of folds 2-5",
+  "range_correction_log": 0.04330765041692608,
+  "labels": "November download, training and evaluation",
+  "seeds": [
+    42,
+    7,
+    2024
+  ]
+}

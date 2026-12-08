@@ -1,0 +1,17 @@
+When,id,quantity,value,unit
+Oct 2026 notebook,HIST.test.oct.rf,"Test MAE, RF depth 25, July file (October run)",18.719,days
+Oct 2026 notebook,HIST.test.oct.group,"Test MAE, group median, July file (October run)",21.568,days
+"Nov 8, 2026 audit",HIST.test.audit.rf.july,"Test MAE, RF depth 25, rebuilt July cut",18.728,days
+"Nov 8, 2026 audit",HIST.test.audit.rf.nov,"Test MAE, RF depth 25 (July-trained), November labels, 16,077 permits",21.868,days
+"Nov 8, 2026 audit",HIST.test.audit.group.nov,"Test MAE, group median (July medians), November labels",25.14,days
+"Nov 8, 2026 audit",HIST.test.audit.rf.208,"Test MAE, RF depth 25, permits issued within 208 days",16.674,days
+"Nov 8, 2026 audit",HIST.test.audit.cov.nov,"80% range coverage on test, November labels",77.832,%
+"Nov 18, 2026 (Part 4, frozen)",P4.test.nov.point,"Part 4 single run (Nov 18, 2026): LightGBM median (point model), November labels (primary)",21.658448096419942,days
+"Nov 18, 2026 (Part 4, frozen)",P4.test.nov.rf_ref,"Part 4 single run (Nov 18, 2026): RF reference, November labels (primary)",21.8586446012454,days
+"Nov 18, 2026 (Part 4, frozen)",P4.test.nov.group,"Part 4 single run (Nov 18, 2026): Group median, November labels (primary)",25.12611183678547,days
+"Nov 18, 2026 (Part 4, frozen)",P4.test.july.point,"Part 4 single run (Nov 18, 2026): LightGBM median (point model), July labels (continuity)",18.579684223613967,days
+"Nov 18, 2026 (Part 4, frozen)",P4.test.july.rf_ref,"Part 4 single run (Nov 18, 2026): RF reference, July labels (continuity)",18.75315570524268,days
+"Nov 18, 2026 (Part 4, frozen)",P4.test.july.group,"Part 4 single run (Nov 18, 2026): Group median, July labels (continuity)",21.56912878787879,days
+"Nov 18, 2026 (Part 4, frozen)",P4.test.208.point,"Part 4 single run (Nov 18, 2026): LightGBM median (point model), Within 208 days (diagnostic)",16.594075375175134,days
+"Nov 18, 2026 (Part 4, frozen)",P4.test.208.rf_ref,"Part 4 single run (Nov 18, 2026): RF reference, Within 208 days (diagnostic)",16.708845271385716,days
+"Nov 18, 2026 (Part 4, frozen)",P4.test.208.group,"Part 4 single run (Nov 18, 2026): Group median, Within 208 days (diagnostic)",19.24918493895033,days

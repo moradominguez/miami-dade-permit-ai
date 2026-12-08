@@ -1,0 +1,22 @@
+{
+ "correction_final_log": 0.026447888437474264,
+ "correction_forward_folds2to4_log": 0.02963549316466252,
+ "part2_correction_without_text_log": 0.04330765041692608,
+ "fold5_forward_coverage_pct": 81.24956851915775,
+ "fold5_forward_median_width_days": 27.176658658660532,
+ "fold5_forward_12type_range_pct": [
+  78.15699658703072,
+  83.7696335078534
+ ],
+ "fold5_raw_coverage_pct": 74.4356230583362,
+ "fold5_late_permits_coverage_pct": 5.172413793103448,
+ "fold5_late_permits_n": 116,
+ "pooled_2to5_12type_range_pct": [
+  77.48716111310164,
+  83.11085316308764
+ ],
+ "rows_with_crossing_among_q10_q50_q90_pct": 2.314821593288335,
+ "rows_q10_above_q90_pct": 0.0014641502803847785,
+ "q50_gate_max_abs_diff_vs_part3": 3.552713678800501e-15,
+ "runtime_min": 2.7
+}

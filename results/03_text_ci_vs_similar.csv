@@ -1,0 +1,129 @@
+Config,Regime,Scope,Gain % vs similar (seed 42),95% CI low,95% CI high
+Ridge | none | Structured only,november,All permits,-3.6765893341037184,-4.851507329286154,-2.5431421876482347
+Ridge | none | Structured only,november,ALTER permits,-2.3244212404624913,-3.571829235778322,-1.2975437165308037
+Ridge | none | Structured only,asof,All permits,-1.383127357152409,-2.646212096611497,-0.11025561870448541
+Ridge | none | Structured only,asof,ALTER permits,-2.5664352915484545,-4.092888635038672,-1.1490482516829226
+Ridge | TF-IDF | Text only: comments,november,All permits,-22.04083656060945,-23.2128942212254,-20.878032086248226
+Ridge | TF-IDF | Text only: comments,november,ALTER permits,-18.640173802002522,-19.95108794892568,-17.363332419731627
+Ridge | TF-IDF | Text only: comments,asof,All permits,-21.29686064716483,-22.726373303391032,-19.912798843142387
+Ridge | TF-IDF | Text only: comments,asof,ALTER permits,-21.254683601867423,-23.130735073472458,-19.34414588301291
+Ridge | TF-IDF | Text only: category descriptions,november,All permits,-4.6206766703481845,-5.452118101118354,-3.702836248995181
+Ridge | TF-IDF | Text only: category descriptions,november,ALTER permits,-1.9810009954593544,-2.834978663902534,-1.1355989503672195
+Ridge | TF-IDF | Text only: category descriptions,asof,All permits,-1.696812883168131,-2.7248110526529907,-0.6114607745090783
+Ridge | TF-IDF | Text only: category descriptions,asof,ALTER permits,-1.263418211517229,-2.53707897596707,0.059909659026839375
+Ridge | TF-IDF | Text only: both texts,november,All permits,-2.2487394784057697,-3.1780172734430105,-1.2533258960734988
+Ridge | TF-IDF | Text only: both texts,november,ALTER permits,-0.3813647512588506,-1.0184456225868683,0.24842112531705582
+Ridge | TF-IDF | Text only: both texts,asof,All permits,-0.07999306106241637,-1.1590126320018415,1.0814973436827675
+Ridge | TF-IDF | Text only: both texts,asof,ALTER permits,-0.21019165129168638,-1.211475440571187,0.7586599132096853
+Ridge | TF-IDF | Structured + comments,november,All permits,-1.5657959993357666,-2.7473067788882393,-0.46050100963469826
+Ridge | TF-IDF | Structured + comments,november,ALTER permits,-0.9692080360914183,-2.356467543246498,0.1895630738030813
+Ridge | TF-IDF | Structured + comments,asof,All permits,0.12780161665375095,-1.1680704245790208,1.4874146585405263
+Ridge | TF-IDF | Structured + comments,asof,ALTER permits,-1.6093332165046723,-3.4055381605454773,-0.04524480570328787
+Ridge | TF-IDF | Structured + category descriptions,november,All permits,-2.922768568149716,-4.1377135867680925,-1.8047370739562525
+Ridge | TF-IDF | Structured + category descriptions,november,ALTER permits,-1.5926232287484343,-2.887634503224222,-0.44582522491255894
+Ridge | TF-IDF | Structured + category descriptions,asof,All permits,-0.5051779675832574,-1.6798657625762334,0.7174902592635629
+Ridge | TF-IDF | Structured + category descriptions,asof,ALTER permits,-1.7096048283012755,-3.200457129815058,-0.26790051769490325
+Ridge | TF-IDF | Structured + both texts,november,All permits,-0.845133486435163,-2.0329999361873803,0.23422085337955023
+Ridge | TF-IDF | Structured + both texts,november,ALTER permits,-0.2712127753262324,-1.6432531374342478,0.8965211811862661
+Ridge | TF-IDF | Structured + both texts,asof,All permits,1.0055107257339235,-0.16996015290920058,2.230516118667216
+Ridge | TF-IDF | Structured + both texts,asof,ALTER permits,-0.6129271216857686,-2.287996370562646,0.8843199417975
+Ridge | Sentence embedding | Text only: comments,november,All permits,-22.39191322683899,-23.57269980913349,-21.224387187027933
+Ridge | Sentence embedding | Text only: comments,november,ALTER permits,-19.34255557899959,-20.484493005078587,-18.15075857527843
+Ridge | Sentence embedding | Text only: comments,asof,All permits,-21.940678759347243,-23.296970343761465,-20.63930169282766
+Ridge | Sentence embedding | Text only: comments,asof,ALTER permits,-22.349737511854855,-23.981371340672993,-20.696026886756137
+Ridge | Sentence embedding | Text only: category descriptions,november,All permits,-5.102388654072076,-5.973459851952588,-4.17624679473302
+Ridge | Sentence embedding | Text only: category descriptions,november,ALTER permits,-2.4725304710368556,-3.2821891335621327,-1.6661724628239971
+Ridge | Sentence embedding | Text only: category descriptions,asof,All permits,-2.43997619390125,-3.4931316811897233,-1.3535541757865
+Ridge | Sentence embedding | Text only: category descriptions,asof,ALTER permits,-1.9770572962495447,-3.3491182027374706,-0.6679389938836063
+Ridge | Sentence embedding | Text only: both texts,november,All permits,-2.942242400759792,-3.824595853220871,-1.991591317069855
+Ridge | Sentence embedding | Text only: both texts,november,ALTER permits,-0.9592308413555464,-1.6997816654291407,-0.16566963856222314
+Ridge | Sentence embedding | Text only: both texts,asof,All permits,-1.1101732204550445,-2.181923446782809,-0.0347441878461991
+Ridge | Sentence embedding | Text only: both texts,asof,ALTER permits,-1.2714393753774655,-2.5097406896650414,0.002726297359070758
+Ridge | Sentence embedding | Structured + comments,november,All permits,-1.5311078651586458,-2.675715426828734,-0.5171468257284857
+Ridge | Sentence embedding | Structured + comments,november,ALTER permits,-0.8449498752732095,-2.039220181345799,0.11729383283528388
+Ridge | Sentence embedding | Structured + comments,asof,All permits,0.19766790386438432,-1.031548526837297,1.4548081032293256
+Ridge | Sentence embedding | Structured + comments,asof,ALTER permits,-1.5109607093656139,-3.026723160091185,-0.10638729954202014
+Ridge | Sentence embedding | Structured + category descriptions,november,All permits,-2.8680771439084825,-4.0397851513885605,-1.7583576410171713
+Ridge | Sentence embedding | Structured + category descriptions,november,ALTER permits,-1.6100358739070517,-2.9242117866542006,-0.47857955320784806
+Ridge | Sentence embedding | Structured + category descriptions,asof,All permits,-0.44971369139466044,-1.6081335110607229,0.7818600203841717
+Ridge | Sentence embedding | Structured + category descriptions,asof,ALTER permits,-1.7336029467520053,-3.294996158175771,-0.2836751628477807
+Ridge | Sentence embedding | Structured + both texts,november,All permits,-0.7822439245202532,-1.9242835469722352,0.25638697297849944
+Ridge | Sentence embedding | Structured + both texts,november,ALTER permits,-0.16820968935396846,-1.3367435487012953,0.8663793350696137
+Ridge | Sentence embedding | Structured + both texts,asof,All permits,1.115490490048843,0.01784782833261714,2.2803388280740946
+Ridge | Sentence embedding | Structured + both texts,asof,ALTER permits,-0.5069135709596355,-1.925878977240577,0.8376500030914955
+Ridge | regex flags | Structured + specified flags,november,All permits,-3.6807690629996594,-4.854068972311142,-2.5604738665932194
+Ridge | regex flags | Structured + specified flags,november,ALTER permits,-2.283447655498877,-3.5127869679160963,-1.263673346566749
+Ridge | regex flags | Structured + specified flags,asof,All permits,-1.401280950541196,-2.6895679631658074,-0.12060990753911288
+Ridge | regex flags | Structured + specified flags,asof,ALTER permits,-2.5566534415836797,-4.075196284218609,-1.1400548197158462
+Ridge | regex flags | Structured + broadened flags,november,All permits,-3.2330446638974952,-4.444338019708033,-2.124424436557604
+Ridge | regex flags | Structured + broadened flags,november,ALTER permits,-2.0712050053698556,-3.226290767273232,-1.0495840532482885
+Ridge | regex flags | Structured + broadened flags,asof,All permits,-1.0286877476110567,-2.3263904301588427,0.27828154403892874
+Ridge | regex flags | Structured + broadened flags,asof,ALTER permits,-2.500931378515811,-3.928234356141652,-1.149361317485801
+LightGBM | none | Structured only,november,All permits,3.2237868202573536,2.577403526527777,3.9280175010427465
+LightGBM | none | Structured only,november,ALTER permits,2.2567291766798308,1.2689542852710347,3.1821116558200306
+LightGBM | none | Structured only,asof,All permits,5.705038762812687,4.7729737770420035,6.598973211406457
+LightGBM | none | Structured only,asof,ALTER permits,3.5842233765702174,2.2493671953854832,4.976326003890498
+LightGBM | TF-IDF | Text only: comments,november,All permits,-24.006779855330265,-25.475871209639347,-22.549451554454837
+LightGBM | TF-IDF | Text only: comments,november,ALTER permits,-20.085134851674972,-21.41643923025608,-18.634803317729308
+LightGBM | TF-IDF | Text only: comments,asof,All permits,-23.73364921761741,-25.191876964876787,-22.124425044339407
+LightGBM | TF-IDF | Text only: comments,asof,ALTER permits,-23.092578000232443,-24.78058048146013,-21.34180095124415
+LightGBM | TF-IDF | Text only: category descriptions,november,All permits,-4.6601039283887715,-5.620241525283069,-3.6564744698580727
+LightGBM | TF-IDF | Text only: category descriptions,november,ALTER permits,-2.5964784938228562,-3.5586415784561067,-1.5364897131966395
+LightGBM | TF-IDF | Text only: category descriptions,asof,All permits,-2.0746921711584876,-3.1729083690429443,-0.7538155228926255
+LightGBM | TF-IDF | Text only: category descriptions,asof,ALTER permits,-2.4231177438909106,-3.832430573453628,-0.9068272329298552
+LightGBM | TF-IDF | Text only: both texts,november,All permits,-1.1739312958493366,-2.0141522776809335,-0.30681822138941567
+LightGBM | TF-IDF | Text only: both texts,november,ALTER permits,0.10906121255547575,-0.7905427709038839,1.1326769935174599
+LightGBM | TF-IDF | Text only: both texts,asof,All permits,-0.27486384275367426,-1.2141518600314138,0.7115273442122322
+LightGBM | TF-IDF | Text only: both texts,asof,ALTER permits,0.2015310722036315,-1.0629477044929647,1.4291705419653222
+LightGBM | TF-IDF | Structured + comments,november,All permits,3.7153663070858665,3.05614192631807,4.449494333170296
+LightGBM | TF-IDF | Structured + comments,november,ALTER permits,3.19562445702283,2.3892570086329417,4.064864671206644
+LightGBM | TF-IDF | Structured + comments,asof,All permits,5.485538747506263,4.4954358559846,6.472555219935514
+LightGBM | TF-IDF | Structured + comments,asof,ALTER permits,3.9144714869424786,2.6905306395435993,5.296835587151168
+LightGBM | TF-IDF | Structured + category descriptions,november,All permits,3.7019038908578756,3.029684792701289,4.412530830069833
+LightGBM | TF-IDF | Structured + category descriptions,november,ALTER permits,2.72928960560466,1.8029017054557492,3.605198380056346
+LightGBM | TF-IDF | Structured + category descriptions,asof,All permits,5.619385637086662,4.7113715114443915,6.52013742201388
+LightGBM | TF-IDF | Structured + category descriptions,asof,ALTER permits,3.576312219922627,2.289408951584246,4.831996929207412
+LightGBM | TF-IDF | Structured + both texts,november,All permits,4.116258444471715,3.4760490682919247,4.855151049173974
+LightGBM | TF-IDF | Structured + both texts,november,ALTER permits,3.7216245152979774,2.883810666782987,4.600707525002125
+LightGBM | TF-IDF | Structured + both texts,asof,All permits,5.888240549302218,4.956062913853074,6.86217582814196
+LightGBM | TF-IDF | Structured + both texts,asof,ALTER permits,4.680490783686987,3.441374527732567,5.9746743832535945
+LightGBM | Sentence embedding | Text only: comments,november,All permits,-22.430130050526913,-23.871767061577536,-21.083788612667988
+LightGBM | Sentence embedding | Text only: comments,november,ALTER permits,-19.083229726468847,-20.456338760436726,-17.66921990496094
+LightGBM | Sentence embedding | Text only: comments,asof,All permits,-22.142168719182884,-23.72433015768758,-20.44293729873347
+LightGBM | Sentence embedding | Text only: comments,asof,ALTER permits,-21.851866563755138,-23.6594804107858,-20.069584175516326
+LightGBM | Sentence embedding | Text only: category descriptions,november,All permits,-4.586261727034831,-5.551797924677274,-3.568828389048887
+LightGBM | Sentence embedding | Text only: category descriptions,november,ALTER permits,-2.6416480570842826,-3.566975911433924,-1.5968248889064274
+LightGBM | Sentence embedding | Text only: category descriptions,asof,All permits,-1.9888050737436023,-3.10133077266704,-0.6891554365211178
+LightGBM | Sentence embedding | Text only: category descriptions,asof,ALTER permits,-2.419699325741549,-3.818696814401213,-0.8989076050592799
+LightGBM | Sentence embedding | Text only: both texts,november,All permits,-0.80560065129063,-1.678426075426911,0.13920392943316004
+LightGBM | Sentence embedding | Text only: both texts,november,ALTER permits,0.8296146236182431,0.062265362964801285,1.607113256284664
+LightGBM | Sentence embedding | Text only: both texts,asof,All permits,0.3441910324941286,-0.7502210165729817,1.438345508533871
+LightGBM | Sentence embedding | Text only: both texts,asof,ALTER permits,1.0850019386149703,0.11633526575406863,2.1116306165556655
+LightGBM | Sentence embedding | Structured + comments,november,All permits,3.826308429169401,3.147485339737394,4.568624369642134
+LightGBM | Sentence embedding | Structured + comments,november,ALTER permits,3.274193258904944,2.4514030823524213,4.130077409941162
+LightGBM | Sentence embedding | Structured + comments,asof,All permits,5.76787424587666,4.791268796423737,6.745554535731566
+LightGBM | Sentence embedding | Structured + comments,asof,ALTER permits,4.238629250814369,3.089576399513173,5.529501708515959
+LightGBM | Sentence embedding | Structured + category descriptions,november,All permits,3.5619969747433027,2.8564563211964358,4.292188860460601
+LightGBM | Sentence embedding | Structured + category descriptions,november,ALTER permits,2.5764496694249197,1.5624897088946392,3.565561881752094
+LightGBM | Sentence embedding | Structured + category descriptions,asof,All permits,5.6530197341700035,4.759962094279219,6.596077661419696
+LightGBM | Sentence embedding | Structured + category descriptions,asof,ALTER permits,3.727697891212173,2.4505778876136812,4.989942733411251
+LightGBM | Sentence embedding | Structured + both texts,november,All permits,4.121095434747887,3.3815993577340873,4.861960854887534
+LightGBM | Sentence embedding | Structured + both texts,november,ALTER permits,3.5624711524425288,2.7756271341069154,4.34282917111477
+LightGBM | Sentence embedding | Structured + both texts,asof,All permits,6.087119738853555,5.210172698664132,7.013942455685202
+LightGBM | Sentence embedding | Structured + both texts,asof,ALTER permits,4.722848574730202,3.559127844327694,6.014799397776805
+LightGBM | regex flags | Structured + specified flags,november,All permits,3.428431127150152,2.7244304328868476,4.095855460798995
+LightGBM | regex flags | Structured + specified flags,november,ALTER permits,2.4448442468601237,1.3565311799252833,3.4757807501363853
+LightGBM | regex flags | Structured + specified flags,asof,All permits,5.5806539328610265,4.62574058835605,6.527577981256631
+LightGBM | regex flags | Structured + specified flags,asof,ALTER permits,3.399669432068063,2.017699429516029,4.8073498444044835
+LightGBM | regex flags | Structured + broadened flags,november,All permits,3.6618329659244835,2.9637709741924487,4.368607715949481
+LightGBM | regex flags | Structured + broadened flags,november,ALTER permits,2.7249632113015925,1.710104497899935,3.7415557822464995
+LightGBM | regex flags | Structured + broadened flags,asof,All permits,5.89045101916139,4.954562824963603,6.77548962812125
+LightGBM | regex flags | Structured + broadened flags,asof,ALTER permits,3.757449549183621,2.3875020625125396,5.1838147516768345
+Ridge | TF-IDF + flags | Structured + both texts + broadened flags,november,All permits,-0.8104821702673617,-1.9926942921178894,0.274727879684156
+Ridge | TF-IDF + flags | Structured + both texts + broadened flags,november,ALTER permits,-0.22551958925110888,-1.5631764681240077,0.9019294750686782
+Ridge | TF-IDF + flags | Structured + both texts + broadened flags,asof,All permits,1.0243832597699651,-0.16169680846118073,2.2603556180068334
+Ridge | TF-IDF + flags | Structured + both texts + broadened flags,asof,ALTER permits,-0.5889250879403427,-2.2330169913452025,0.9395694253173326
+LightGBM | TF-IDF + flags | Structured + both texts + broadened flags,november,All permits,4.118472846725586,3.426359339861938,4.897673472963708
+LightGBM | TF-IDF + flags | Structured + both texts + broadened flags,november,ALTER permits,3.8410974378803293,2.943956392867713,4.8493528697208035
+LightGBM | TF-IDF + flags | Structured + both texts + broadened flags,asof,All permits,5.947847472169146,5.072119796137461,6.894181136212393
+LightGBM | TF-IDF + flags | Structured + both texts + broadened flags,asof,ALTER permits,4.6485731102963905,3.531835824581823,5.854973011765095

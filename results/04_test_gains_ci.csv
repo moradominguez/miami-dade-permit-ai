@@ -1,0 +1,481 @@
+Window,Labels,Scope,Against,Quantity,Point,CI low,CI high,B,Weeks
+test,November labels (primary),All permits,Overall median,MAE: LightGBM median (point model),21.65844809641994,20.926574051091187,22.34432582937295,2000,14
+test,November labels (primary),All permits,Overall median,MAE: RF reference,21.8586446012454,21.143291221081572,22.547402028165347,2000,14
+test,November labels (primary),All permits,Overall median,MAE: Overall median,29.614915718106612,28.745261010200466,30.42847295997565,2000,14
+test,November labels (primary),All permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-7.956467621686674,-8.408144453941352,-7.501337844003277,2000,14
+test,November labels (primary),All permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,26.866419939942883,25.518344842371917,28.076484529318225,2000,14
+test,November labels (primary),All permits,Overall median,MAE difference: RF reference minus Overall median,-7.756271116861214,-8.271055887693963,-7.280465494823488,2000,14
+test,November labels (primary),All permits,Overall median,% MAE gain of RF reference over Overall median,26.19042103881125,24.750299252827386,27.577215907557605,2000,14
+test,November labels (primary),All permits,Group median,MAE: LightGBM median (point model),21.65844809641994,20.926574051091187,22.34432582937295,2000,14
+test,November labels (primary),All permits,Group median,MAE: RF reference,21.8586446012454,21.143291221081572,22.547402028165347,2000,14
+test,November labels (primary),All permits,Group median,MAE: Group median,25.12611183678547,24.502587363859686,25.734030138779342,2000,14
+test,November labels (primary),All permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-3.4676637403655306,-3.7981601357837116,-3.1494626913734383,2000,14
+test,November labels (primary),All permits,Group median,% MAE gain of LightGBM median (point model) over Group median,13.80103600147459,12.482577577687598,15.16068856825309,2000,14
+test,November labels (primary),All permits,Group median,MAE difference: RF reference minus Group median,-3.267467235540071,-3.6784452818613183,-2.8908312623917216,2000,14
+test,November labels (primary),All permits,Group median,% MAE gain of RF reference over Group median,13.004269250908886,11.455464039593688,14.634846181906443,2000,14
+test,November labels (primary),All permits,Similar permits (embedding),MAE: LightGBM median (point model),21.65844809641994,20.926574051091187,22.34432582937295,2000,14
+test,November labels (primary),All permits,Similar permits (embedding),MAE: RF reference,21.8586446012454,21.143291221081572,22.547402028165347,2000,14
+test,November labels (primary),All permits,Similar permits (embedding),MAE: Similar permits (embedding),22.47791876593892,21.869534020560565,23.089172144740576,2000,14
+test,November labels (primary),All permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.8194706695189815,-1.0313404964548953,-0.5981243157367917,2000,14
+test,November labels (primary),All permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),3.645669681664372,2.6347735977857636,4.653642352342246,2000,14
+test,November labels (primary),All permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.6192741646935218,-0.9170607791389574,-0.33111458426402546,2000,14
+test,November labels (primary),All permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),2.7550333780541814,1.4575801384325326,4.1092026036068265,2000,14
+test,November labels (primary),All permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),21.65844809641994,20.926574051091187,22.34432582937295,2000,14
+test,November labels (primary),All permits,Similar permits (TF-IDF),MAE: RF reference,21.8586446012454,21.143291221081572,22.547402028165347,2000,14
+test,November labels (primary),All permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),22.699011009516703,22.130220590212506,23.27872867299081,2000,14
+test,November labels (primary),All permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-1.040562913096764,-1.3612480507232203,-0.7695405595443336,2000,14
+test,November labels (primary),All permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),4.584177313542433,3.3685309517720863,6.009961591410748,2000,14
+test,November labels (primary),All permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.8403664082713043,-1.226292020019987,-0.48776942831212927,2000,14
+test,November labels (primary),All permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),3.7022159596247404,2.1538365989681103,5.3961317822847406,2000,14
+test,November labels (primary),All permits,RF reference,MAE: LightGBM median (point model),21.65844809641994,20.926574051091187,22.34432582937295,2000,14
+test,November labels (primary),All permits,RF reference,MAE: RF reference,21.8586446012454,21.143291221081572,22.547402028165347,2000,14
+test,November labels (primary),All permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.2001965048254597,-0.3284193082585785,-0.05556435248989555,2000,14
+test,November labels (primary),All permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,0.9158687946006199,0.25251011524666206,1.4990155614317657,2000,14
+test,November labels (primary),ALTER permits,Overall median,MAE: LightGBM median (point model),30.88357978320401,29.154603141707415,32.818870042608694,2000,14
+test,November labels (primary),ALTER permits,Overall median,MAE: RF reference,31.358050143490587,29.621748394910608,33.314258637041874,2000,14
+test,November labels (primary),ALTER permits,Overall median,MAE: Overall median,41.482618771726536,39.429994927631036,43.70030818500656,2000,14
+test,November labels (primary),ALTER permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-10.599038988522526,-11.70185670996239,-9.609598102027112,2000,14
+test,November labels (primary),ALTER permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,25.55055418956952,23.313981760662728,27.574328846091838,2000,14
+test,November labels (primary),ALTER permits,Overall median,MAE difference: RF reference minus Overall median,-10.124568628235949,-11.186354590660534,-9.129839735502275,2000,14
+test,November labels (primary),ALTER permits,Overall median,% MAE gain of RF reference over Overall median,24.40677307271784,22.144520685586084,26.452366261278232,2000,14
+test,November labels (primary),ALTER permits,Group median,MAE: LightGBM median (point model),30.88357978320401,29.154603141707415,32.818870042608694,2000,14
+test,November labels (primary),ALTER permits,Group median,MAE: RF reference,31.358050143490587,29.621748394910608,33.314258637041874,2000,14
+test,November labels (primary),ALTER permits,Group median,MAE: Group median,34.8376786404017,33.186017487159305,36.722743319110464,2000,14
+test,November labels (primary),ALTER permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-3.954098857197689,-4.492540113162126,-3.4372521789863555,2000,14
+test,November labels (primary),ALTER permits,Group median,% MAE gain of LightGBM median (point model) over Group median,11.350064101607707,9.758609480167031,12.998900367298353,2000,14
+test,November labels (primary),ALTER permits,Group median,MAE difference: RF reference minus Group median,-3.4796284969111113,-3.952697449292022,-3.001205928790213,2000,14
+test,November labels (primary),ALTER permits,Group median,% MAE gain of RF reference over Group median,9.988118131601748,8.500876699444728,11.430680395431061,2000,14
+test,November labels (primary),ALTER permits,Similar permits (embedding),MAE: LightGBM median (point model),30.88357978320401,29.154603141707415,32.818870042608694,2000,14
+test,November labels (primary),ALTER permits,Similar permits (embedding),MAE: RF reference,31.358050143490587,29.621748394910608,33.314258637041874,2000,14
+test,November labels (primary),ALTER permits,Similar permits (embedding),MAE: Similar permits (embedding),31.60225955967555,30.26995558736052,33.20760344604545,2000,14
+test,November labels (primary),ALTER permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.7186797764715394,-1.3019630049472852,-0.041019947698190555,2000,14
+test,November labels (primary),ALTER permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),2.2741404775643765,0.12825054115051238,4.239119958312329,2000,14
+test,November labels (primary),ALTER permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.24420941618496173,-0.8378459445546209,0.47172209936120346,2000,14
+test,November labels (primary),ALTER permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),0.7727593519818207,-1.4900261773420977,2.7239234410472,2000,14
+test,November labels (primary),ALTER permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),30.88357978320401,29.154603141707415,32.818870042608694,2000,14
+test,November labels (primary),ALTER permits,Similar permits (TF-IDF),MAE: RF reference,31.358050143490587,29.621748394910608,33.314258637041874,2000,14
+test,November labels (primary),ALTER permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),32.23783314020857,30.793256277283792,33.985532918203255,2000,14
+test,November labels (primary),ALTER permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-1.3542533570045627,-1.9685179353544375,-0.8080239751164922,2000,14
+test,November labels (primary),ALTER permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),4.200820046169521,2.4557569161315143,6.2121350406503675,2000,14
+test,November labels (primary),ALTER permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.8797829967179851,-1.5277925127639524,-0.26705359038926824,2000,14
+test,November labels (primary),ALTER permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),2.72903886837443,0.8203841715295161,4.761678160056351,2000,14
+test,November labels (primary),ALTER permits,RF reference,MAE: LightGBM median (point model),30.88357978320401,29.154603141707415,32.818870042608694,2000,14
+test,November labels (primary),ALTER permits,RF reference,MAE: RF reference,31.358050143490587,29.621748394910608,33.314258637041874,2000,14
+test,November labels (primary),ALTER permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.47447036028657763,-0.7522761386325582,-0.1692216417418616,2000,14
+test,November labels (primary),ALTER permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,1.5130735428875823,0.5421055770867811,2.406894658925872,2000,14
+test,November labels (primary),Non-ALTER permits,Overall median,MAE: LightGBM median (point model),17.275685285687953,16.56987155917842,18.004783751350338,2000,14
+test,November labels (primary),Non-ALTER permits,Overall median,MAE: RF reference,17.345577173247822,16.59937392603849,18.078213227791014,2000,14
+test,November labels (primary),Non-ALTER permits,Overall median,MAE: Overall median,23.976695109643085,22.68148670777704,25.344073421992697,2000,14
+test,November labels (primary),Non-ALTER permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-6.701009823955133,-7.4965814861663285,-6.020485101243678,2000,14
+test,November labels (primary),Non-ALTER permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,27.948012823752688,26.196770786906043,29.751216126756646,2000,14
+test,November labels (primary),Non-ALTER permits,Overall median,MAE difference: RF reference minus Overall median,-6.631117936395263,-7.432344212066473,-5.948050527657334,2000,14
+test,November labels (primary),Non-ALTER permits,Overall median,% MAE gain of RF reference over Overall median,27.656513568996097,25.842224675113485,29.46618963853672,2000,14
+test,November labels (primary),Non-ALTER permits,Group median,MAE: LightGBM median (point model),17.275685285687953,16.56987155917842,18.004783751350338,2000,14
+test,November labels (primary),Non-ALTER permits,Group median,MAE: RF reference,17.345577173247822,16.59937392603849,18.078213227791014,2000,14
+test,November labels (primary),Non-ALTER permits,Group median,MAE: Group median,20.512248830167906,19.536548207817354,21.55760705020447,2000,14
+test,November labels (primary),Non-ALTER permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-3.236563544479953,-3.707198876318064,-2.8171176679961776,2000,14
+test,November labels (primary),Non-ALTER permits,Group median,% MAE gain of LightGBM median (point model) over Group median,15.778687023920329,14.15855298563407,17.5780331862458,2000,14
+test,November labels (primary),Non-ALTER permits,Group median,MAE difference: RF reference minus Group median,-3.1666716569200837,-3.679277465744205,-2.7281689886706655,2000,14
+test,November labels (primary),Non-ALTER permits,Group median,% MAE gain of RF reference over Group median,15.437954576013022,13.68585733233082,17.466847332125997,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (embedding),MAE: LightGBM median (point model),17.275685285687953,16.56987155917842,18.004783751350338,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (embedding),MAE: RF reference,17.345577173247822,16.59937392603849,18.078213227791014,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (embedding),MAE: Similar permits (embedding),18.14304064593082,17.353432337707375,18.960512157670482,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.8673553602428683,-1.0182840419332808,-0.7260629100966426,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),4.78065048284727,4.111772581531749,5.510019468414344,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.797463472682999,-1.0269641228273172,-0.5958015965357689,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),4.395423502850702,3.3027707310212286,5.592416312656997,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),17.275685285687953,16.56987155917842,18.004783751350338,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),MAE: RF reference,17.345577173247822,16.59937392603849,18.078213227791014,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),18.167217175887696,17.39995790309767,18.93952246935282,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-0.8915318901997438,-1.152493430889296,-0.6496556708144164,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),4.907366282729437,3.6221951453213705,6.283316746309739,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.8216400026398745,-1.1465911637670827,-0.5479397191773959,2000,14
+test,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),4.522651954259621,3.0537043970817352,6.2536350289281035,2000,14
+test,November labels (primary),Non-ALTER permits,RF reference,MAE: LightGBM median (point model),17.275685285687953,16.56987155917842,18.004783751350338,2000,14
+test,November labels (primary),Non-ALTER permits,RF reference,MAE: RF reference,17.345577173247822,16.59937392603849,18.078213227791014,2000,14
+test,November labels (primary),Non-ALTER permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.0698918875598693,-0.18029986957494495,0.05647277647920352,2000,14
+test,November labels (primary),Non-ALTER permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,0.402937802886513,-0.33279960573137196,1.0348513194447628,2000,14
+test,July labels (continuity),All permits,Overall median,MAE: LightGBM median (point model),18.579684223613967,17.989156956209992,19.182164843312037,2000,14
+test,July labels (continuity),All permits,Overall median,MAE: RF reference,18.753155705242683,18.09929264657141,19.391428112855394,2000,14
+test,July labels (continuity),All permits,Overall median,MAE: Overall median,25.69709595959596,24.991287845689506,26.40697533526913,2000,14
+test,July labels (continuity),All permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-7.117411735981992,-7.500980209980326,-6.727596863001712,2000,14
+test,July labels (continuity),All permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,27.697338824483655,26.334645804411572,28.908518140152033,2000,14
+test,July labels (continuity),All permits,Overall median,MAE difference: RF reference minus Overall median,-6.943940254353276,-7.34615688522483,-6.547615381182495,2000,14
+test,July labels (continuity),All permits,Overall median,% MAE gain of RF reference over Overall median,27.02227623413699,25.557289013768912,28.471176705571487,2000,14
+test,July labels (continuity),All permits,Group median,MAE: LightGBM median (point model),18.579684223613967,17.989156956209992,19.182164843312037,2000,14
+test,July labels (continuity),All permits,Group median,MAE: RF reference,18.753155705242683,18.09929264657141,19.391428112855394,2000,14
+test,July labels (continuity),All permits,Group median,MAE: Group median,21.56912878787879,20.890464434517,22.185161010906175,2000,14
+test,July labels (continuity),All permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-2.989444564264822,-3.3085377519660772,-2.699151661634406,2000,14
+test,July labels (continuity),All permits,Group median,% MAE gain of LightGBM median (point model) over Group median,13.859829915544859,12.561450413336471,15.247928694868328,2000,14
+test,July labels (continuity),All permits,Group median,MAE difference: RF reference minus Group median,-2.8159730826361056,-3.1523969125387556,-2.496345643897765,2000,14
+test,July labels (continuity),All permits,Group median,% MAE gain of RF reference over Group median,13.055571740192859,11.594132227658156,14.585216958779851,2000,14
+test,July labels (continuity),All permits,Similar permits (embedding),MAE: LightGBM median (point model),18.579684223613967,17.989156956209992,19.182164843312037,2000,14
+test,July labels (continuity),All permits,Similar permits (embedding),MAE: RF reference,18.753155705242683,18.09929264657141,19.391428112855394,2000,14
+test,July labels (continuity),All permits,Similar permits (embedding),MAE: Similar permits (embedding),19.40965909090909,18.930850132097344,19.91983064207044,2000,14
+test,July labels (continuity),All permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.8299748672951246,-1.0614299831822223,-0.5955615376269374,2000,14
+test,July labels (continuity),All permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),4.276091936534115,3.037293271097074,5.495738006394688,2000,14
+test,July labels (continuity),All permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.656503385666408,-0.9703291325826817,-0.3596935577071173,2000,14
+test,July labels (continuity),All permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),3.3823540258566145,1.8420105060334155,5.0397134220131345,2000,14
+test,July labels (continuity),All permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),18.579684223613967,17.989156956209992,19.182164843312037,2000,14
+test,July labels (continuity),All permits,Similar permits (TF-IDF),MAE: RF reference,18.753155705242683,18.09929264657141,19.391428112855394,2000,14
+test,July labels (continuity),All permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),19.652556818181818,19.21298030057605,20.14302600070972,2000,14
+test,July labels (continuity),All permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-1.0728725945678512,-1.3940800318013447,-0.7891202221744719,2000,14
+test,July labels (continuity),All permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),5.459201082554658,3.985631401429221,7.151245064516852,2000,14
+test,July labels (continuity),All permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.8994011129391346,-1.277941810836751,-0.5544973735843421,2000,14
+test,July labels (continuity),All permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),4.576509414322324,2.810194496674014,6.552392185056993,2000,14
+test,July labels (continuity),All permits,RF reference,MAE: LightGBM median (point model),18.579684223613967,17.989156956209992,19.182164843312037,2000,14
+test,July labels (continuity),All permits,RF reference,MAE: RF reference,18.753155705242683,18.09929264657141,19.391428112855394,2000,14
+test,July labels (continuity),All permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.17347148162871662,-0.3044165018672438,-0.01559626904139696,2000,14
+test,July labels (continuity),All permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,0.9250255495944102,0.08545337696401438,1.6026353640819702,2000,14
+test,July labels (continuity),ALTER permits,Overall median,MAE: LightGBM median (point model),26.559422613254352,24.640182578369675,28.55324701200517,2000,14
+test,July labels (continuity),ALTER permits,Overall median,MAE: RF reference,27.092929436422352,25.140920628761236,29.1308591198084,2000,14
+test,July labels (continuity),ALTER permits,Overall median,MAE: Overall median,36.39522964715159,34.17020318837012,38.84500112262194,2000,14
+test,July labels (continuity),ALTER permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-9.835807033897236,-10.92222725090862,-8.865357660207444,2000,14
+test,July labels (continuity),ALTER permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,27.024989618844234,24.66511447215309,29.124116458381394,2000,14
+test,July labels (continuity),ALTER permits,Overall median,MAE difference: RF reference minus Overall median,-9.302300210729236,-10.317875991951125,-8.368903024816463,2000,14
+test,July labels (continuity),ALTER permits,Overall median,% MAE gain of RF reference over Overall median,25.559119425579073,23.165104188817896,27.742194102626627,2000,14
+test,July labels (continuity),ALTER permits,Group median,MAE: LightGBM median (point model),26.559422613254352,24.640182578369675,28.55324701200517,2000,14
+test,July labels (continuity),ALTER permits,Group median,MAE: RF reference,27.092929436422352,25.140920628761236,29.1308591198084,2000,14
+test,July labels (continuity),ALTER permits,Group median,MAE: Group median,30.185393258426966,28.29517912221409,32.1542506537854,2000,14
+test,July labels (continuity),ALTER permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-3.6259706451726146,-4.150070928648003,-3.1123554721590088,2000,14
+test,July labels (continuity),ALTER permits,Group median,% MAE gain of LightGBM median (point model) over Group median,12.012335284584504,10.285221748412727,13.82934226508669,2000,14
+test,July labels (continuity),ALTER permits,Group median,MAE difference: RF reference minus Group median,-3.092463822004614,-3.5523115756375985,-2.6336361980047487,2000,14
+test,July labels (continuity),ALTER permits,Group median,% MAE gain of RF reference over Group median,10.244901550657385,8.588151802903722,11.854358526081095,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (embedding),MAE: LightGBM median (point model),26.559422613254352,24.640182578369675,28.55324701200517,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (embedding),MAE: RF reference,27.092929436422352,25.140920628761236,29.1308591198084,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (embedding),MAE: Similar permits (embedding),27.21417307313227,25.600644307462403,28.83481590802881,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.654750459877917,-1.2333059574574976,0.016218318099392434,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),2.40591715985055,-0.059885351538000474,4.716751776204449,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.12124363670991656,-0.7520108765730302,0.637227046928443,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),0.44551651958742317,-2.275707409809644,2.8567228859543454,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),26.559422613254352,24.640182578369675,28.55324701200517,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (TF-IDF),MAE: RF reference,27.092929436422352,25.140920628761236,29.1308591198084,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),27.90735265129115,26.279893881752432,29.759381881454733,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-1.3479300380367967,-1.9392694767974112,-0.8102848661779526,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),4.830017575939557,2.8240974260324903,7.086675530506246,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.8144232148687962,-1.4329884487431683,-0.20595311660775917,2000,14
+test,July labels (continuity),ALTER permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),2.9183105436234076,0.7202032614105002,5.263878754329293,2000,14
+test,July labels (continuity),ALTER permits,RF reference,MAE: LightGBM median (point model),26.559422613254352,24.640182578369675,28.55324701200517,2000,14
+test,July labels (continuity),ALTER permits,RF reference,MAE: RF reference,27.092929436422352,25.140920628761236,29.1308591198084,2000,14
+test,July labels (continuity),ALTER permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.5335068231680005,-0.836497952224538,-0.19731278379933234,2000,14
+test,July labels (continuity),ALTER permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,1.969173634102413,0.7449676713233025,3.0459423592441057,2000,14
+test,July labels (continuity),Non-ALTER permits,Overall median,MAE: LightGBM median (point model),14.819935653850273,14.151357864769869,15.494224921272997,2000,14
+test,July labels (continuity),Non-ALTER permits,Overall median,MAE: RF reference,14.82377220582089,14.12995323595434,15.51020848787144,2000,14
+test,July labels (continuity),Non-ALTER permits,Overall median,MAE: Overall median,20.656543141079222,19.541749893142626,22.00836668006649,2000,14
+test,July labels (continuity),Non-ALTER permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-5.8366074872289495,-6.57622636583271,-5.225305524450372,2000,14
+test,July labels (continuity),Non-ALTER permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,28.255490027379334,26.41485273290111,30.16462535600938,2000,14
+test,July labels (continuity),Non-ALTER permits,Overall median,MAE difference: RF reference minus Overall median,-5.832770935258333,-6.550589507840763,-5.231541276861513,2000,14
+test,July labels (continuity),Non-ALTER permits,Overall median,% MAE gain of RF reference over Overall median,28.236916968255095,26.417037039754987,30.118454516541277,2000,14
+test,July labels (continuity),Non-ALTER permits,Group median,MAE: LightGBM median (point model),14.819935653850273,14.151357864769869,15.494224921272997,2000,14
+test,July labels (continuity),Non-ALTER permits,Group median,MAE: RF reference,14.82377220582089,14.12995323595434,15.51020848787144,2000,14
+test,July labels (continuity),Non-ALTER permits,Group median,MAE: Group median,17.50947339091669,16.660812547361168,18.39523713214665,2000,14
+test,July labels (continuity),Non-ALTER permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-2.6895377370664164,-3.072014435688145,-2.354612108641807,2000,14
+test,July labels (continuity),Non-ALTER permits,Group median,% MAE gain of LightGBM median (point model) over Group median,15.360471882961688,13.82549364229513,16.983761846016787,2000,14
+test,July labels (continuity),Non-ALTER permits,Group median,MAE difference: RF reference minus Group median,-2.6857011850958,-3.0698552605992835,-2.3528461536731906,2000,14
+test,July labels (continuity),Non-ALTER permits,Group median,% MAE gain of RF reference over Group median,15.33856059022911,13.834630035979847,17.159643324216574,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (embedding),MAE: LightGBM median (point model),14.819935653850273,14.151357864769869,15.494224921272997,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (embedding),MAE: RF reference,14.82377220582089,14.12995323595434,15.51020848787144,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (embedding),MAE: Similar permits (embedding),15.732469582985047,15.070114568581921,16.436622644369596,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.9125339291347743,-1.0850966076974544,-0.7510355071320677,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),5.800322221005254,4.813541481203243,6.943242811269222,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.9086973771641578,-1.1565719855461942,-0.703616712648726,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),5.775936017997649,4.454843297873655,7.37068041015193,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),14.819935653850273,14.151357864769869,15.494224921272997,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (TF-IDF),MAE: RF reference,14.82377220582089,14.12995323595434,15.51020848787144,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),15.763211665273522,15.167847301559672,16.424117431099386,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-0.943276011423249,-1.2286776930943535,-0.6909628487724819,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),5.98403441794348,4.439147703895181,7.889564277349074,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.9394394594526325,-1.2841743136682862,-0.6578145534789249,2000,14
+test,July labels (continuity),Non-ALTER permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),5.959695773940694,4.210343969537823,8.19088255476367,2000,14
+test,July labels (continuity),Non-ALTER permits,RF reference,MAE: LightGBM median (point model),14.819935653850273,14.151357864769869,15.494224921272997,2000,14
+test,July labels (continuity),Non-ALTER permits,RF reference,MAE: RF reference,14.82377220582089,14.12995323595434,15.51020848787144,2000,14
+test,July labels (continuity),Non-ALTER permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.0038365519706164974,-0.10503989185863229,0.11160382934680475,2000,14
+test,July labels (continuity),Non-ALTER permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,0.025881077483840373,-0.7737389445403364,0.6874856824536477,2000,14
+test,Within 208 days (diagnostic),All permits,Overall median,MAE: LightGBM median (point model),16.594075375175134,15.967119326664358,17.245462675290092,2000,14
+test,Within 208 days (diagnostic),All permits,Overall median,MAE: RF reference,16.708845271385716,16.09794161063767,17.323773358327635,2000,14
+test,Within 208 days (diagnostic),All permits,Overall median,MAE: Overall median,23.108035543054402,22.261540256482476,23.922275986997782,2000,14
+test,Within 208 days (diagnostic),All permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-6.513960167879269,-6.888451480021795,-6.117934266637553,2000,14
+test,Within 208 days (diagnostic),All permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,28.189155913935636,26.939064170571594,29.373876001821625,2000,14
+test,Within 208 days (diagnostic),All permits,Overall median,MAE difference: RF reference minus Overall median,-6.399190271668687,-6.8269327431498805,-5.970918578826999,2000,14
+test,Within 208 days (diagnostic),All permits,Overall median,% MAE gain of RF reference over Overall median,27.692489306353416,26.410636569008872,29.01388847622026,2000,14
+test,Within 208 days (diagnostic),All permits,Group median,MAE: LightGBM median (point model),16.594075375175134,15.967119326664358,17.245462675290092,2000,14
+test,Within 208 days (diagnostic),All permits,Group median,MAE: RF reference,16.708845271385716,16.09794161063767,17.323773358327635,2000,14
+test,Within 208 days (diagnostic),All permits,Group median,MAE: Group median,19.24918493895033,18.614554594628785,19.94532468168611,2000,14
+test,Within 208 days (diagnostic),All permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-2.655109563775195,-2.8988517172861763,-2.427227324440936,2000,14
+test,Within 208 days (diagnostic),All permits,Group median,% MAE gain of LightGBM median (point model) over Group median,13.79336097708031,12.666833609034457,15.048309311403202,2000,14
+test,Within 208 days (diagnostic),All permits,Group median,MAE difference: RF reference minus Group median,-2.540339667564613,-2.8518741936027157,-2.2509403970731743,2000,14
+test,Within 208 days (diagnostic),All permits,Group median,% MAE gain of RF reference over Group median,13.19712847905725,11.807899721257307,14.70074086014798,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (embedding),MAE: LightGBM median (point model),16.594075375175134,15.967119326664358,17.245462675290092,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (embedding),MAE: RF reference,16.708845271385716,16.09794161063767,17.323773358327635,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (embedding),MAE: Similar permits (embedding),17.389599181742632,16.782403875468564,18.047809207046033,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.7955238065674983,-1.0361010768403354,-0.559621010323817,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),4.574710424623933,3.2358365888265546,5.95887049831601,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.6807539103569162,-1.008184456447082,-0.37080876942626234,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),3.914718811182496,2.149416676663998,5.709887864457515,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),16.594075375175134,15.967119326664358,17.245462675290092,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),MAE: RF reference,16.708845271385716,16.09794161063767,17.323773358327635,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),17.614460141916513,17.11462940703778,18.153080798391496,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-1.0203847667413797,-1.3149738980912709,-0.7630545293579052,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),5.792881294801683,4.284987439129569,7.518052272146933,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.9056148705307976,-1.2798889676858418,-0.5792849979689841,2000,14
+test,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),5.141314938036265,3.2713980619306615,7.209852295158736,2000,14
+test,Within 208 days (diagnostic),All permits,RF reference,MAE: LightGBM median (point model),16.594075375175134,15.967119326664358,17.245462675290092,2000,14
+test,Within 208 days (diagnostic),All permits,RF reference,MAE: RF reference,16.708845271385716,16.09794161063767,17.323773358327635,2000,14
+test,Within 208 days (diagnostic),All permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.11476989621058209,-0.23836784074793477,0.030807631472637667,2000,14
+test,Within 208 days (diagnostic),All permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,0.6868810761395235,-0.1831581737256268,1.4385794848586635,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Overall median,MAE: LightGBM median (point model),23.23233047679655,21.97064871998309,24.51018929259561,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Overall median,MAE: RF reference,23.68688991930039,22.444589656270374,24.95724190246272,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Overall median,MAE: Overall median,32.216025770082545,30.393935763195653,34.13044718631675,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-8.983695293285994,-10.064669602611426,-7.921322670334003,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,27.885796210247367,25.486933551895454,30.06200907146532,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Overall median,MAE difference: RF reference minus Overall median,-8.529135850782154,-9.535039524559606,-7.449373162546257,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Overall median,% MAE gain of RF reference over Overall median,26.47482315681144,24.080175179048418,28.67740237579688,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Group median,MAE: LightGBM median (point model),23.23233047679655,21.97064871998309,24.51018929259561,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Group median,MAE: RF reference,23.68688991930039,22.444589656270374,24.95724190246272,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Group median,MAE: Group median,26.478055164082946,25.21380689260589,27.750967111144284,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-3.245724687286394,-3.7587117582251413,-2.738419965082254,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Group median,% MAE gain of LightGBM median (point model) over Group median,12.258168763426278,10.497409049427759,14.244644940883708,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Group median,MAE difference: RF reference minus Group median,-2.7911652447825546,-3.271210975870789,-2.320309232431698,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Group median,% MAE gain of RF reference over Group median,10.541428467785371,8.79349786594027,12.267200493587808,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),MAE: LightGBM median (point model),23.23233047679655,21.97064871998309,24.51018929259561,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),MAE: RF reference,23.68688991930039,22.444589656270374,24.95724190246272,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),MAE: Similar permits (embedding),23.86722367626334,22.755586076055458,25.065264624914096,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.6348931994667879,-1.1703706497194506,0.03065021328724109,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),2.660104954302699,-0.13209727490247558,4.941891912908812,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.1803337569629484,-0.790221192030792,0.5569099619233389,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),0.7555707333580473,-2.3773263375380256,3.2834655367457035,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),23.23233047679655,21.97064871998309,24.51018929259561,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),MAE: RF reference,23.68688991930039,22.444589656270374,24.95724190246272,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),24.52013287698812,23.548685698545178,25.532301665577943,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-1.2878024001915698,-1.8022539964755406,-0.8049561317190083,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),5.252020479057673,3.210654921147325,7.487190259488881,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.8332429576877303,-1.4234457181069498,-0.2339524488716873,2000,14
+test,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),3.3981991935684808,0.9525257734571436,5.857472679727442,2000,14
+test,Within 208 days (diagnostic),ALTER permits,RF reference,MAE: LightGBM median (point model),23.23233047679655,21.97064871998309,24.51018929259561,2000,14
+test,Within 208 days (diagnostic),ALTER permits,RF reference,MAE: RF reference,23.68688991930039,22.444589656270374,24.95724190246272,2000,14
+test,Within 208 days (diagnostic),ALTER permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.4545594425038395,-0.7184629465546418,-0.1610389016114775,2000,14
+test,Within 208 days (diagnostic),ALTER permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,1.9190338792998674,0.6618332590046602,3.049403766066026,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Overall median,MAE: LightGBM median (point model),13.505632785276902,12.772703410892777,14.206305261658123,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Overall median,MAE: RF reference,13.462315881521324,12.723359736145433,14.122293794439491,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Overall median,MAE: Overall median,18.870550768077933,17.845530655735487,20.027163839420453,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-5.364917982801032,-5.988836482564718,-4.84996004464965,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,28.430108101966532,26.508662940442743,30.415086700364743,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Overall median,MAE difference: RF reference minus Overall median,-5.40823488655661,-6.055882318448947,-4.87369913862459,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Overall median,% MAE gain of RF reference over Overall median,28.65965574097267,26.666114338125297,30.699074359318345,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Group median,MAE: LightGBM median (point model),13.505632785276902,12.772703410892777,14.206305261658123,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Group median,MAE: RF reference,13.462315881521324,12.723359736145433,14.122293794439491,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Group median,MAE: Group median,15.885959160734357,15.137037718690078,16.740803632077267,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-2.3803263754574555,-2.6603675826577757,-2.1174691887227506,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Group median,% MAE gain of LightGBM median (point model) over Group median,14.983837937472204,13.482718745804442,16.694674398659995,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Group median,MAE difference: RF reference minus Group median,-2.4236432792130334,-2.7580026055850055,-2.145818659014515,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Group median,% MAE gain of RF reference over Group median,15.256512085235627,13.63905171005988,17.26507579140101,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),MAE: LightGBM median (point model),13.505632785276902,12.772703410892777,14.206305261658123,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),MAE: RF reference,13.462315881521324,12.723359736145433,14.122293794439491,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),MAE: Similar permits (embedding),14.375889846384414,13.656158172616923,15.102053717647502,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.8702570611075124,-1.0675795634870107,-0.6757994076970579,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),6.053587432894703,4.719659080462797,7.414596096107837,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.9135739648630903,-1.1777503316167628,-0.6748905751103093,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),6.354903763351089,4.753093784642123,8.12441312819555,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),13.505632785276902,12.772703410892777,14.206305261658123,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),MAE: RF reference,13.462315881521324,12.723359736145433,14.122293794439491,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),14.401601723491945,13.736205839375256,15.043679812484799,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-0.8959689382150433,-1.1894194222589296,-0.6489492056066608,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),6.221314513603966,4.514796833035189,8.303235065748634,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.9392858419706211,-1.2781519377346982,-0.665111804065543,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),6.522092889421145,4.664519788258458,8.919541088303049,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,RF reference,MAE: LightGBM median (point model),13.505632785276902,12.772703410892777,14.206305261658123,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,RF reference,MAE: RF reference,13.462315881521324,12.723359736145433,14.122293794439491,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,0.04331690375557784,-0.05475105823944582,0.16099813563262286,2000,14
+test,Within 208 days (diagnostic),Non-ALTER permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,-0.32176413134857124,-1.185390905545984,0.40712520422849174,2000,14
+holdout,November labels (primary),All permits,Overall median,MAE: LightGBM median (point model),17.339850493249116,16.497698984254104,18.219550963538595,2000,14
+holdout,November labels (primary),All permits,Overall median,MAE: RF reference,17.537327448839527,16.708377265560856,18.42122877585696,2000,14
+holdout,November labels (primary),All permits,Overall median,MAE: Overall median,23.49587082460249,22.424104007459825,24.692432111534963,2000,14
+holdout,November labels (primary),All permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-6.156020331353375,-6.777901984935442,-5.534202242885053,2000,14
+holdout,November labels (primary),All permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,26.20043486495259,24.150057425592593,28.15555638584199,2000,14
+holdout,November labels (primary),All permits,Overall median,MAE difference: RF reference minus Overall median,-5.9585433757629644,-6.516869087320338,-5.389367709251817,2000,14
+holdout,November labels (primary),All permits,Overall median,% MAE gain of RF reference over Overall median,25.3599597148099,23.5134062295563,26.97702762382659,2000,14
+holdout,November labels (primary),All permits,Group median,MAE: LightGBM median (point model),17.339850493249116,16.497698984254104,18.219550963538595,2000,14
+holdout,November labels (primary),All permits,Group median,MAE: RF reference,17.537327448839527,16.708377265560856,18.42122877585696,2000,14
+holdout,November labels (primary),All permits,Group median,MAE: Group median,20.443208430913348,19.512745682124457,21.415262408621015,2000,14
+holdout,November labels (primary),All permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-3.1033579376642315,-3.610579814669041,-2.6161115775984207,2000,14
+holdout,November labels (primary),All permits,Group median,% MAE gain of LightGBM median (point model) over Group median,15.18038593673714,12.995427962570464,17.423782316479574,2000,14
+holdout,November labels (primary),All permits,Group median,MAE difference: RF reference minus Group median,-2.905880982073821,-3.33455246759083,-2.478613736624438,2000,14
+holdout,November labels (primary),All permits,Group median,% MAE gain of RF reference over Group median,14.214407644935381,12.32846885920972,16.047649267906227,2000,14
+holdout,November labels (primary),All permits,Similar permits (embedding),MAE: LightGBM median (point model),17.339850493249116,16.497698984254104,18.219550963538595,2000,14
+holdout,November labels (primary),All permits,Similar permits (embedding),MAE: RF reference,17.537327448839527,16.708377265560856,18.42122877585696,2000,14
+holdout,November labels (primary),All permits,Similar permits (embedding),MAE: Similar permits (embedding),18.00237273511648,17.126919134594193,18.947798212994513,2000,14
+holdout,November labels (primary),All permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.6625222418673644,-0.8216075733021271,-0.5076757594359271,2000,14
+holdout,November labels (primary),All permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),3.680194003399395,2.8403652354709936,4.492388761109433,2000,14
+holdout,November labels (primary),All permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.4650452862769541,-0.590640482261029,-0.3283421498106448,2000,14
+holdout,November labels (primary),All permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),2.5832444040546365,1.8450096491383934,3.211798661373422,2000,14
+holdout,November labels (primary),All permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),17.339850493249116,16.497698984254104,18.219550963538595,2000,14
+holdout,November labels (primary),All permits,Similar permits (TF-IDF),MAE: RF reference,17.537327448839527,16.708377265560856,18.42122877585696,2000,14
+holdout,November labels (primary),All permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),18.111580179958093,17.235667238002836,19.05121755737653,2000,14
+holdout,November labels (primary),All permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-0.7717296867089765,-0.9533139238296721,-0.5903605137975569,2000,14
+holdout,November labels (primary),All permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),4.260973802622462,3.316479887125891,5.210379823574643,2000,14
+holdout,November labels (primary),All permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.5742527311185661,-0.7484040906735496,-0.41717122869575624,2000,14
+holdout,November labels (primary),All permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),3.1706384832949173,2.3586621338084344,4.033293545664915,2000,14
+holdout,November labels (primary),All permits,RF reference,MAE: LightGBM median (point model),17.339850493249116,16.497698984254104,18.219550963538595,2000,14
+holdout,November labels (primary),All permits,RF reference,MAE: RF reference,17.537327448839527,16.708377265560856,18.42122877585696,2000,14
+holdout,November labels (primary),All permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.19747695559041034,-0.3681275502173691,-0.047854255256256716,2000,14
+holdout,November labels (primary),All permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,1.1260379106594016,0.27140217848538317,2.104117255700574,2000,14
+holdout,November labels (primary),ALTER permits,Overall median,MAE: LightGBM median (point model),23.962053132353223,22.865647733180683,24.991580424568063,2000,14
+holdout,November labels (primary),ALTER permits,Overall median,MAE: RF reference,24.240543346494547,23.092109224420224,25.398322824529536,2000,14
+holdout,November labels (primary),ALTER permits,Overall median,MAE: Overall median,31.8546571136131,30.463063737540786,33.2434622829567,2000,14
+holdout,November labels (primary),ALTER permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-7.892603981259878,-8.755749856739694,-7.062557342944636,2000,14
+holdout,November labels (primary),ALTER permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,24.776923365114392,22.669603212762485,26.945451618331198,2000,14
+holdout,November labels (primary),ALTER permits,Overall median,MAE difference: RF reference minus Overall median,-7.614113767118553,-8.4797675991548,-6.806489905636787,2000,14
+holdout,November labels (primary),ALTER permits,Overall median,% MAE gain of RF reference over Overall median,23.902670620380526,21.72041578492146,25.998942109547556,2000,14
+holdout,November labels (primary),ALTER permits,Group median,MAE: LightGBM median (point model),23.962053132353223,22.865647733180683,24.991580424568063,2000,14
+holdout,November labels (primary),ALTER permits,Group median,MAE: RF reference,24.240543346494547,23.092109224420224,25.398322824529536,2000,14
+holdout,November labels (primary),ALTER permits,Group median,MAE: Group median,27.723234390992836,26.619046689915372,28.74940542175099,2000,14
+holdout,November labels (primary),ALTER permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-3.7611812586396134,-4.154417354871914,-3.441528189153356,2000,14
+holdout,November labels (primary),ALTER permits,Group median,% MAE gain of LightGBM median (point model) over Group median,13.56689196359284,12.339759158471496,14.938287210535554,2000,14
+holdout,November labels (primary),ALTER permits,Group median,MAE difference: RF reference minus Group median,-3.4826910444982886,-3.782952281316455,-3.1337598383027845,2000,14
+holdout,November labels (primary),ALTER permits,Group median,% MAE gain of RF reference over Group median,12.562354721604203,11.20303383614444,13.809963036295127,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (embedding),MAE: LightGBM median (point model),23.962053132353223,22.865647733180683,24.991580424568063,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (embedding),MAE: RF reference,24.240543346494547,23.092109224420224,25.398322824529536,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (embedding),MAE: Similar permits (embedding),24.80532241555783,23.76528537435527,25.783329148961638,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.8432692832046058,-1.2264999675323909,-0.45367107469907986,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),3.399549778380263,1.8320559613880887,4.904209169121136,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.564779069063281,-1.0256675575208887,-0.005720458570536129,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),2.276846313874369,0.02281125805030501,4.165505748218122,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),23.962053132353223,22.865647733180683,24.991580424568063,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (TF-IDF),MAE: RF reference,24.240543346494547,23.092109224420224,25.398322824529536,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),24.889559877175024,23.635658917304305,26.067855115754174,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-0.9275067448218017,-1.288787674803917,-0.6499220162156049,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),3.7264891360026495,2.6820613727318476,5.057878103836835,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.6490165306804769,-1.1090549683563171,-0.18072702971014395,2000,14
+holdout,November labels (primary),ALTER permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),2.6075854048172933,0.730541751685764,4.368772407010712,2000,14
+holdout,November labels (primary),ALTER permits,RF reference,MAE: LightGBM median (point model),23.962053132353223,22.865647733180683,24.991580424568063,2000,14
+holdout,November labels (primary),ALTER permits,RF reference,MAE: RF reference,24.240543346494547,23.092109224420224,25.398322824529536,2000,14
+holdout,November labels (primary),ALTER permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.2784902141413248,-0.6555997119254219,0.04358410951670359,2000,14
+holdout,November labels (primary),ALTER permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,1.1488612699830327,-0.18074548962529824,2.634673163265535,2000,14
+holdout,November labels (primary),Non-ALTER permits,Overall median,MAE: LightGBM median (point model),14.487415973187076,13.543866365918577,15.56481176156463,2000,14
+holdout,November labels (primary),Non-ALTER permits,Overall median,MAE: RF reference,14.649997437372747,13.745629098842516,15.665867690700052,2000,14
+holdout,November labels (primary),Non-ALTER permits,Overall median,MAE: Overall median,19.895423683978485,18.814704089169865,21.18525641719342,2000,14
+holdout,November labels (primary),Non-ALTER permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-5.408007710791409,-6.046414390905959,-4.827941491930739,2000,14
+holdout,November labels (primary),Non-ALTER permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,27.182169109303288,24.6796312456459,29.941431781802684,2000,14
+holdout,November labels (primary),Non-ALTER permits,Overall median,MAE difference: RF reference minus Overall median,-5.245426246605739,-5.837185304820062,-4.662955557442387,2000,14
+holdout,November labels (primary),Non-ALTER permits,Overall median,% MAE gain of RF reference over Overall median,26.36498890360304,23.925952779013993,28.745224963508267,2000,14
+holdout,November labels (primary),Non-ALTER permits,Group median,MAE: LightGBM median (point model),14.487415973187076,13.543866365918577,15.56481176156463,2000,14
+holdout,November labels (primary),Non-ALTER permits,Group median,MAE: RF reference,14.649997437372747,13.745629098842516,15.665867690700052,2000,14
+holdout,November labels (primary),Non-ALTER permits,Group median,MAE: Group median,17.30742438938365,16.25943483612536,18.37431379239511,2000,14
+holdout,November labels (primary),Non-ALTER permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-2.8200084161965755,-3.5028463425810847,-2.142059696854167,2000,14
+holdout,November labels (primary),Non-ALTER permits,Group median,% MAE gain of LightGBM median (point model) over Group median,16.29363418121511,12.611479247554394,20.017721147371596,2000,14
+holdout,November labels (primary),Non-ALTER permits,Group median,MAE difference: RF reference minus Group median,-2.657426952010905,-3.312543899871585,-2.0074515031310987,2000,14
+holdout,November labels (primary),Non-ALTER permits,Group median,% MAE gain of RF reference over Group median,15.354260069112113,11.788172761661663,18.77786241619705,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (embedding),MAE: LightGBM median (point model),14.487415973187076,13.543866365918577,15.56481176156463,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (embedding),MAE: RF reference,14.649997437372747,13.745629098842516,15.665867690700052,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (embedding),MAE: Similar permits (embedding),15.0720835905123,14.196772274952805,16.089663496860037,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.5846676173252234,-0.8505699603349458,-0.32818444609201225,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),3.879142613654723,2.1634031054493468,5.666175391415163,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.4220861531395528,-0.6183063425865976,-0.22218538012873174,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),2.8004499219023113,1.47059858478929,4.103215498086343,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),14.487415973187076,13.543866365918577,15.56481176156463,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),MAE: RF reference,14.649997437372747,13.745629098842516,15.665867690700052,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),15.192046556741028,14.284235748271755,16.251251452778106,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-0.7046305835539517,-0.933467449398023,-0.475087722037093,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),4.638154450897811,3.1338872244243925,6.203198416310513,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.542049119368281,-0.7419223431646589,-0.35446288335500237,2000,14
+holdout,November labels (primary),Non-ALTER permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),3.5679795828940675,2.3659135221878214,4.836114984552285,2000,14
+holdout,November labels (primary),Non-ALTER permits,RF reference,MAE: LightGBM median (point model),14.487415973187076,13.543866365918577,15.56481176156463,2000,14
+holdout,November labels (primary),Non-ALTER permits,RF reference,MAE: RF reference,14.649997437372747,13.745629098842516,15.665867690700052,2000,14
+holdout,November labels (primary),Non-ALTER permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.16258146418567065,-0.28454899327166494,-0.035317369133916095,2000,14
+holdout,November labels (primary),Non-ALTER permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,1.109771280716532,0.23256442647513587,2.0033113284709017,2000,14
+holdout,Within 208 days (diagnostic),All permits,Overall median,MAE: LightGBM median (point model),15.450631974156783,14.739178966335974,16.11588991401523,2000,14
+holdout,Within 208 days (diagnostic),All permits,Overall median,MAE: RF reference,15.640645402870685,14.912534484999847,16.345846468173075,2000,14
+holdout,Within 208 days (diagnostic),All permits,Overall median,MAE: Overall median,21.03741348132444,20.11084948806354,21.974964351389126,2000,14
+holdout,Within 208 days (diagnostic),All permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-5.586781507167656,-6.168722131773326,-5.002109562610752,2000,14
+holdout,Within 208 days (diagnostic),All permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,26.55640871501249,24.31981185473035,28.59042848995533,2000,14
+holdout,Within 208 days (diagnostic),All permits,Overall median,MAE difference: RF reference minus Overall median,-5.3967680784537535,-5.918793753523364,-4.884170459616413,2000,14
+holdout,Within 208 days (diagnostic),All permits,Overall median,% MAE gain of RF reference over Overall median,25.653192029736125,23.565535243986382,27.432908502982276,2000,14
+holdout,Within 208 days (diagnostic),All permits,Group median,MAE: LightGBM median (point model),15.450631974156783,14.739178966335974,16.11588991401523,2000,14
+holdout,Within 208 days (diagnostic),All permits,Group median,MAE: RF reference,15.640645402870685,14.912534484999847,16.345846468173075,2000,14
+holdout,Within 208 days (diagnostic),All permits,Group median,MAE: Group median,18.266508698634407,17.360166830577086,19.06207888266571,2000,14
+holdout,Within 208 days (diagnostic),All permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-2.815876724477624,-3.3515705403725753,-2.3263317869310414,2000,14
+holdout,Within 208 days (diagnostic),All permits,Group median,% MAE gain of LightGBM median (point model) over Group median,15.415516839778675,13.001775082471383,17.902460133511862,2000,14
+holdout,Within 208 days (diagnostic),All permits,Group median,MAE difference: RF reference minus Group median,-2.625863295763722,-3.0768740183346033,-2.208935279316426,2000,14
+holdout,Within 208 days (diagnostic),All permits,Group median,% MAE gain of RF reference over Group median,14.375288343743705,12.24209423056076,16.42900930734193,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (embedding),MAE: LightGBM median (point model),15.450631974156783,14.739178966335974,16.11588991401523,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (embedding),MAE: RF reference,15.640645402870685,14.912534484999847,16.345846468173075,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (embedding),MAE: Similar permits (embedding),16.09537319947621,15.363104521963967,16.80602940505565,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.6447412253194269,-0.7827876389720362,-0.5068312486394464,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),4.005755053510711,3.1849572705585016,4.829356336766492,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.45472779660552476,-0.5500275540534607,-0.35046485237256064,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),2.825208157461816,2.172948288593025,3.4397230689746165,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),15.450631974156783,14.739178966335974,16.11588991401523,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),MAE: RF reference,15.640645402870685,14.912534484999847,16.345846468173075,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),16.202812246679553,15.45108907320968,16.903957608741912,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-0.7521802725227698,-0.9237416778423918,-0.5912987109257811,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),4.64228222280928,3.722991899588596,5.653603047433361,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.5621668438088676,-0.714882298517619,-0.42726404074560675,2000,14
+holdout,Within 208 days (diagnostic),All permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),3.4695634020203663,2.6525351530265713,4.428913875760824,2000,14
+holdout,Within 208 days (diagnostic),All permits,RF reference,MAE: LightGBM median (point model),15.450631974156783,14.739178966335974,16.11588991401523,2000,14
+holdout,Within 208 days (diagnostic),All permits,RF reference,MAE: RF reference,15.640645402870685,14.912534484999847,16.345846468173075,2000,14
+holdout,Within 208 days (diagnostic),All permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.19001342871390214,-0.34959759741625884,-0.0675564134315248,2000,14
+holdout,Within 208 days (diagnostic),All permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,1.2148694879242454,0.43426886307284546,2.1864616203257654,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Overall median,MAE: LightGBM median (point model),21.16460666233562,20.013689571537554,22.310155410084352,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Overall median,MAE: RF reference,21.43512299676923,20.167995124669773,22.647777338536848,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Overall median,MAE: Overall median,28.3025,26.918674303059433,29.73439852143947,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-7.13789333766438,-7.97811498624997,-6.371906285968342,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,25.220010026196906,22.931271469083143,27.415932849216713,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Overall median,MAE difference: RF reference minus Overall median,-6.867377003230768,-7.696267254210793,-6.122344292405437,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Overall median,% MAE gain of RF reference over Overall median,24.26420635361105,21.803002600731887,26.54631113976123,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Group median,MAE: LightGBM median (point model),21.16460666233562,20.013689571537554,22.310155410084352,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Group median,MAE: RF reference,21.43512299676923,20.167995124669773,22.647777338536848,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Group median,MAE: Group median,24.604583333333334,23.307080960390746,25.87542972409072,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-3.4399766709977158,-3.782389068395508,-3.0924441634145925,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Group median,% MAE gain of LightGBM median (point model) over Group median,13.981040135466829,12.770876049780075,15.331598198058682,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Group median,MAE difference: RF reference minus Group median,-3.1694603365641036,-3.5313856402118815,-2.7713341297155956,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Group median,% MAE gain of RF reference over Group median,12.881585083663017,11.251219995699106,14.364120397841422,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),MAE: LightGBM median (point model),21.16460666233562,20.013689571537554,22.310155410084352,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),MAE: RF reference,21.43512299676923,20.167995124669773,22.647777338536848,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),MAE: Similar permits (embedding),21.945104166666667,20.791346391419623,23.022169460766946,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.7804975043310485,-1.098106029460381,-0.4447631204415336,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),3.556590565273227,2.003997132498347,4.989493827861247,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.5099811698974364,-0.9465638923684216,0.006408342391875912,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),2.32389496091829,-0.02975701188988582,4.333536302767173,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),21.16460666233562,20.013689571537554,22.310155410084352,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),MAE: RF reference,21.43512299676923,20.167995124669773,22.647777338536848,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),22.054583333333333,20.81047259338608,23.205334636562164,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-0.889976670997715,-1.206227252188706,-0.6533386811327243,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),4.035336589889698,3.0076327651107877,5.43979679084566,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.6194603365641029,-1.0166439388406177,-0.21211772322741748,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),2.8087600985317622,0.9356354336081294,4.6331326291543125,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,RF reference,MAE: LightGBM median (point model),21.16460666233562,20.013689571537554,22.310155410084352,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,RF reference,MAE: RF reference,21.43512299676923,20.167995124669773,22.647777338536848,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.2705163344336121,-0.6035052919277413,0.01474353141266206,2000,14
+holdout,Within 208 days (diagnostic),ALTER permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,1.2620237097514448,-0.06901297710841942,2.724694454465341,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Overall median,MAE: LightGBM median (point model),13.009848980185225,12.263319908686974,13.77381892775283,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Overall median,MAE: RF reference,13.165474765626493,12.41169567981757,13.931780229272707,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Overall median,MAE: Overall median,17.93405713268666,17.028562434596537,18.821601898571426,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Overall median,MAE difference: LightGBM median (point model) minus Overall median,-4.924208152501436,-5.575745771756397,-4.331487335674199,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Overall median,% MAE gain of LightGBM median (point model) over Overall median,27.457301580279683,24.60269170112065,30.482015670511803,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Overall median,MAE difference: RF reference minus Overall median,-4.7685823670601675,-5.339234238806571,-4.208604096415411,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Overall median,% MAE gain of RF reference over Overall median,26.589534826277184,23.84849880297576,29.306361276452336,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Group median,MAE: LightGBM median (point model),13.009848980185225,12.263319908686974,13.77381892775283,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Group median,MAE: RF reference,13.165474765626493,12.41169567981757,13.931780229272707,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Group median,MAE: Group median,15.55913500044496,14.673304477983354,16.361540201536446,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Group median,MAE difference: LightGBM median (point model) minus Group median,-2.549286020259734,-3.2726858195663047,-1.8644345889107536,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Group median,% MAE gain of LightGBM median (point model) over Group median,16.38449708281874,12.17472897353689,20.582439795727282,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Group median,MAE difference: RF reference minus Group median,-2.3936602348184657,-3.067394071416957,-1.7398598012716746,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Group median,% MAE gain of RF reference over Group median,15.384275763080737,11.37999367011092,19.26946781336695,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),MAE: LightGBM median (point model),13.009848980185225,12.263319908686974,13.77381892775283,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),MAE: RF reference,13.165474765626493,12.41169567981757,13.931780229272707,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),MAE: Similar permits (embedding),13.596600516151998,12.844845422617107,14.361033914250891,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),MAE difference: LightGBM median (point model) minus Similar permits (embedding),-0.5867515359667728,-0.8436787362442467,-0.3534674616788598,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),% MAE gain of LightGBM median (point model) over Similar permits (embedding),4.315428222442403,2.6130022606155845,6.208813411509982,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),MAE difference: RF reference minus Similar permits (embedding),-0.4311257505255046,-0.6068819896411349,-0.26033306652612925,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (embedding),% MAE gain of RF reference over Similar permits (embedding),3.170834871653039,1.9112152372389166,4.486062763754463,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),MAE: LightGBM median (point model),13.009848980185225,12.263319908686974,13.77381892775283,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),MAE: RF reference,13.165474765626493,12.41169567981757,13.931780229272707,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),MAE: Similar permits (TF-IDF),13.703168105366201,12.932211043822381,14.466292866845153,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),MAE difference: LightGBM median (point model) minus Similar permits (TF-IDF),-0.6933191251809756,-0.9180730393352902,-0.4841794014674994,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),% MAE gain of LightGBM median (point model) over Similar permits (TF-IDF),5.059553526964833,3.5976654340896843,6.71759074810473,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),MAE difference: RF reference minus Similar permits (TF-IDF),-0.5376933397397075,-0.7189670072962645,-0.3767789935815882,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,Similar permits (TF-IDF),% MAE gain of RF reference over Similar permits (TF-IDF),3.9238615158573817,2.7590934306222628,5.238767976666683,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,RF reference,MAE: LightGBM median (point model),13.009848980185225,12.263319908686974,13.77381892775283,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,RF reference,MAE: RF reference,13.165474765626493,12.41169567981757,13.931780229272707,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,RF reference,MAE difference: LightGBM median (point model) minus RF reference,-0.15562578544126815,-0.28353874152945047,-0.04513330300204189,2000,14
+holdout,Within 208 days (diagnostic),Non-ALTER permits,RF reference,% MAE gain of LightGBM median (point model) over RF reference,1.182074997003441,0.3461903052602991,2.149574589291522,2000,14

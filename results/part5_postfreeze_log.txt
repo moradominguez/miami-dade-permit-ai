@@ -1,0 +1,28 @@
+2026-11-19 11:29:07  05 post-freeze CV (knn) started; test window and holdout NOT used
+2026-11-19 11:31:21  knn: rich lookup for 82,616 training-window permits (106s); jurisdiction codes: 38
+2026-11-19 11:31:23  05 post-freeze CV (knn) done in 2.3 min
+2026-11-19 11:31:30  05 post-freeze CV (char) started; test window and holdout NOT used
+2026-11-19 11:32:48  char: november fold 1 (53s)
+2026-11-19 11:33:59  char: november fold 2 (71s)
+2026-11-19 11:35:22  char: november fold 3 (83s)
+2026-11-19 11:36:56  char: november fold 4 (93s)
+2026-11-19 11:38:48  char: gate vs Part 3 fold 5 seed 42 |diff| 3.55e-15
+2026-11-19 11:38:48  char: november fold 5 (112s)
+2026-11-19 11:39:39  char: asof fold 1 (52s)
+2026-11-19 11:40:46  char: asof fold 2 (67s)
+2026-11-19 11:42:06  char: asof fold 3 (80s)
+2026-11-19 11:43:36  char: asof fold 4 (89s)
+2026-11-19 11:45:12  char: asof fold 5 (96s)
+2026-11-19 11:45:12  05 post-freeze CV (char) done in 13.7 min
+2026-11-19 11:45:13  05 post-freeze CV (alter) started; test window and holdout NOT used
+2026-11-19 11:45:46  alter: november fold 1 (9s)
+2026-11-19 11:46:01  alter: november fold 2 (15s)
+2026-11-19 11:46:21  alter: november fold 3 (20s)
+2026-11-19 11:46:45  alter: november fold 4 (24s)
+2026-11-19 11:47:09  alter: november fold 5 (24s)
+2026-11-19 11:47:17  alter: asof fold 1 (8s)
+2026-11-19 11:47:32  alter: asof fold 2 (15s)
+2026-11-19 11:47:50  alter: asof fold 3 (19s)
+2026-11-19 11:48:13  alter: asof fold 4 (23s)
+2026-11-19 11:48:36  alter: asof fold 5 (23s)
+2026-11-19 11:48:36  05 post-freeze CV (alter) done in 3.4 min

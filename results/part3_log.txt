@@ -1,0 +1,90 @@
+2026-11-17 16:15:58  02c started
+2026-11-17 16:16:41  02c november folds done
+2026-11-17 16:17:04  02c asof folds done
+2026-11-17 16:17:05  02c done in 1.1 min
+2026-11-17 16:23:48  03_text started
+2026-11-17 16:24:07  1. loaded
+2026-11-17 16:25:13  1. november fold 1: 18 configurations in 66s
+2026-11-17 16:26:37  1. november fold 2: 18 configurations in 83s
+2026-11-17 16:28:19  1. november fold 3: 18 configurations in 102s
+2026-11-17 16:30:16  1. november fold 4: 18 configurations in 117s
+2026-11-17 16:32:34  1. november fold 5: 18 configurations in 137s
+2026-11-17 16:32:58  1. asof fold 1: 18 configurations in 24s
+2026-11-17 16:33:30  1. asof fold 2: 18 configurations in 32s
+2026-11-17 16:34:06  1. asof fold 3: 18 configurations in 36s
+2026-11-17 16:34:48  1. asof fold 4: 18 configurations in 42s
+2026-11-17 16:35:35  1. asof fold 5: 18 configurations in 46s
+2026-11-17 16:35:46  1. experiment done
+2026-11-17 16:36:09  1. summary and CIs saved
+2026-11-17 16:36:11  2. term associations saved
+2026-11-17 16:36:11  3. regex agreement saved
+2026-11-17 16:36:11  5. done in 12.4 min; 26 ledger rows
+2026-11-17 16:37:56  03_text started
+2026-11-17 16:38:14  1. loaded
+2026-11-17 16:39:34  1. november fold 1: 20 configurations in 80s
+2026-11-17 16:41:16  1. november fold 2: 20 configurations in 102s
+2026-11-17 16:43:21  1. november fold 3: 20 configurations in 125s
+2026-11-17 16:45:45  1. november fold 4: 20 configurations in 143s
+2026-11-17 16:48:21  1. november fold 5: 20 configurations in 156s
+2026-11-17 16:48:48  1. asof fold 1: 20 configurations in 27s
+2026-11-17 16:49:25  1. asof fold 2: 20 configurations in 37s
+2026-11-17 16:50:08  1. asof fold 3: 20 configurations in 43s
+2026-11-17 16:50:57  1. asof fold 4: 20 configurations in 49s
+2026-11-17 16:51:54  1. asof fold 5: 20 configurations in 56s
+2026-11-17 16:52:07  1. experiment done
+2026-11-17 16:52:33  1. summary and CIs saved
+2026-11-17 16:52:35  2. term associations saved
+2026-11-17 16:52:35  3. regex agreement saved
+2026-11-17 16:52:35  5. done in 14.7 min; 28 ledger rows
+2026-11-17 20:32:33  03_text started
+2026-11-17 20:32:52  1. loaded
+2026-11-17 20:34:16  1. november fold 1: 20 configurations in 84s
+2026-11-17 20:36:09  1. november fold 2: 20 configurations in 113s
+2026-11-17 20:38:28  1. november fold 3: 20 configurations in 139s
+2026-11-17 20:41:03  1. november fold 4: 20 configurations in 155s
+2026-11-17 20:43:55  1. november fold 5: 20 configurations in 171s
+2026-11-17 20:44:23  1. asof fold 1: 20 configurations in 29s
+2026-11-17 20:45:01  1. asof fold 2: 20 configurations in 38s
+2026-11-17 20:45:48  1. asof fold 3: 20 configurations in 47s
+2026-11-17 20:46:43  1. asof fold 4: 20 configurations in 55s
+2026-11-17 20:47:45  1. asof fold 5: 20 configurations in 62s
+2026-11-17 20:48:01  1. experiment done
+2026-11-17 20:48:39  1. summary and CIs saved
+2026-11-17 20:48:40  2. term associations saved
+2026-11-17 20:48:41  3. regex agreement saved
+2026-11-17 20:48:41  5. done in 16.1 min; 28 ledger rows
+2026-11-17 20:49:11  03_text started
+2026-11-17 20:49:33  1. loaded
+2026-11-17 20:51:52  1. november fold 1: 32 configurations in 139s
+2026-11-17 20:54:53  1. november fold 2: 32 configurations in 181s
+2026-11-17 20:58:44  1. november fold 3: 32 configurations in 231s
+2026-11-17 21:03:15  1. november fold 4: 32 configurations in 271s
+2026-11-17 21:08:35  1. november fold 5: 32 configurations in 320s
+2026-11-17 21:09:27  1. asof fold 1: 32 configurations in 51s
+2026-11-17 21:10:43  1. asof fold 2: 32 configurations in 76s
+2026-11-17 21:12:32  1. asof fold 3: 32 configurations in 109s
+2026-11-17 21:14:43  1. asof fold 4: 32 configurations in 131s
+2026-11-17 21:17:21  1. asof fold 5: 32 configurations in 158s
+2026-11-17 21:17:47  1. experiment done
+2026-11-17 21:19:08  1. summary and CIs saved
+2026-11-17 21:19:10  2. term associations saved
+2026-11-17 21:19:10  3. regex agreement saved
+2026-11-17 21:25:53  note: run above died (out of memory) in section 4; 03_knn_embedding.pkl built in a separate process with the same code; full rerun follows
+2026-11-17 21:25:56  03_text started
+2026-11-17 21:26:18  1. loaded
+2026-11-17 21:28:38  1. november fold 1: 32 configurations in 140s
+2026-11-17 21:31:45  1. november fold 2: 32 configurations in 187s
+2026-11-17 21:35:40  1. november fold 3: 32 configurations in 235s
+2026-11-17 21:40:20  1. november fold 4: 32 configurations in 280s
+2026-11-17 21:45:49  1. november fold 5: 32 configurations in 330s
+2026-11-17 21:46:44  1. asof fold 1: 32 configurations in 55s
+2026-11-17 21:48:06  1. asof fold 2: 32 configurations in 82s
+2026-11-17 21:49:51  1. asof fold 3: 32 configurations in 105s
+2026-11-17 21:52:00  1. asof fold 4: 32 configurations in 129s
+2026-11-17 21:54:36  1. asof fold 5: 32 configurations in 156s
+2026-11-17 21:55:02  1. experiment done
+2026-11-17 21:56:22  1. summary and CIs saved
+2026-11-17 21:56:24  2. term associations saved
+2026-11-17 21:56:24  3. regex agreement saved
+2026-11-17 21:56:26  4. embedding similar-permit baseline saved
+2026-11-17 21:56:26  5. done in 30.5 min; 44 ledger rows

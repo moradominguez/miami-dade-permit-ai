@@ -1,0 +1,29 @@
+Quantity,Point,CI low,CI high,B,Weeks,Regime
+MAE: RF depth 25,22.34,21.859,22.843,2000,56,reported
+MAE: Ridge + TF-IDF,23.585,23.047,24.199,2000,56,reported
+MAE: Group median,25.902,25.299,26.571,2000,56,reported
+MAE difference: RF depth 25 minus Group median,-3.562,-3.911,-3.262,2000,56,reported
+% MAE gain of RF depth 25 over Group median,13.751,12.738,14.808,2000,56,reported
+MAE difference: Ridge + TF-IDF minus Group median,-2.317,-2.609,-2.042,2000,56,reported
+% MAE gain of Ridge + TF-IDF over Group median,8.944,7.938,9.95,2000,56,reported
+MAE: RF depth 25,23.94,23.374,24.55,2000,56,november
+MAE: Ridge + TF-IDF,25.202,24.548,25.896,2000,56,november
+MAE: Group median,27.698,27.0,28.465,2000,56,november
+MAE difference: RF depth 25 minus Group median,-3.758,-4.13,-3.442,2000,56,november
+% MAE gain of RF depth 25 over Group median,13.568,12.57,14.64,2000,56,november
+MAE difference: Ridge + TF-IDF minus Group median,-2.495,-2.787,-2.232,2000,56,november
+% MAE gain of Ridge + TF-IDF over Group median,9.009,8.09,9.929,2000,56,november
+MAE: RF depth 25,16.448,16.076,16.845,2000,56,asof
+MAE: Ridge + TF-IDF,17.488,17.113,17.878,2000,56,asof
+MAE: Group median,19.034,18.566,19.538,2000,56,asof
+MAE difference: RF depth 25 minus Group median,-2.586,-2.834,-2.361,2000,56,asof
+% MAE gain of RF depth 25 over Group median,13.588,12.502,14.666,2000,56,asof
+MAE difference: Ridge + TF-IDF minus Group median,-1.546,-1.82,-1.251,2000,56,asof
+% MAE gain of Ridge + TF-IDF over Group median,8.125,6.669,9.412,2000,56,asof
+MAE: RF depth 25,15.206,14.88,15.529,2000,56,complete208
+MAE: Ridge + TF-IDF,15.893,15.546,16.255,2000,56,complete208
+MAE: Group median,17.509,17.138,17.894,2000,56,complete208
+MAE difference: RF depth 25 minus Group median,-2.303,-2.514,-2.108,2000,56,complete208
+% MAE gain of RF depth 25 over Group median,13.152,12.141,14.191,2000,56,complete208
+MAE difference: Ridge + TF-IDF minus Group median,-1.615,-1.832,-1.365,2000,56,complete208
+% MAE gain of Ridge + TF-IDF over Group median,9.226,7.842,10.34,2000,56,complete208

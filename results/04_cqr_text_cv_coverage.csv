@@ -1,0 +1,36 @@
+Check,Group,Permits,Coverage (%),Median width (days)
+"Forward: correction from folds 2-4, applied to fold 5",All,14485,81.24956851915775,27.176658658660532
+"Forward: correction from folds 2-4, applied to fold 5",ALTER - INTERIOR,2483,81.43374949657672,68.64451237381506
+"Forward: correction from folds 2-4, applied to fold 5",NEW,2301,83.74619730551935,7.288562592623435
+"Forward: correction from folds 2-4, applied to fold 5",ALTER - EXTERIOR,2154,80.03714020427113,58.155005271429815
+"Forward: correction from folds 2-4, applied to fold 5",RE-ROOF/REPAIR,1794,80.88071348940915,17.98340922434359
+"Forward: correction from folds 2-4, applied to fold 5",EXPEDIT CHANGE OUT,1243,81.65728077232502,16.022147324084855
+"Forward: correction from folds 2-4, applied to fold 5",REPAIR,966,83.54037267080744,20.49169689408354
+"Forward: correction from folds 2-4, applied to fold 5",ADDITION - DETACHED,954,82.70440251572327,8.278613332910293
+"Forward: correction from folds 2-4, applied to fold 5",FENCE NOMASONRY,602,78.23920265780731,83.71365750563827
+"Forward: correction from folds 2-4, applied to fold 5",ADDITION - ATTACHED,466,80.90128755364807,11.101427184420544
+"Forward: correction from folds 2-4, applied to fold 5",ENT REPLACEMENT,409,80.440097799511,54.32690341268566
+"Forward: correction from folds 2-4, applied to fold 5",DEMOLISH,293,78.15699658703072,45.281921796710805
+"Forward: correction from folds 2-4, applied to fold 5",ROOF MOUNTED INSTAL,191,83.7696335078534,45.99677367899404
+"Forward: correction from folds 2-4, applied to fold 5",ALTER types (all),4637,80.78499029544965,64.82138693528566
+"Forward: correction from folds 2-4, applied to fold 5","All (raw 0.1/0.9, no correction)",14485,74.4356230583362,26.264366159208897
+"Forward: correction from folds 2-4, applied to fold 5",Permits the July file missed,116,5.172413793103448,189.22318038795163
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",All,55281,80.04015846312477,27.698684329539912
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",ALTER - INTERIOR,9568,79.23285953177258,66.29158596770006
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",ALTER - EXTERIOR,8373,77.48716111310164,59.538481565359554
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",RE-ROOF/REPAIR,8013,81.61737177087234,16.27540838669118
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",NEW,7892,82.15914850481501,10.003442984718074
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",EXPEDIT CHANGE OUT,4593,79.42521227955585,17.51930590271516
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",ADDITION - DETACHED,3446,83.11085316308764,11.537719512334075
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",REPAIR,3331,80.6364455118583,21.869665915060715
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",FENCE NOMASONRY,2175,79.81609195402298,81.24916176651911
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",ADDITION - ATTACHED,1950,80.97435897435898,11.532578792559036
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",ENT REPLACEMENT,1639,80.47589993898718,51.80366199805516
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",DEMOLISH,993,79.15407854984893,47.552775617278
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",ROOF MOUNTED INSTAL,837,81.60095579450419,36.84955849475911
+"Pooled folds 2-5, final correction (overall is in-sample by construction)",ALTER types (all),17941,78.41814837522992,63.65718065815949
+"Per fold, final correction (fold 1 not used for calibration)",Fold 1,13018,67.69088953756336,22.62258933267303
+"Per fold, final correction (fold 1 not used for calibration)",Fold 2,11921,78.18974918211559,29.63254921716174
+"Per fold, final correction (fold 1 not used for calibration)",Fold 3,14598,80.25756953007262,27.730710348784005
+"Per fold, final correction (fold 1 not used for calibration)",Fold 4,14277,80.39504097499474,26.329862716677834
+"Per fold, final correction (fold 1 not used for calibration)",Fold 5,14485,80.9941318605454,27.072041873686082

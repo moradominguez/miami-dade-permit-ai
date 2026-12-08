@@ -1,0 +1,8 @@
+New,Against,Folds better,Mean change (days),Snapshot-matched change,Margin 2*SD,Keep
+F1 minus application_month,F0 October features,2/5,0.0016671439638749064,-0.023583698024403077,0.011616309824368464,False
+F2 F1 + workload (filed),F1 minus application_month,0/5,0.11935001338255873,0.06531490714006338,0.011616309824368464,False
+F3 F1 + workload (issued),F1 minus application_month,1/5,0.12849237376341022,0.1232418003521012,0.011616309824368464,False
+F4 F1 + similar past permits,F1 minus application_month,1/5,-0.01882399012028415,0.02631724894523657,0.011616309824368464,False
+F5 F1 + workload (issued) + similar,F4 F1 + similar past permits,1/5,0.0745445036262268,0.0686405029988073,0.011616309824368464,False
+F6 F0 + similar past permits,F0 October features,1/5,-0.0046383208660756734,0.02748060867119051,0.011616309824368464,False
+F4 F1 + similar past permits,F0 October features,1/5,-0.017156846156409243,0.002733550920833494,0.011616309824368464,False

@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Permit Timing Estimator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a guided top-to-bottom flow — ask, answer, explain — then the evidence for reviewers. */
+:root{
+  /* Hydrangea: chartreuse C9C785, sage 9CBAAF, sage-grey 738C88, periwinkle 81A1C3, slate 5D769C.
+     Accents are darkened from the swatches to clear 4.5:1 on white. The palette is entirely cool,
+     so the one warm tone carries "slower" and nothing else. */
+  --bg:#eff5f4; --surface:#ffffff; --surface-2:#e3edea; --sunk:#e6efee;
+  --fg:#223540; --fg-dim:#566c79; --fg-faint:#85979f;
+  --line:#d7e3e0; --line-strong:#b6c8c7;
+  --accent:#44618c; --accent-2:#81a1c3; --accent-soft:#e5ecf4; --accent-ink:#35507a; --on-accent:#ffffff;
+  --fast:#4b7a6c; --fast-soft:#e0eeea;
+  --slow:#a0603a; --slow-soft:#f5e7de;
+  --f-display:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+/* The palette is a light one, taken from a photograph, so the page commits to it rather than
+   following the viewer's system theme. Dark is available on request, under its own attribute so
+   the host's theme cannot override the choice. */
+:root[data-ui="dark"]{
+  --bg:#121c21; --surface:#1a262c; --surface-2:#233238; --sunk:#0e171c;
+  --fg:#e5efee; --fg-dim:#9cb1b2; --fg-faint:#7a8e93;
+  --line:#2c3c43; --line-strong:#3f535b;
+  --accent:#81a1c3; --accent-2:#9cbaaf; --accent-soft:#1b2d3e; --accent-ink:#b0c8e1; --on-accent:#121c21;
+  --fast:#8fc0b0; --fast-soft:#17291f;
+  --slow:#d2906a; --slow-soft:#2e1d14;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.18}
+h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:700;letter-spacing:-.03em}
+h2{font-size:clamp(1.3rem,3vw,1.75rem);font-weight:700;letter-spacing:-.02em}
+h3{font-size:1.02rem;font-weight:600}
+h4{font-size:.86rem;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.dim{color:var(--fg-dim)}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(160deg,var(--accent-soft) 0%,var(--bg) 62%);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 3.2rem);padding-bottom:2.6rem}
+.hero .wrap{display:flex;flex-direction:column;gap:.9rem}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.herotop{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.themebtn{font:inherit;font-size:.76rem;font-weight:500;padding:.34rem .8rem;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--fg-dim);cursor:pointer}
+.themebtn:hover{border-color:var(--accent);color:var(--fg)}
+.lede{font-size:clamp(1rem,2vw,1.12rem);max-width:60ch;color:var(--fg-dim)}
+.byline{font-size:.8rem;color:var(--fg-faint)}
+
+/* ---------- steps ---------- */
+section{padding-block:2.8rem}
+.step{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem}
+.stepno{display:grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:50%;
+  background:var(--accent);color:var(--on-accent);font-family:var(--f-mono);font-size:.82rem;font-weight:500;flex:none}
+.shead{margin-bottom:1.5rem}
+.shead p{font-size:.95rem;color:var(--fg-dim);max-width:66ch;margin-top:.45rem}
+
+/* ---------- form ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.3rem;min-width:0}
+.formgrid{display:grid;gap:1rem}
+.fgroup{border:none;margin:0;padding:0;min-width:0}
+.fgroup legend{font-family:var(--f-display);font-size:.95rem;font-weight:600;padding:0 0 .15rem}
+.fgroup .hint{font-size:.82rem;color:var(--fg-dim);margin-bottom:.8rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem}
+.field{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.field label{font-size:.82rem;font-weight:500}
+.field .sub{font-size:.74rem;color:var(--fg-faint);line-height:1.35}
+.field input,.field select{font:inherit;font-size:.9rem;font-family:var(--f-body);padding:.55rem .6rem;
+  border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);color:var(--fg);width:100%;min-width:0}
+.field input[type="number"]{font-family:var(--f-mono)}
+.field select[multiple]{height:8.5rem;font-size:.84rem}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.check{display:flex;align-items:flex-start;gap:.5rem;font-size:.87rem}
+.check input{width:auto;margin-top:.28rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:.3rem}
+button{font:inherit;cursor:pointer;border-radius:8px}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-primary{font-size:.95rem;font-weight:600;padding:.72rem 1.4rem;border:1px solid var(--accent);
+  background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{font-size:.88rem;font-weight:500;padding:.6rem 1rem;border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--fg)}
+.btn-ghost:hover:not(:disabled){border-color:var(--accent)}
+.btn-ghost:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------- result ---------- */
+.resultwrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:1.6rem;align-items:center}
+@media (max-width:780px){.resultwrap{grid-template-columns:minmax(0,1fr)}}
+.gauge{width:100%;max-width:320px;margin:0 auto;display:block}
+.gauge-mid{font-family:var(--f-mono);font-weight:500;letter-spacing:-.03em}
+.verdict{font-size:clamp(1.05rem,2.2vw,1.3rem);font-family:var(--f-display);font-weight:600;line-height:1.35}
+.verdict em{font-style:normal;color:var(--accent)}
+.plain{font-size:.95rem;color:var(--fg-dim);margin-top:.7rem;max-width:58ch}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{display:inline-flex;align-items:baseline;gap:.4rem;font-size:.82rem;padding:.35rem .7rem;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--line)}
+.chip b{font-family:var(--f-mono);font-weight:500}
+.chip.fast{background:var(--fast-soft);border-color:transparent;color:var(--fast)}
+.chip.slow{background:var(--slow-soft);border-color:transparent;color:var(--slow)}
+
+/* ---------- drivers ---------- */
+.drivers{display:grid;gap:.45rem;margin-top:.3rem}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:.8rem;align-items:center;font-size:.88rem}
+@media (max-width:620px){.drow{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;gap:.5rem;font-size:.82rem}}
+.dname{min-width:0;overflow-wrap:anywhere}
+.dname small{display:block;color:var(--fg-faint);font-size:.75rem;line-height:1.3}
+.dtrack{position:relative;height:1.5rem;background:var(--surface-2);border-radius:4px}
+.dtrack::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line-strong)}
+.dbar{position:absolute;top:4px;bottom:4px;border-radius:3px;min-width:2px}
+.dbar.pos{background:var(--slow);left:50%}
+.dbar.neg{background:var(--fast);right:50%}
+.dval{font-family:var(--f-mono);font-size:.8rem;min-width:4.4rem;text-align:right}
+.dval.pos{color:var(--slow)} .dval.neg{color:var(--fast)}
+.legend{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.78rem;color:var(--fg-dim);margin-bottom:.7rem}
+.legend i{display:inline-block;width:.65rem;height:.65rem;border-radius:2px;margin-right:.35rem;vertical-align:-1px}
+
+/* ---------- claude panel ---------- */
+.ai{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:1.2rem;margin-top:1.4rem}
+.ai h3{color:var(--accent-ink)}
+.ai .note{font-size:.84rem;color:var(--fg-dim);margin:.3rem 0 .9rem;max-width:70ch}
+.out{margin-top:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem;
+  font-size:.93rem;white-space:pre-wrap;min-height:2.6rem}
+.out:empty{display:none}
+.unavail{font-size:.86rem;color:var(--fg-dim);background:var(--surface);border:1px solid var(--line);
+  border-radius:8px;padding:.85rem;margin-top:1.4rem}
+
+/* ---------- evidence ---------- */
+.band{background:var(--sunk);border-top:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:.9rem;margin-bottom:1.5rem}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.tile .v{font-family:var(--f-mono);font-size:1.5rem;font-weight:500;letter-spacing:-.02em;display:block}
+.tile .k{font-size:.78rem;color:var(--fg-dim);display:block;margin-top:.25rem;line-height:1.4}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:.8rem}
+details[open]{padding-bottom:.4rem}
+summary{cursor:pointer;padding:.85rem 1.1rem;font-weight:600;font-size:.92rem;font-family:var(--f-display)}
+summary::marker{color:var(--accent)}
+details .inner{padding:0 1.1rem .6rem}
+details .inner>p{font-size:.88rem;color:var(--fg-dim);margin-bottom:.8rem;max-width:72ch}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.83rem;min-width:620px;background:var(--surface)}
+th,td{text-align:right;padding:.52rem .7rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.69rem;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-dim);font-weight:600;background:var(--surface-2)}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:168px}
+td.n{font-family:var(--f-mono)}
+tr:last-child td{border-bottom:none}
+tr.hero-row td{background:var(--accent-soft);font-weight:600}
+.ci{color:var(--fg-faint);font-size:.75rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+.tab{font-size:.8rem;font-weight:500;padding:.38rem .75rem;border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--fg-dim);border-radius:999px}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.cov{display:grid;gap:.3rem}
+.covrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:.7rem;align-items:center;font-size:.82rem}
+.covtrack{position:relative;height:1.2rem;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.covtrack .target{position:absolute;top:0;bottom:0;left:80%;width:2px;background:var(--fg-dim);z-index:2}
+.covfill{position:absolute;left:0;top:0;bottom:0;background:var(--accent);opacity:.85}
+.covfill.under{background:var(--slow)}
+.covval{font-family:var(--f-mono);font-size:.79rem;min-width:4.4rem;text-align:right}
+.lims{display:grid;gap:.6rem}
+.lim{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.85rem;background:var(--surface);
+  border:1px solid var(--line);border-left:3px solid var(--slow);border-radius:8px;padding:.8rem .95rem}
+.lim .fig{font-family:var(--f-mono);font-size:1rem;font-weight:500;color:var(--slow);white-space:nowrap}
+.lim .txt{font-size:.86rem;min-width:0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:.9rem}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;min-width:0}
+.case h4{margin-bottom:.5rem}
+.case .nums{display:flex;gap:1.1rem;font-family:var(--f-mono);font-size:.82rem;margin-bottom:.7rem;flex-wrap:wrap}
+.case .nums span{display:flex;flex-direction:column}
+.case .nums i{font-style:normal;font-size:.68rem;color:var(--fg-faint);font-family:var(--f-body)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 34% auto;gap:.5rem;align-items:center;font-size:.76rem;padding:.16rem 0}
+.strack{position:relative;height:1rem;background:var(--surface-2);border-radius:3px}
+.strack::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line-strong)}
+.sbar{position:absolute;top:2px;bottom:2px;border-radius:2px;min-width:2px}
+.sbar.neg{background:var(--fast);right:50%} .sbar.pos{background:var(--slow);left:50%}
+.sval{font-family:var(--f-mono);font-size:.69rem;color:var(--fg-faint);min-width:2.8rem;text-align:right}
+
+footer{border-top:1px solid var(--line);background:var(--surface);padding-block:1.8rem 2.4rem;font-size:.79rem;color:var(--fg-dim)}
+footer dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3rem .9rem;margin:.8rem 0 0}
+footer dt{font-weight:600;white-space:nowrap}
+footer dd{margin:0;font-family:var(--f-mono);font-size:.74rem;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="hero">
+  <div class="wrap">
+    <div class="herotop">
+      <span class="eyebrow">Miami-Dade County building permits</span>
+      <button type="button" class="themebtn" id="themeBtn">Dark</button>
+    </div>
+    <h1>How long will your permit take?</h1>
+    <p class="lede">Answer a few questions about the job and get an estimated time from filing to
+      issuance, how confident that estimate is, and which parts of your application are pushing it
+      up or down. Everything runs on your own device.</p>
+    <p class="byline">Andres Castellanos &amp; Mora Dominguez · Mentor: Dr. Samira Zad ·
+      Instructor: Dr. Ananda Mondal · Florida International University</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="shead">
+      <div class="step"><span class="stepno">1</span><h2>Tell us about the permit</h2></div>
+      <p>Fill in what you know. Anything you leave blank is treated as typical for Miami-Dade, so
+        you can get a rough answer in a few seconds and refine it afterwards.</p>
+    </div>
+
+    <form id="scoreForm" class="card formgrid" autocomplete="off">
+      <fieldset class="fgroup">
+        <legend>What is the work?</legend>
+        <p class="hint">These four fields matter most.</p>
+        <div class="row">
+          <div class="field"><label for="appType">Type of work</label>
+            <select id="appType"></select></div>
+          <div class="field"><label for="permitType">Trade</label>
+            <select id="permitType"></select>
+            <span class="sub">Building, electrical, mechanical, plumbing…</span></div>
+          <div class="field"><label for="rc">Property type</label>
+            <select id="rc"></select></div>
+          <div class="field"><label for="use">How the building is used</label>
+            <select id="use"></select></div>
+        </div>
+        <div class="field" style="margin-top:.85rem">
+          <label for="comments">Short description, as it appears on the application</label>
+          <input id="comments" type="text" maxlength="60" placeholder="RE ROOF">
+          <span class="sub">The county truncates this field at about 19 characters, so keep it short.</span>
+        </div>
+      </fieldset>
+
+      <fieldset class="fgroup">
+        <legend>How big is the job?</legend>
+        <div class="row">
+          <div class="field"><label for="value">Estimated value</label>
+            <input id="value" type="number" min="0" step="any" placeholder="23000">
+            <span class="sub">US dollars</span></div>
+          <div class="field"><label for="sqft">Floor area</label>
+            <input id="sqft" type="number" min="0" step="any" placeholder="1518">
+            <span class="sub">Square feet</span></div>
+          <div class="field"><label for="units">Units</label>
+            <input id="units" type="number" min="0" step="1" placeholder="1"></div>
+          <div class="field"><label for="floors">Floors</label>
+            <input id="floors" type="number" min="0" step="1" placeholder="1"></div>
+        </div>
+        <div class="field" style="margin-top:.85rem">
+          <label for="codes">Work categories</label>
+          <select id="codes" multiple></select>
+          <span class="sub">Hold ctrl (or cmd on a Mac) to pick more than one.</span>
+        </div>
+        <div class="check" style="margin-top:.85rem">
+          <input id="master" type="checkbox">
+          <label for="master">This is filed under an existing master permit</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fgroup">
+        <legend>Who is filing it?</legend>
+        <p class="hint">A contractor's history with the county turns out to matter a lot.</p>
+        <div class="check" style="margin-bottom:.85rem">
+          <input id="newContractor" type="checkbox">
+          <label for="newContractor">First permit from this contractor</label>
+        </div>
+        <div class="row">
+          <div class="field"><label for="ctrDays">Their permits usually take</label>
+            <input id="ctrDays" type="number" min="0" step="1" placeholder="4">
+            <span class="sub">Days, on average</span></div>
+          <div class="field"><label for="ctrPrior">Permits filed before this one</label>
+            <input id="ctrPrior" type="number" min="0" step="1" placeholder="13"></div>
+          <div class="field"><label for="filed">Filing date</label>
+            <input id="filed" type="date"></div>
+        </div>
+      </fieldset>
+
+      <div class="cta">
+        <button type="submit" class="btn-primary" id="goBtn">Estimate processing time</button>
+        <button type="button" class="btn-ghost" id="resetBtn">Reset to a typical permit</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="shead">
+      <div class="step"><span class="stepno">2</span><h2>Your estimate</h2></div>
+    </div>
+    <div class="card">
+      <div class="resultwrap">
+        <div><svg class="gauge" id="gauge" viewBox="0 0 240 200" role="img" aria-labelledby="gaugeLabel"><title id="gaugeLabel">Estimated processing time</title></svg></div>
+        <div>
+          <p class="verdict" id="verdict">Fill in the form above and press estimate.</p>
+          <p class="plain" id="plain"></p>
+          <div class="chips" id="chips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="shead">
+      <div class="step"><span class="stepno">3</span><h2>What is moving the estimate</h2></div>
+      <p>Each bar shows what happens if that one answer were typical for Miami-Dade instead of what
+        you entered, with everything else unchanged. Bars to the right add time; bars to the left
+        take it away.</p>
+    </div>
+    <div class="card">
+      <div class="legend">
+        <span><i style="background:var(--slow)"></i>makes it slower</span>
+        <span><i style="background:var(--fast)"></i>makes it faster</span>
+      </div>
+      <div class="drivers" id="drivers"></div>
+      <p class="plain" id="driverNote"></p>
+    </div>
+
+    <div class="ai" id="aiPanel">
+      <h3>Want this in plain English?</h3>
+      <p class="note">Claude writes an explanation from the numbers above and nothing else — the
+        permit details you entered, the estimate, the range, and the drivers. It is not given the
+        answer, and it is told not to invent anything.</p>
+      <div class="cta">
+        <button type="button" class="btn-primary" id="btnExplain">Explain my estimate</button>
+        <button type="button" class="btn-ghost" id="btnStop" disabled>Stop</button>
+      </div>
+      <div class="out" id="explainOut"></div>
+    </div>
+    <div class="unavail" id="aiUnavail" hidden></div>
+  </div>
+</section>
+
+<div class="band">
+<section>
+  <div class="wrap">
+    <div class="shead">
+      <div class="step"><span class="stepno">4</span><h2>How much should you trust it?</h2></div>
+      <p>The honest answer: useful for planning, not a promise. These are measured results from
+        scoring 16,077 permits the model had never seen, once, after it was locked.</p>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <details>
+      <summary>Accuracy against every alternative we could build</summary>
+      <div class="inner">
+        <p>Average error in days, with 95% confidence intervals. The similar-permit rows are a
+          nearest-neighbour search over past applications — a real machine learning model, not an
+          average, and the hardest thing to beat here.</p>
+        <div class="tabs" role="tablist" id="acctabs"></div>
+        <div class="tscroll"><table id="acctable"></table></div>
+        <p style="font-size:.78rem;color:var(--fg-faint);margin-top:.6rem" id="acccap"></p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Does the range really hold four times out of five?</summary>
+      <div class="inner">
+        <p>Measured coverage by type of work. The marker sits at the 80% target. Types that fall
+          short are shown in red — these are mostly alterations, where processing time is hardest
+          to pin down.</p>
+        <div class="cov" id="covrows"></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Three real permits, with the model's own reasoning</summary>
+      <div class="inner">
+        <p>Scored once, on the locked model. Bars are SHAP contributions in log(1+days): the eight
+          fields that moved each estimate furthest.</p>
+        <div class="cases" id="cases"></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>What this model does not do</summary>
+      <div class="inner">
+        <p>Every figure here is measured, and each one is in the final report.</p>
+        <div class="lims" id="lims"></div>
+      </div>
+    </details>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <strong>How this works.</strong> The model was locked before it ever saw the test permits, and
+    those were scored exactly once. The three gradient-boosted models, the text vocabularies and the
+    projections were exported from the trained files and run here in your browser; the tree
+    arithmetic matches LightGBM to 9&nbsp;×&nbsp;10⁻¹⁶ and the text pipeline matches scikit-learn to
+    1&nbsp;×&nbsp;10⁻¹⁶. Nothing you type is sent anywhere.
+    <dl>
+      <dt>Data</dt><dd>Miami-Dade County building permits, November 2026 · SHA-256 c4468b42…bac61224</dd>
+      <dt>Training</dt><dd>82,616 permits filed 2024-07-28 to 2025-09-30</dd>
+      <dt>Test</dt><dd>16,077 permits filed 2025-10-01 to 2025-12-31, minimum follow-up 309 days</dd>
+      <dt>Holdout</dt><dd>16,226 permits filed 2026-01-01 to 2026-03-31, never scored beforehand</dd>
+      <dt>Model</dt><dd>LightGBM quantile regression on log(1+days), 170 trees, seed 42</dd>
+      <dt>Range</dt><dd>Conformalized quantile regression, correction 0.02645, nominal 80%</dd>
+      <dt>Locked</dt><dd>2026-11-18</dd>
+    </dl>
+  </div>
+</footer>
+
+<script>
+/* ------------------------------------------------------------------ helpers */
+const $ = s => document.querySelector(s);
+const el = (t,c,x) => { const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; };
+const f = (v,d=3) => v==null ? "—" : v.toFixed(d);
+const SVGNS = "http://www.w3.org/2000/svg";
+const svg = (t,a) => { const e=document.createElementNS(SVGNS,t); for(const k in a) e.setAttribute(k,a[k]); return e; };
+
+/* ------------------------------------------------------------------ theme */
+(function(){
+  const root = document.documentElement, btn = $("#themeBtn");
+  let saved = null;
+  try{ saved = localStorage.getItem("permit-ui"); }catch(_){}      // blocked in some views
+  if(saved === "dark") root.setAttribute("data-ui","dark");
+  const relabel = () => { btn.textContent = root.getAttribute("data-ui") === "dark" ? "Light" : "Dark"; };
+  relabel();
+  btn.addEventListener("click", () => {
+    const isDark = root.getAttribute("data-ui") === "dark";
+    if(isDark) root.removeAttribute("data-ui"); else root.setAttribute("data-ui","dark");
+    try{ localStorage.setItem("permit-ui", isDark ? "light" : "dark"); }catch(_){}
+    relabel();
+  });
+})();
+
+/* ------------------------------------------------------------------ static data */
+const TILES = [
+  ["21.7 days","Average error across the test permits (95% CI 20.9–22.3)"],
+  ["27%","Closer than predicting the same number for every permit"],
+  ["80.4%","How often the range actually contained the answer, against a target of 80%"],
+  ["4.8 days","Typical error on a typical permit — the average is dragged up by rare slow cases"]
+];
+
+const MODEL_ROWS = ["This model","Random forest (for comparison)","Same number for every permit",
+  "Average for this type of work","20 most similar past permits","20 most similar, simpler text match"];
+
+/* mae, lo, hi, medAE, R2, bias, within30, gain, gain_lo, gain_hi */
+const ACC = {
+ "Test · all permits":{n:16077,rows:[
+  [21.658,20.927,22.344,4.790,0.276,-14.09,80.74,null,null,null],
+  [21.859,21.143,22.547,5.022,0.272,-13.86,80.82,0.916,0.253,1.499],
+  [29.615,28.745,30.428,7.000,-0.191,-24.60,76.67,26.866,25.518,28.076],
+  [25.126,24.503,25.734,6.000,0.081,-18.20,78.73,13.801,12.483,15.161],
+  [22.478,21.870,23.089,5.000,0.231,-15.23,80.25,3.646,2.635,4.654],
+  [22.699,22.130,23.279,5.000,0.231,-14.76,79.79,4.584,3.369,6.010]]},
+ "Test · alterations":{n:5178,rows:[
+  [30.884,29.155,32.819,10.782,0.162,-20.06,71.75,null,null,null],
+  [31.358,29.622,33.314,11.645,0.161,-19.58,71.48,1.513,0.542,2.407],
+  [41.483,39.430,43.700,11.000,-0.344,-37.71,65.66,25.551,23.314,27.574],
+  [34.838,33.186,36.723,14.000,-0.002,-24.72,69.87,11.350,9.759,12.999],
+  [31.602,30.270,33.208,11.000,0.127,-21.71,71.40,2.274,0.128,4.239],
+  [32.238,30.793,33.986,12.000,0.116,-20.93,70.86,4.201,2.456,6.212]]},
+ "Test · everything else":{n:10899,rows:[
+  [17.276,16.570,18.005,3.415,0.329,-11.26,85.01,null,null,null],
+  [17.346,16.599,18.078,3.504,0.322,-11.15,85.26,0.403,-0.333,1.035],
+  [23.977,22.681,25.344,7.000,-0.131,-18.37,81.90,27.948,26.197,29.751],
+  [20.512,19.537,21.558,5.000,0.101,-15.11,82.93,15.779,14.159,17.578],
+  [18.143,17.353,18.961,3.500,0.274,-12.16,84.45,4.781,4.112,5.510],
+  [18.167,17.400,18.940,3.500,0.283,-11.82,84.04,4.907,3.622,6.283]]},
+ "Holdout · never scored before":{n:16226,rows:[
+  [17.340,16.498,18.220,4.297,0.292,-9.46,83.96,null,null,null],
+  [17.537,16.708,18.421,4.575,0.296,-9.08,83.93,1.126,0.271,2.104],
+  [23.496,22.424,24.692,7.000,-0.169,-18.29,80.63,26.200,24.150,28.156],
+  [20.443,19.513,21.415,5.000,0.094,-12.59,81.46,15.180,12.995,17.424],
+  [18.002,17.127,18.948,4.000,0.241,-10.40,83.28,3.680,2.840,4.492],
+  [18.112,17.236,19.051,4.500,0.239,-10.07,83.13,4.261,3.316,5.210]]}
+};
+
+const COV = [["All test permits",16077,80.413],["Expedited change-out",2318,86.411],
+ ["Addition, detached",957,84.953],["Entrance replacement",362,83.978],
+ ["Re-roof / repair",1027,83.934],["Fence, non-masonry",598,82.609],
+ ["Residential hardening",509,82.318],["Repair",926,81.210],
+ ["Addition, attached",567,79.718],["Demolition",355,77.465],
+ ["Alteration, interior",2904,77.169],["Alteration, exterior",2274,77.045],["New construction",2236,76.565]];
+
+const LIMS = [
+ ["1 in 4","Share of the variation in processing time the model explains. Most of what makes one permit slower than another is not on the application form."],
+ ["−14 days","On average the model under-predicts, because it aims at the typical case and a few permits take extraordinarily long."],
+ ["12%","How often the range held on the very slowest permits — the ones where a reliable range would matter most."],
+ ["0","Permits in the county's data that were never issued. Withdrawn and pending applications are absent entirely, so every number assumes the permit eventually gets issued."],
+ ["+256","Permits that appeared in the test window only after a later data download, averaging 303 days. The reported error is therefore a floor, not a ceiling."]
+];
+
+const CASES = [
+  { tab:"Alteration, interior", permit:"2026001631", actual:0, pred:0, lo:0, hi:4, plong:0.021,
+    shap:[["Category text — sheet metal, ventilation",-0.87],["Filed under a master permit",-0.75],
+          ["Contractor averages about 2 days",-0.27],["Trade — mechanical",-0.07],
+          ["Description — “DUCTWORK VENTILATIO”",-0.06],["Value was provided",0.05],
+          ["Estimated value $298,000",0.05],["Contractor had 5 prior permits",-0.03]] },
+  { tab:"Re-roof / repair", permit:"2026015185", actual:11, pred:17, lo:3, hi:66, plong:0.186,
+    shap:[["Contractor averages about 10 days",0.31],["No master permit",0.20],
+          ["Commercial property",0.13],["Trade — building",0.10],
+          ["Estimated value $200,000",0.10],["Value was provided",0.09],
+          ["Use — warehouse / storage",0.06],["Contractor had 134 prior permits",-0.06]] },
+  { tab:"New construction", permit:"2026010857", actual:1, pred:0, lo:0, hi:5, plong:0.022,
+    shap:[["Category text — A/C, heating, ventilation",-0.91],["Filed under a master permit",-0.67],
+          ["Contractor averages about 1 day",-0.28],["Description — “STORAGE/OFFICE”",0.05],
+          ["Contractor had 43 prior permits",0.05],["Commercial property",0.05],
+          ["Value was provided",0.05],["Trade — mechanical",-0.04]] }
+];
+
+/* ------------------------------------------------------------------ model runtime */
+const TOKEN = /\b\w\w+\b/g;
+const CQR = 0.026447888437474264;
+
+const cleanComments = s => s.replace(/\\,/g, ",").replace(/\s+/g, " ").trim().toUpperCase();
+
+function analyze(text){
+  const w = text.toLowerCase().match(TOKEN) || [];
+  const out = w.slice();
+  for(let i = 0; i + 1 < w.length; i++) out.push(w[i] + " " + w[i+1]);
+  return out;
+}
+
+function svdProject(text, cfg){
+  const k = cfg.n_components, out = new Float64Array(k);
+  const counts = new Map();
+  for(const term of analyze(text)){
+    const j = cfg.vocabulary[term];
+    if(j !== undefined) counts.set(j, (counts.get(j) || 0) + 1);
+  }
+  if(counts.size === 0) return out;
+  const vals = []; let norm = 0;
+  for(const [j, n] of counts){
+    const v = (1 + Math.log(n)) * cfg.idf[j];
+    vals.push([j, v]); norm += v * v;
+  }
+  norm = Math.sqrt(norm);
+  for(const [j, v] of vals){
+    const w = v / norm, row = cfg.components_T[j];
+    for(let c = 0; c < k; c++) out[c] += w * row[c];
+  }
+  return out;
+}
+
+function walk(tree, x){
+  let n = 0;
+  for(;;){
+    const nx = x[tree.f[n]] <= tree.t[n] ? tree.l[n] : tree.r[n];
+    if(nx < 0) return tree.v[-nx - 1];
+    n = nx;
+  }
+}
+const runModel = (trees, x) => trees.reduce((s, t) => s + walk(t, x), 0);
+
+let PIPE = null, BOOST = null, LABELS = null, CATVALS = null, MED = null, LAST = null;
+
+/* raw answers -> the 367 numbers the model expects */
+function buildFeatures(raw){
+  const comments = cleanComments(raw.comments || "");
+  const descs = raw.codes.map(c => LABELS.Category[c] || "").join(" ").toUpperCase();
+  const x = new Float64Array(PIPE.n_features);
+  let off = 0;
+
+  const numeric = {
+    log_value: raw.value == null ? MED.log_value : Math.log1p(raw.value),
+    value_missing: raw.value == null ? 1 : 0,
+    log_sqft: raw.sqft == null ? MED.log_sqft : Math.log1p(raw.sqft),
+    sqft_missing: raw.sqft == null ? 1 : 0,
+    log_units: raw.units == null ? MED.log_units : Math.log1p(raw.units),
+    StructureFloors: raw.floors ?? MED.StructureFloors,
+    category_count: raw.codes.length,
+    text_len: comments.length,
+    comments_missing: comments.length === 0 ? 1 : 0,
+    has_master_permit: raw.master ? 1 : 0,
+    contractor_mean_log_days: raw.newContractor || raw.ctrDays == null
+      ? MED.contractor_mean_log_days : Math.log1p(raw.ctrDays),
+    contractor_log_n_prior: raw.newContractor || raw.ctrPrior == null
+      ? MED.contractor_log_n_prior : Math.log1p(raw.ctrPrior),
+    contractor_new: raw.newContractor ? 1 : 0
+  };
+  const nc = PIPE.numeric.columns;
+  for(let i = 0; i < nc.length; i++){
+    const v = numeric[nc[i]];
+    x[off + i] = (v == null || Number.isNaN(v)) ? PIPE.numeric.medians[i] : v;
+  }
+  off += nc.length;
+
+  const cat = { PermitType: raw.permitType, ResidentialCommercial: raw.rc,
+                ApplicationTypeCode: raw.appType, ProposedUseCode: raw.use,
+                PrimaryCategory: raw.codes[0] || "NONE",
+                application_dayofweek: String(raw.dow) };
+  const names = PIPE.categorical.feature_names;
+  for(const col of PIPE.categorical.columns){
+    let j = names.indexOf(col + "_" + cat[col]);
+    if(j < 0) j = names.indexOf(col + "_infrequent_sklearn");
+    if(j >= 0) x[off + j] = 1;
+  }
+  off += names.length;
+
+  const vocab = PIPE.codes.vocabulary;
+  for(const code of raw.codes){
+    const j = vocab[code];
+    if(j !== undefined) x[off + j] = 1;
+  }
+  off += Object.keys(vocab).length;
+
+  for(const [fld, text] of [["c", comments], ["d", descs]]){
+    const cfg = PIPE.text[fld], proj = svdProject(text, cfg);
+    for(let i = 0; i < cfg.n_components; i++) x[off + i] = proj[i];
+    off += cfg.n_components;
+  }
+  return x;
+}
+
+const daysOf = z => Math.max(0, Math.expm1(z));
+
+function quantiles(raw){
+  const x = buildFeatures(raw);
+  return [runModel(BOOST.q10, x), runModel(BOOST.q50, x), runModel(BOOST.q90, x)];
+}
+const medianDays = raw => daysOf(runModel(BOOST.q50, buildFeatures(raw)));
+
+/* ------------------------------------------------------------------ form */
+function typicalRaw(){
+  const t = LABELS.typical;
+  return { appType:t.ApplicationTypeCode, permitType:t.PermitType, rc:t.ResidentialCommercial,
+           use:t.ProposedUseCode, comments:"", value:t.EstimatedValue, sqft:t.SquareFootage,
+           units:t.StructureUnits, floors:t.StructureFloors, codes:[t.Category1], master:false,
+           newContractor:false, ctrDays:Math.expm1(MED.contractor_mean_log_days),
+           ctrPrior:Math.expm1(MED.contractor_log_n_prior), dow:Number(t.application_dayofweek) };
+}
+
+function readForm(){
+  const n = id => { const v = $("#"+id).value.trim(); return v === "" ? null : Number(v); };
+  const filed = $("#filed").value ? new Date($("#filed").value + "T12:00:00") : null;
+  return {
+    appType: $("#appType").value, permitType: $("#permitType").value,
+    rc: $("#rc").value, use: $("#use").value,
+    comments: $("#comments").value || "",
+    value: n("value"), sqft: n("sqft"), units: n("units"), floors: n("floors"),
+    codes: [...$("#codes").selectedOptions].map(o => o.value),
+    master: $("#master").checked, newContractor: $("#newContractor").checked,
+    ctrDays: n("ctrDays"), ctrPrior: n("ctrPrior"),
+    dow: filed ? (filed.getDay() + 6) % 7 : Number(LABELS.typical.application_dayofweek)
+  };
+}
+
+function writeForm(raw){
+  $("#appType").value = raw.appType; $("#permitType").value = raw.permitType;
+  $("#rc").value = raw.rc; $("#use").value = raw.use;
+  $("#comments").value = raw.comments;
+  $("#value").value = raw.value ?? ""; $("#sqft").value = raw.sqft ?? "";
+  $("#units").value = raw.units ?? ""; $("#floors").value = raw.floors ?? "";
+  for(const o of $("#codes").options) o.selected = raw.codes.includes(o.value);
+  $("#master").checked = raw.master; $("#newContractor").checked = raw.newContractor;
+  $("#ctrDays").value = raw.ctrDays == null ? "" : Math.round(raw.ctrDays);
+  $("#ctrPrior").value = raw.ctrPrior == null ? "" : Math.round(raw.ctrPrior);
+}
+
+/* ------------------------------------------------------------------ gauge */
+const polar = (cx,cy,r,deg) => { const a=(deg-90)*Math.PI/180; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; };
+function arcPath(cx,cy,r,from,to){
+  const [x1,y1]=polar(cx,cy,r,from), [x2,y2]=polar(cx,cy,r,to);
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${(to-from)>180?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+const SWEEP_FROM = -125, SWEEP_TO = 125;
+
+function niceMax(v){
+  for(const m of [7,14,30,60,90,180,365,730]) if(v <= m) return m;
+  return Math.ceil(v/100)*100;
+}
+
+function drawGauge(days, lo, hi){
+  const g = $("#gauge");
+  while(g.childNodes.length > 1) g.removeChild(g.lastChild);     // keep <title>
+  const cx = 120, cy = 124, r = 86, max = niceMax(Math.max(hi, days, 1));
+  const at = v => SWEEP_FROM + (SWEEP_TO - SWEEP_FROM) * Math.min(1, Math.max(0, v / max));
+
+  g.append(svg("path",{d:arcPath(cx,cy,r,SWEEP_FROM,SWEEP_TO),fill:"none",
+    stroke:"var(--surface-2)","stroke-width":20,"stroke-linecap":"round"}));
+  if(hi > lo) g.append(svg("path",{d:arcPath(cx,cy,r,at(lo),at(hi)),fill:"none",
+    stroke:"var(--accent-2)","stroke-width":20,"stroke-linecap":"round",opacity:.45}));
+
+  const a = at(days);
+  const [ix,iy] = polar(cx,cy,r-13,a), [ox,oy] = polar(cx,cy,r+13,a);
+  g.append(svg("line",{x1:ix,y1:iy,x2:ox,y2:oy,stroke:"var(--accent)","stroke-width":5,"stroke-linecap":"round"}));
+
+  const big = svg("text",{x:cx,y:cy+2,"text-anchor":"middle","dominant-baseline":"middle",
+    fill:"var(--fg)","font-size":days>=100?38:46,class:"gauge-mid"});
+  big.textContent = days < 1 ? days.toFixed(1) : Math.round(days);
+  const unit = svg("text",{x:cx,y:cy+30,"text-anchor":"middle",fill:"var(--fg-dim)","font-size":13});
+  unit.textContent = (days >= 1 && days < 2) ? "day" : "days";
+  g.append(big, unit);
+
+  for(const [v,lab] of [[0,"0"],[max,String(max)]]){
+    const [tx,ty] = polar(cx,cy,r+30,at(v));
+    const t = svg("text",{x:tx,y:ty,"text-anchor":"middle","dominant-baseline":"middle",
+      fill:"var(--fg-faint)","font-size":11});
+    t.textContent = lab; g.append(t);
+  }
+  const band = svg("text",{x:cx,y:188,"text-anchor":"middle",fill:"var(--fg-faint)","font-size":11.5});
+  band.textContent = `usually ${lo < 1 ? lo.toFixed(1) : Math.round(lo)}–${hi < 1 ? hi.toFixed(1) : Math.round(hi)} days`;
+  g.append(band);
+}
+
+/* ------------------------------------------------------------------ drivers */
+const DRIVERS = [
+  ["appType",        "Type of work",            "what the permit is for"],
+  ["contractor",     "The contractor",          "their history with the county"],
+  ["codes",          "Work categories",         "the trades and systems involved"],
+  ["comments",       "Description text",        "what you wrote on the form"],
+  ["master",         "Master permit",           "whether it sits under an existing one"],
+  ["permitType",     "Trade",                   "building, electrical, mechanical…"],
+  ["use",            "Building use",            "how the property is used"],
+  ["rc",             "Property type",           "residential or commercial"],
+  ["value",          "Estimated value",         "the dollar figure on the form"],
+  ["sqft",           "Size of the job",         "floor area, units and floors"],
+  ["dow",            "Day of the week filed",   "when it was submitted"]
+];
+
+function ablate(raw, key, typ){
+  const r = {...raw};
+  if(key === "contractor"){ r.newContractor = typ.newContractor; r.ctrDays = typ.ctrDays; r.ctrPrior = typ.ctrPrior; }
+  else if(key === "sqft"){ r.sqft = typ.sqft; r.units = typ.units; r.floors = typ.floors; }
+  else if(key === "codes"){ r.codes = typ.codes; }
+  else r[key] = typ[key];
+  return r;
+}
+
+function showDrivers(raw, days){
+  const typ = typicalRaw();
+  const rows = DRIVERS.map(([key,name,sub]) => ({
+    name, sub, delta: days - medianDays(ablate(raw, key, typ))
+  })).filter(d => Math.abs(d.delta) >= 0.05)
+     .sort((a,b) => Math.abs(b.delta) - Math.abs(a.delta));
+
+  const host = $("#drivers"); host.textContent = "";
+  if(!rows.length){
+    $("#driverNote").textContent = "Everything you entered is close to typical for Miami-Dade, "
+      + "so nothing is pulling the estimate far in either direction.";
+    return;
+  }
+  const max = Math.max(...rows.map(r => Math.abs(r.delta)));
+  for(const r of rows){
+    const row = el("div","drow");
+    const nm = el("div","dname", r.name); nm.append(el("small",null,r.sub));
+    const track = el("div","dtrack");
+    const bar = el("div","dbar " + (r.delta > 0 ? "pos" : "neg"));
+    bar.style.width = (Math.abs(r.delta)/max*50) + "%";
+    track.append(bar);
+    const v = el("div","dval " + (r.delta > 0 ? "pos" : "neg"),
+                 (r.delta > 0 ? "+" : "−") + Math.abs(r.delta).toFixed(1) + " d");
+    row.append(nm, track, v); host.append(row);
+  }
+  const top = rows[0];
+  $("#driverNote").textContent = top.delta > 0
+    ? `${top.name} is the biggest single factor here, adding about ${top.delta.toFixed(1)} days `
+      + `compared with a typical Miami-Dade permit. Changing it above will move the estimate most.`
+    : `${top.name} is the biggest single factor here, and it works in your favour — it takes about `
+      + `${Math.abs(top.delta).toFixed(1)} days off compared with a typical Miami-Dade permit.`;
+}
+
+/* ------------------------------------------------------------------ run */
+function describe(days){
+  if(days < 1)  return "same day or next day";
+  if(days < 4)  return "a few days";
+  if(days < 11) return "a week or two";
+  if(days < 22) return "two to three weeks";
+  if(days < 45) return "about a month";
+  if(days < 80) return "a couple of months";
+  return "several months";
+}
+
+function estimate(scroll){
+  if(!PIPE || !BOOST) return;
+  const raw = readForm();
+  const z = quantiles(raw), zs = [...z].sort((a,b) => a-b);
+  const days = daysOf(z[1]);
+  const lo = Math.max(0, Math.expm1(zs[0] - CQR));
+  const hi = Math.max(0, Math.expm1(zs[2] + CQR));
+  const typDays = medianDays(typicalRaw());
+  LAST = { raw, days, lo, hi, typDays };
+
+  drawGauge(days, lo, hi);
+  $("#verdict").innerHTML = "";
+  $("#verdict").append(document.createTextNode("A permit like this is usually issued in "),
+                       el("em",null,describe(days)),
+                       document.createTextNode("."));
+  $("#plain").textContent =
+    `Our best single guess is ${days < 1 ? days.toFixed(1) : Math.round(days)} `
+    + `${Math.round(days) === 1 ? "day" : "days"} from the day you file. Four times out of five the `
+    + `real answer falls between ${lo < 1 ? lo.toFixed(1) : Math.round(lo)} and ${Math.round(hi)} days. `
+    + `That spread is wide because permit offices are unpredictable, not because the estimate is careless — `
+    + `it is measured, and it holds about 80% of the time.`;
+
+  const chips = $("#chips"); chips.textContent = "";
+  const diff = days - typDays;
+  const cmp = el("span","chip " + (diff < -0.3 ? "fast" : diff > 0.3 ? "slow" : ""));
+  cmp.append(el("b",null,(diff > 0 ? "+" : diff < 0 ? "−" : "±") + Math.abs(diff).toFixed(1) + " days"),
+             document.createTextNode(diff > 0.3 ? "slower than a typical permit"
+               : diff < -0.3 ? "faster than a typical permit" : "about typical"));
+  const rng = el("span","chip");
+  rng.append(el("b",null,`${lo<1?lo.toFixed(1):Math.round(lo)}–${Math.round(hi)}`),
+             document.createTextNode("days, 4 times out of 5"));
+  chips.append(cmp, rng);
+
+  showDrivers(raw, days);
+  $("#explainOut").textContent = "";
+  if(scroll) $("#results").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* ------------------------------------------------------------------ evidence */
+$("#tiles").append(...TILES.map(([v,k]) => {
+  const d = el("div","tile"); d.append(el("span","v",v), el("span","k",k)); return d;
+}));
+
+const accKeys = Object.keys(ACC);
+let accCur = 0;
+const accTabs = accKeys.map((k,i) => {
+  const b = el("button","tab",k); b.type="button"; b.setAttribute("role","tab");
+  b.addEventListener("click", () => { accCur=i; paintAcc(); }); return b;
+});
+$("#acctabs").append(...accTabs);
+
+function paintAcc(){
+  const key = accKeys[accCur], d = ACC[key];
+  accTabs.forEach((b,i) => b.setAttribute("aria-selected", i===accCur ? "true":"false"));
+  const t = $("#acctable");
+  [...t.querySelectorAll("thead,tbody")].forEach(n => n.remove());
+  const thead = el("thead"), hr = el("tr");
+  ["Approach","Average error (days)","Typical error","Within 30 days","How much better this model is"]
+    .forEach(h => hr.append(el("th",null,h)));
+  thead.append(hr);
+  const tb = el("tbody");
+  d.rows.forEach((r,i) => {
+    const tr = el("tr", i===0 ? "hero-row" : null);
+    tr.append(el("td",null,MODEL_ROWS[i]));
+    const mae = el("td","n");
+    mae.append(el("span",null,f(r[0],1)+" "), el("span","ci","["+f(r[1],1)+"–"+f(r[2],1)+"]"));
+    tr.append(mae, el("td","n",f(r[3],1)), el("td","n",f(r[6],1)+"%"));
+    const g = el("td","n");
+    if(r[7]==null) g.textContent = "—";
+    else g.append(el("span",null,f(r[7],1)+"% "), el("span","ci","["+f(r[8],1)+"–"+f(r[9],1)+"]"));
+    tr.append(g); tb.append(tr);
+  });
+  t.append(thead,tb);
+  $("#acccap").textContent = key + " · " + d.n.toLocaleString()
+    + " permits · brackets are 95% confidence intervals from a week-block bootstrap.";
+}
+paintAcc();
+
+$("#covrows").append(...COV.map(([name,n,pc]) => {
+  const row = el("div","covrow");
+  const nm = el("div"); nm.append(el("span",null,name), el("span","dim"," · "+n.toLocaleString()));
+  const track = el("div","covtrack");
+  const fill = el("div","covfill" + (pc < 80 ? " under" : ""));
+  fill.style.width = Math.min(100,pc) + "%";
+  track.append(fill, el("div","target"));
+  row.append(nm, track, el("div","covval", pc.toFixed(1)+"%"));
+  return row;
+}));
+
+$("#lims").append(...LIMS.map(([fig,txt]) => {
+  const d = el("div","lim"); d.append(el("div","fig",fig), el("div","txt",txt)); return d;
+}));
+
+$("#cases").append(...CASES.map(c => {
+  const card = el("div","case");
+  card.append(el("h4",null,c.tab));
+  const nums = el("div","nums");
+  for(const [v,k] of [[c.pred+" d","predicted"],[c.actual+" d","actually took"],
+                      [c.lo+"–"+c.hi,"80% range"],[(c.plong*100).toFixed(1)+"%","risk of 30+ days"]]){
+    const s = el("span"); s.append(document.createTextNode(v), el("i",null,k)); nums.append(s);
+  }
+  card.append(nums);
+  const max = Math.max(...c.shap.map(([,v]) => Math.abs(v)));
+  for(const [label,v] of c.shap){
+    const row = el("div","srow");
+    row.append(el("div",null,label));
+    const track = el("div","strack");
+    const bar = el("div","sbar " + (v<0 ? "neg":"pos"));
+    bar.style.width = (Math.abs(v)/max*50) + "%";
+    track.append(bar);
+    row.append(track, el("span","sval",(v>0?"+":"")+v.toFixed(2)));
+    card.append(row);
+  }
+  return card;
+}));
+
+/* ------------------------------------------------------------------ boot */
+(async function init(){
+  try{
+    [BOOST, PIPE, LABELS] = await Promise.all([
+      fetch("models.json").then(r => r.json()),
+      fetch("pipeline.json").then(r => r.json()),
+      fetch("labels.json").then(r => r.json())
+    ]);
+  }catch(err){
+    $("#verdict").textContent = "The model files could not be loaded, so estimating is unavailable here.";
+    $("#plain").textContent = "Everything below this point is static and complete.";
+    return;
+  }
+  MED = Object.fromEntries(PIPE.numeric.columns.map((c,i) => [c, PIPE.numeric.medians[i]]));
+
+  CATVALS = {};
+  for(const name of PIPE.categorical.feature_names){
+    const col = [...PIPE.categorical.columns].sort((a,b) => b.length-a.length)
+                  .find(c => name.startsWith(c + "_"));
+    const val = name.slice(col.length + 1);
+    if(val !== "infrequent_sklearn") (CATVALS[col] ||= []).push(val);
+  }
+  const fill = (sel, col, labels) => {
+    const node = $("#"+sel);
+    CATVALS[col].map(v => [v, (labels && labels[v]) || v])
+      .sort((a,b) => a[1].localeCompare(b[1]))
+      .forEach(([v,label]) => { const o = el("option",null,label); o.value = v; node.append(o); });
+  };
+  fill("appType","ApplicationTypeCode",LABELS.ApplicationTypeCode);
+  fill("permitType","PermitType",LABELS.PermitType);
+  fill("rc","ResidentialCommercial",LABELS.ResidentialCommercial);
+  fill("use","ProposedUseCode",LABELS.ProposedUseCode);
+  Object.entries(LABELS.Category)
+    .filter(([c]) => PIPE.codes.vocabulary[c] !== undefined)
+    .sort((a,b) => a[1].localeCompare(b[1]))
+    .forEach(([code,label]) => { const o = el("option",null,label); o.value = code; $("#codes").append(o); });
+
+  // open on a real permit, so the first view shows the tool working
+  const example = { ...typicalRaw(), comments:"RE ROOF", value:200000, sqft:25900, units:1, floors:1,
+                    ctrDays:10, ctrPrior:134, dow:3 };
+  const byLabel = (sel, text, fallback) => {
+    const hit = [...$("#"+sel).options].find(o => o.textContent === text);
+    return hit ? hit.value : fallback;
+  };
+  example.appType = byLabel("appType","RE-ROOF/REPAIR",example.appType);
+  example.permitType = byLabel("permitType","BLDG",example.permitType);
+  example.rc = byLabel("rc","Commercial",example.rc);
+  example.use = byLabel("use","WAREHOUSE/STORAGE",example.use);
+  const gravel = [...$("#codes").options].find(o => o.textContent.startsWith("GRAVEL"));
+  if(gravel) example.codes = [gravel.value];
+  writeForm(example);
+  $("#filed").value = "2025-12-04";
+
+  $("#scoreForm").addEventListener("submit", e => { e.preventDefault(); estimate(true); });
+  $("#resetBtn").addEventListener("click", () => { writeForm(typicalRaw()); $("#filed").value=""; estimate(true); });
+  $("#scoreForm").addEventListener("change", () => estimate(false));
+  estimate(false);
+})();
+
+/* ------------------------------------------------------------------ claude */
+let sampleApi = null, ctrl = null;
+
+(async function initAI(){
+  let s = null;
+  try { s = await claude.use("sample"); } catch(_) { s = null; }
+  if(!s){
+    $("#aiPanel").hidden = true;
+    const u = $("#aiUnavail"); u.hidden = false;
+    u.textContent = "The written explanation needs a signed-in claude.ai viewer, so it is not "
+      + "available in this view. The estimate and everything below it still work.";
+    return;
+  }
+  sampleApi = s;
+  $("#btnExplain").addEventListener("click", explain);
+  $("#btnStop").addEventListener("click", () => { if(ctrl) ctrl.abort(); });
+})();
+
+function labelOf(sel){ const n = $("#"+sel); return n.options[n.selectedIndex]?.textContent || "—"; }
+
+async function explain(){
+  if(!sampleApi || !LAST) return;
+  const { days, lo, hi, typDays } = LAST;
+  const drivers = [...$("#drivers").children].map(r =>
+    `- ${r.querySelector(".dname").firstChild.textContent}: ${r.querySelector(".dval").textContent}`);
+
+  const prompt = [
+    "You explain a permit processing estimate to an ordinary applicant in Miami-Dade County.",
+    "They are not technical and have not studied statistics.",
+    "",
+    "THEIR PERMIT",
+    `- Type of work: ${labelOf("appType")}`,
+    `- Trade: ${labelOf("permitType")}`,
+    `- Property: ${labelOf("rc")}`,
+    `- Building use: ${labelOf("use")}`,
+    `- Description on the form: "${$("#comments").value || "(blank)"}"`,
+    `- Estimated value: ${$("#value").value ? "$" + $("#value").value : "(not given)"}`,
+    `- Floor area: ${$("#sqft").value ? $("#sqft").value + " sq ft" : "(not given)"}`,
+    `- Filed under a master permit: ${$("#master").checked ? "yes" : "no"}`,
+    `- Contractor: ${$("#newContractor").checked ? "no prior permits"
+        : ($("#ctrPrior").value || "an unknown number of") + " prior permits, usually taking "
+          + ($("#ctrDays").value || "an unknown number of") + " days"}`,
+    "",
+    "THE ESTIMATE",
+    `- Most likely: ${days.toFixed(1)} days from filing to issuance`,
+    `- Four times out of five it lands between ${lo.toFixed(1)} and ${hi.toFixed(1)} days`,
+    `- A typical Miami-Dade permit scores ${typDays.toFixed(1)} days, so this one is ` +
+      `${Math.abs(days - typDays).toFixed(1)} days ${days > typDays ? "slower" : "faster"}`,
+    "",
+    "WHAT IS MOVING IT (days added or removed versus a typical permit)",
+    ...drivers,
+    "",
+    "RULES",
+    "- Use only the facts above. Never invent a number, a date, a rule or a deadline.",
+    "- Plain language. No statistics vocabulary, no model names, no mention of this prompt.",
+    "- Three short paragraphs, under 170 words in total.",
+    "- Paragraph 1: what the estimate means in practice for their planning.",
+    "- Paragraph 2: the two or three things driving it, and why that is plausible for this kind of job.",
+    "- Paragraph 3: what they could realistically change, and what they cannot.",
+    "- Be clear that this is an estimate from past permits, not a commitment from the county.",
+    "- Do not give legal advice and do not mention statutory deadlines."
+  ].join("\n");
+
+  const out = $("#explainOut");
+  ctrl = new AbortController();
+  $("#btnExplain").disabled = true; $("#btnStop").disabled = false;
+  out.textContent = "Writing…";
+  try{
+    await sampleApi(prompt, { signal: ctrl.signal, modelTier: "default",
+                              onText: ({text}) => { out.textContent = text; } });
+  }catch(err){
+    const code = err && err.code;
+    if(code === "aborted"){ if(out.textContent === "Writing…") out.textContent = ""; }
+    else if(code === "not_granted"){
+      out.textContent = "";
+      $("#aiPanel").hidden = true;
+      const u = $("#aiUnavail"); u.hidden = false;
+      u.textContent = "Written explanations are turned off for this view.";
+    }
+    else if(code === "rate_limited"){ out.textContent = "Too many requests just now — try again in a minute."; }
+    else { out.textContent = (err && err.text) ? err.text : "That did not go through. Try again."; }
+  }finally{
+    $("#btnExplain").disabled = false; $("#btnStop").disabled = true; ctrl = null;
+  }
+}
+</script>
+
+</body>
+</html>

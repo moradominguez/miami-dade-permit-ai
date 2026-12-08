@@ -1,0 +1,25 @@
+# Capstone_Update_Nov: pinned environment (written Nov 18, 2026, Part 4 pre-test check 1)
+# Python 3.13.18 (Linux x86_64, glibc 2.39, 2 CPUs) ran Parts 1-4.
+# Install:  pip install -r requirements.txt
+#
+# Reproducibility note: with these versions, the deterministic similar-permit search (notebooks/capstone_part4_lib.py)
+# gave identical value hashes on Linux x86_64 / Python 3.13.18 / scipy 1.18.1 and on Linux aarch64 (Mac VM) /
+# Python 3.10.12 / scipy 1.15.3. The original Part 2/3 caches (02_derived_features.pkl, 03_knn_embedding.pkl) are only
+# reproduced exactly on the x86_64 / Python 3.13.18 platform.
+numpy==2.1.3
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.18.1
+lightgbm==4.6.0
+xgboost==3.4.1          # imported by the October notebook's setup cell; no XGBoost model is fit
+optuna==5.1.0           # Part 2 tuning only (saved sweeps are reused unless CAP_RERUN_TUNING=1)
+matplotlib==3.11.2
+shap==0.54.1            # Part 4 explanations
+joblib==1.6.0
+threadpoolctl==3.7.0
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+python-docx==1.2.0      # Part 5 report build
+# Embeddings (not needed to rerun; the frozen vectors are in data/03_text_embeddings_minilm.npy):
+# sentence-transformers==5.7.0, torch==2.14.1+cu130, model sentence-transformers/all-MiniLM-L6-v2 (Colab, T4 GPU)

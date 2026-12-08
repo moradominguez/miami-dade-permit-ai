@@ -1,0 +1,32 @@
+{
+  "notebook": "notebooks/03_text.ipynb",
+  "finished": "2026-11-17T21:56:26.409761-05:00",
+  "runtime_min": 30.5,
+  "data_sha256": "c4468b42bf9b10437ae8768b56ad1cf36a28588d6ec8c563e2e39c20bac61224",
+  "embeddings_used": true,
+  "embeddings_sha256": "ec25d2112117ef6a236de3a59bab91cac4021df30cef4bd4e09cba22f18611e7",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2 (frozen)",
+  "seeds": [
+    42,
+    7,
+    2024
+  ],
+  "lightgbm_params": {
+    "colsample_bytree": 0.724502112384538,
+    "learning_rate": 0.0409293594057058,
+    "min_child_samples": 19,
+    "num_leaves": 223,
+    "reg_lambda": 0.3883330022828307,
+    "subsample": 0.7247803550911194,
+    "n_estimators": 170
+  },
+  "versions": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v595-x86_64-with-glibc2.39",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0"
+  },
+  "test_set_scored": false
+}

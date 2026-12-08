@@ -1,0 +1,4 @@
+Comparison,Folds better,Mean change (days),Snapshot-matched change,Margin 2*SD,Keep
+LightGBM q0.5 (tuned) vs RF depth 25 (October),4/5,-0.03386267743828029,0.055922569827750124,0.02762481630562193,False
+RF (tuned) vs RF depth 25 (October),2/5,-0.01646456218405561,0.031390774931459475,0.016052002492579483,False
+LightGBM q0.5 (tuned) vs RF (tuned),3/5,-0.017398115254224678,0.02453179489629065,0.02762481630562193,False

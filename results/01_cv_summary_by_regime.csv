@@ -1,0 +1,5 @@
+Regime,RF CV MAE,Group-median CV MAE,Overall-median CV MAE,Ridge CV MAE,RF fold 1 - fold 5,RF range folds 2-5,RF CV R2,Group-median CV R2,RF CV bias,RF gain over group median (%)
+reported,22.34,25.902,29.941,23.585,9.584,4.738,0.292,0.079,-13.108,13.751
+november,23.94,27.698,31.859,25.202,8.497,3.377,0.278,0.07,-14.512,13.568
+asof,16.448,19.034,22.537,17.488,2.161,0.863,0.321,0.119,-8.412,13.588
+complete208,15.206,17.509,20.859,15.893,2.031,0.459,0.302,0.1,-8.661,13.152

@@ -1,0 +1,2 @@
+Month raises ROC AUC in folds,Mean AUC gain from month,Margin 2*SD,PR AUC with / without,Brier with / without,Month significantly helps,Decision
+3/5,4.1370591417311255e-05,0.0003108549361422324,0.6606 / 0.6608,0.1008 / 0.1009,False,drop month

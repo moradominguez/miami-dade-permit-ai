@@ -1,0 +1,2 @@
+Comparison,"CV MAE ALTER, ALTER-only model","CV MAE ALTER, global model",Change (November),Folds better,Fold changes,Change (snapshot-matched),Margin,Passes keep rule
+"ALTER-only LightGBM vs global frozen setup, scored on the same ALTER validation permits",33.19222082509158,32.89317505007522,0.2990457750163621,0,+0.397 +0.246 +0.270 +0.417 +0.166,0.25057491494542317,0.03964335490895546,False

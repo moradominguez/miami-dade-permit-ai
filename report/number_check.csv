@@ -1,0 +1,792 @@
+number,class,context
+6940,setting / design,IDC 6940 Capstone in Data Science
+2026,year,Capstone in Data Science   ·   December 2026
+"489,896",ledger,"sing the county's issued-permit export (489,896 records), we train a Lig"
+1,ledger, train a LightGBM quantile model on log(1 + days) over structured 
+"16,077",ledger,"ent and category-description fields. On 16,077 permits filed October–De"
+"2025,",year,"n 16,077 permits filed October–December 2025, scored once after the mo"
+21.7,ledger,"odel was frozen, mean absolute error is 21.7 days (95% CI 20.9–22.3) "
+95,ledger,"ozen, mean absolute error is 21.7 days (95% CI 20.9–22.3) against 2"
+20.9,ledger,ean absolute error is 21.7 days (95% CI 20.9–22.3) against 29.6 days 
+22.3,ledger,bsolute error is 21.7 days (95% CI 20.9–22.3) against 29.6 days for a
+29.6,ledger,is 21.7 days (95% CI 20.9–22.3) against 29.6 days for a single overal
+26.9,ledger,"9.6 days for a single overall median, a 26.9% reduction. Against the "
+20,ledger,ieval baseline taking the median of the 20 most similar past permit
+3.6,ledger,"similar past permits — the advantage is 3.6% (95% CI 2.6–4.7), repli"
+95,ledger,"r past permits — the advantage is 3.6% (95% CI 2.6–4.7), replicated"
+2.6,ledger,"permits — the advantage is 3.6% (95% CI 2.6–4.7), replicated at 3.7%"
+4.7,ledger,"its — the advantage is 3.6% (95% CI 2.6–4.7), replicated at 3.7% on "
+3.7,ledger,"is 3.6% (95% CI 2.6–4.7), replicated at 3.7% on a never-scored holdo"
+80,ledger,d at 3.7% on a never-scored holdout. An 80% conformal prediction in
+80.4,ledger," conformal prediction interval achieves 80.4% measured coverage, and "
+30,ledger,d a separate flag for processing beyond 30 business days reaches 0.
+0.873,ledger,cessing beyond 30 business days reaches 0.873 ROC AUC. The central fin
+90,ledger,ast applications alone captures roughly 90% of the model's total im
+1,ledger,1. OVERVIEW
+"262,816",ledger,"rce was the ArcGIS BuildingPermit file: 262,816 records and 51 columns s"
+51,ledger,"uildingPermit file: 262,816 records and 51 columns spanning 1982–20"
+1982,ledger,"262,816 records and 51 columns spanning 1982–2026. Its status values "
+2026,year,16 records and 51 columns spanning 1982–2026. Its status values descr
+0,ledger,rom application to issuance (same day = 0). A secondary target is 
+30,ledger,whether application-to-issuance exceeds 30 business days (NumPy bus
+553.792,setting / design,"rmit-review clock under Florida Statute 553.792, which runs on different"
+2,ledger,2. GOALS
+3,ledger,3. OBJECTIVES
+4,ledger,4. MOTIVATION
+21.7,ledger,"f a year, so the mean absolute error of 21.7 days overstates the erro"
+5,ledger,5. PRIOR ART & CHALLENGES
+1,ledger," to this project is Francesconi et al. [1], who build an interpret"
+"42,350",UNMATCHED,"missions in Concepción, Chile. They use 42,350 municipal records from 2"
+2010,UNMATCHED," They use 42,350 municipal records from 2010 to 2025, train on 2010–2"
+"2025,",year,"e 42,350 municipal records from 2010 to 2025, train on 2010–2022, vali"
+2010,UNMATCHED,"pal records from 2010 to 2025, train on 2010–2022, validate on 2023 a"
+"2022,",year,"ecords from 2010 to 2025, train on 2010–2022, validate on 2023 and tes"
+2023,year,"o 2025, train on 2010–2022, validate on 2023 and test on 2024–2025, a"
+2024,year,"2010–2022, validate on 2023 and test on 2024–2025, and construct feat"
+"2025,",year,"2022, validate on 2023 and test on 2024–2025, and construct features o"
+2,ledger,ss process monitoring. Verenich et al. [2] survey that literature 
+20,ledger, baseline we could — retrieval over the 20 most similar past permit
+6,ledger,6. DATA SOURCES & DESCRIPT
+"262,816",ledger,"ArcGIS BuildingPermit file (abandoned). 262,816 records, all statuses, 1"
+1982,ledger,"ndoned). 262,816 records, all statuses, 1982–2026; used only for the "
+2026,year,"d). 262,816 records, all statuses, 1982–2026; used only for the origi"
+1,ledger,only for the original proposal (Section 1).
+2026,year,"ssued. The October analysis used a July 2026 snapshot (139,595 rows, "
+"139,595",ledger,"ber analysis used a July 2026 snapshot (139,595 rows, 58 columns). This "
+58,ledger,"sed a July 2026 snapshot (139,595 rows, 58 columns). This report us"
+2026,year,"columns). This report uses the November 2026 download (489,896 permit"
+"489,896",ledger,"report uses the November 2026 download (489,896 permits issued January 1"
+"1,",ledger,"ownload (489,896 permits issued January 1, 2020 – November 5, 2026)"
+2020,year,"load (489,896 permits issued January 1, 2020 – November 5, 2026), whi"
+"5,",ledger,"rmits issued January 1, 2020 – November 5, 2026), which contains ev"
+2026,year,"ts issued January 1, 2020 – November 5, 2026), which contains every J"
+"28,",ledger,"oad by keeping every permit issued July 28, 2024 – July 27, 2026 (13"
+2024,year,"by keeping every permit issued July 28, 2024 – July 27, 2026 (139,598"
+"27,",ledger,"very permit issued July 28, 2024 – July 27, 2026 (139,598 rows; the "
+2026,year," permit issued July 28, 2024 – July 27, 2026 (139,598 rows; the three"
+"139,598",ledger,"t issued July 28, 2024 – July 27, 2026 (139,598 rows; the three extra ro"
+31,ledger,"er July (for example, application codes 31–40 were renamed), so the"
+40,ledger,"July (for example, application codes 31–40 were renamed), so the Oc"
+22.338,ledger,forest's cross-validated MAE moves from 22.338 to 22.340 days on the re
+22.340,ledger,ross-validated MAE moves from 22.338 to 22.340 days on the rebuilt file
+1,ledger,TABLE 1.  COHORT. 'NOVEMBER LABE
+"5,",ledger,"BELS' = EVERY PERMIT ISSUED BY NOVEMBER 5, 2026."
+2026,year,"S' = EVERY PERMIT ISSUED BY NOVEMBER 5, 2026."
+"33,049",ledger,"to negative durations; the fix restored 33,049 same-day permits). Value"
+1,ledger,s of EstimatedValue or SquareFootage of 1 or less are treated as m
+7,ledger,7. METHODS AND TOOLS
+6,ledger,"ed set minus application month (Section 6), plus text:"
+2,ledger,TABLE 2.  MODEL INPUTS. ALL ENCO
+14,ledger,The comment field is short: median 14 characters and never mor
+"34,",ledger,"edian 14 characters and never more than 34, so it is often cut off m"
+2.6,ledger,s written 'LEGALIZE' or 'LEGALIZATION' (2.6% of permits) rather than
+0.01,ledger, permits) rather than 'after the fact' (0.01%).
+1,ledger,"le (pinball) loss at the median, on log(1 + days); the prediction "
+170,setting / design,"ettings were tuned on cross-validation (170 trees, learning rate 0.0"
+0.041,setting / design,"ss-validation (170 trees, learning rate 0.041, 223 leaves, at least 19"
+223,setting / design,"dation (170 trees, learning rate 0.041, 223 leaves, at least 19 perm"
+19,ledger,"arning rate 0.041, 223 leaves, at least 19 permits per leaf, 72% ro"
+72,ledger,"3 leaves, at least 19 permits per leaf, 72% row and column sampling"
+"21,",ledger,"t. On the structured fields only (depth 21, 26% of fields per split,"
+26,ledger,"n the structured fields only (depth 21, 26% of fields per split, at"
+2,ledger,"h 21, 26% of fields per split, at least 2 permits per leaf). Repor"
+80,ledger,80% range. LightGBM   and  
+5,ledger,stimated on out-of-fold scores (Section 5). No coverage guarantee 
+200,setting / design,"cessing flag. Random forest classifier (200 trees, depth 20) for mor"
+20,ledger,"dom forest classifier (200 trees, depth 20) for more than 30 busine"
+30,ledger,"ier (200 trees, depth 20) for more than 30 business days, on the st"
+20,ledger,ine). The median processing time of the 20 permits most similar to 
+2,ledger,ce); reported in footnotes because Part 2 used it.
+24.550,ledger,e two baselines' cross-validated MAE by 24.550 vs 24.559 and 24.790 vs 
+24.559,ledger,lines' cross-validated MAE by 24.550 vs 24.559 and 24.790 vs 24.784 day
+24.790,ledger,"s-validated MAE by 24.550 vs 24.559 and 24.790 vs 24.784 days, well ins"
+24.784,ledger,"d MAE by 24.550 vs 24.559 and 24.790 vs 24.784 days, well inside the 0."
+0.053,ledger," 24.790 vs 24.784 days, well inside the 0.053-day keep margin."
+3,ledger,TABLE 3.  FOLDS (NOVEMBER LABELS
+2025,year,t is issued. A permit filed in December 2025 that is still under revi
+1,ledger,validated error fell steadily from fold 1 to fold 5 and that the t
+5,ledger,error fell steadily from fold 1 to fold 5 and that the test window
+27.9,ledger,ber random forest's fold MAEs fall from 27.9 to 18.4 days. When each 
+18.4,ledger,om forest's fold MAEs fall from 27.9 to 18.4 days. When each fold is 
+208,ledger,'s own follow-up (permits issued within 208 days of the window's end
+18.2,ledger," days of the window's end), they become 18.2, 16.6, 15.7, 15.8 and 16"
+16.6,ledger,"of the window's end), they become 18.2, 16.6, 15.7, 15.8 and 16.0: fo"
+15.7,ledger," window's end), they become 18.2, 16.6, 15.7, 15.8 and 16.0: folds 2–"
+15.8,ledger,"w's end), they become 18.2, 16.6, 15.7, 15.8 and 16.0: folds 2–5 are "
+16.0,ledger," they become 18.2, 16.6, 15.7, 15.8 and 16.0: folds 2–5 are flat, and"
+2,ledger," 18.2, 16.6, 15.7, 15.8 and 16.0: folds 2–5 are flat, and most of "
+5,ledger,"8.2, 16.6, 15.7, 15.8 and 16.0: folds 2–5 are flat, and most of th"
+1,ledger,parent improvement was truncation. Fold 1 stays slower for a real 
+208,ledger,"s slower for a real reason: at an equal 208-day horizon, 6.3% of Dec"
+6.3,ledger,"al reason: at an equal 208-day horizon, 6.3% of December 2024 applic"
+2024,year,"equal 208-day horizon, 6.3% of December 2024 applications took over 1"
+120,setting / design,"of December 2024 applications took over 120 days, against 3.9% in Ja"
+3.9,ledger,"pplications took over 120 days, against 3.9% in January 2025."
+2025,year," over 120 days, against 3.9% in January 2025."
+1,ledger,Fig. 1.  Cross-validated MAE by
+309,ledger,"dict at all. Test permits have at least 309 days of follow-up, train"
+401,setting / design,"of follow-up, training permits at least 401."
+309,ledger,oss-validation comparator uses the same 309-day rule.
+208,ledger,Diagnostic only: issued within 208 days. Drops slow permits
+15.2,ledger, easier population (the October forest: 15.2 vs 23.9 days).
+23.9,ledger,population (the October forest: 15.2 vs 23.9 days).
+"15,840",ledger,"ity: July labels. The October test set (15,840 permits), scored with th"
+2025,year,The Oct–Dec 2025 test window was not unto
+8,ledger,"d the text experiment, and the November 8 audit rescored the Octob"
+2026,year,ore. Applications filed January – March 2026 were never scored by any
+219,ledger,e same frozen models (minimum follow-up 219 days).
+4,ledger,TABLE 4.  TEST-SET HISTORY: EVER
+2025,year,.  TEST-SET HISTORY: EVERY TIME OCT–DEC 2025 WAS SCORED.
+5,ledger,TABLE 5.  CROSS-VALIDATED MAE (D
+3.26,ledger,"small. Before text, LightGBM's edge was 3.26% (95% CI 2.59–3.93, bett"
+95,ledger,"Before text, LightGBM's edge was 3.26% (95% CI 2.59–3.93, better in"
+2.59,ledger,"text, LightGBM's edge was 3.26% (95% CI 2.59–3.93, better in 4 of 5 f"
+3.93,ledger," LightGBM's edge was 3.26% (95% CI 2.59–3.93, better in 4 of 5 folds;"
+4,ledger," was 3.26% (95% CI 2.59–3.93, better in 4 of 5 folds; computed aga"
+5,ledger,"3.26% (95% CI 2.59–3.93, better in 4 of 5 folds; computed against "
+"1,",ledger,"gainst the TF-IDF version), and in fold 1, the window with the long"
+5.1,ledger,"riment against the keep rule of Section 5.1, written down before the"
+6,ledger,TABLE 6.  DESIGNED TESTS. MARGIN
+0.012,ledger,TABLE 6.  DESIGNED TESTS. MARGIN: 0.012 DAYS (PART 2) AND 0.053 
+2,ledger,ESIGNED TESTS. MARGIN: 0.012 DAYS (PART 2) AND 0.053 DAYS (PART 3)
+0.053,ledger," TESTS. MARGIN: 0.012 DAYS (PART 2) AND 0.053 DAYS (PART 3), TWICE THE"
+3,ledger,".012 DAYS (PART 2) AND 0.053 DAYS (PART 3), TWICE THE SEED-TO-SEED"
+-0.20,ledger," tree model, modestly and consistently: -0.20 days overall and -0.48 d"
+-0.48,ledger,nd consistently: -0.20 days overall and -0.48 days for alteration perm
+24,ledger,s the baselines: the comments alone are 24% worse than the TF-IDF s
+23.587,ledger, write-up: its Ridge regression result (23.587 days) included TF-IDF te
+24.294,ledger,"ured inputs only, the same Ridge scored 24.294. The two are not compara"
+2,ledger,Fig. 2.  Comment terms associat
+2024,year,"ured fields held fixed (associations in 2024–25 records, not causes)."
+25,ledger,"fields held fixed (associations in 2024–25 records, not causes)."
+220,ledger,Keyword flags were checked against 220 comments labelled by Cla
+0.10,ledger,ied 'after the fact' pattern finds only 0.10 of the labelled cases (r
+0.98,ledger,ed to include LEGALIZE and ATF it finds 0.98. The word 'revision' doe
+2,ledger,"ld conformity scores, pooled over folds 2–5. With the text feature"
+5,ledger," conformity scores, pooled over folds 2–5. With the text features "
+0.0264,ledger,ith the text features the correction is 0.0264 on log(1 + days) (it was
+1,ledger,eatures the correction is 0.0264 on log(1 + days) (it was 0.0433 w
+0.0433,ledger,tion is 0.0264 on log(1 + days) (it was 0.0433 without text). Checked f
+2,ledger," Checked forward (correction from folds 2–4, applied to fold 5): 8"
+"4,",ledger,"hecked forward (correction from folds 2–4, applied to fold 5): 81.2"
+5,ledger,"rection from folds 2–4, applied to fold 5): 81.2% coverage, every "
+81.2,ledger,"ion from folds 2–4, applied to fold 5): 81.2% coverage, every one of "
+12,ledger,"ld 5): 81.2% coverage, every one of the 12 largest application type"
+78.2,ledger,he 12 largest application types between 78.2% and 83.8%; the October 
+83.8,ledger,est application types between 78.2% and 83.8%; the October method's c
+18.9,ledger,verage spread across the same types was 18.9 points. For the long-pro
+0.881,ledger,"g read off the quantile models (ROC AUC 0.881 vs 0.873, higher in all "
+0.873,ledger,"f the quantile models (ROC AUC 0.881 vs 0.873, higher in all five fold"
+8,ledger,8. RESULTS
+"16,077",ledger,"Lead result. On the 16,077 permits filed October – "
+"2025,",year,"16,077 permits filed October – December 2025, with November labels, th"
+21.66,ledger,"ember labels, the frozen model's MAE is 21.66 days (95% CI 20.93–22.34"
+95,ledger,", the frozen model's MAE is 21.66 days (95% CI 20.93–22.34). It is "
+20.93,ledger,rozen model's MAE is 21.66 days (95% CI 20.93–22.34). It is 3.6% bette
+22.34,ledger,model's MAE is 21.66 days (95% CI 20.93–22.34). It is 3.6% better than
+3.6,ledger, 21.66 days (95% CI 20.93–22.34). It is 3.6% better than the stronge
+20,ledger,ieval model over the median time of the 20 most similar past permit
+95,ledger,"me of the 20 most similar past permits (95% CI 2.6–4.7, resampling "
+2.6,ledger,"he 20 most similar past permits (95% CI 2.6–4.7, resampling whole ap"
+4.7,ledger,"0 most similar past permits (95% CI 2.6–4.7, resampling whole applic"
+0.82,ledger,"ole application weeks), a difference of 0.82 days per permit."
+7,ledger,"TABLE 7.  TEST WINDOW, ALL PERMI"
+8,ledger,TABLE 8.  PERCENT MAE GAIN OF TH
+95,ledger, THE FROZEN MODEL OVER EACH COMPARATOR (95% WEEK-BLOCK CI).
+29.6,ledger,he work. Going from the overall median (29.6 days) to the frozen mode
+21.7,ledger,"median (29.6 days) to the frozen model (21.7), the lookup alone (22.5"
+22.5,ledger," frozen model (21.7), the lookup alone (22.5) already achieves 90% of"
+90,ledger,he lookup alone (22.5) already achieves 90% of the improvement (89%
+89,ledger,lready achieves 90% of the improvement (89% on the holdout). The mo
+0.4,ledger,andom forest on non-alteration permits (0.4% (-0.3 to 1.0)).
+-0.3,ledger,forest on non-alteration permits (0.4% (-0.3 to 1.0)).
+1.0,ledger,n non-alteration permits (0.4% (-0.3 to 1.0)).
+2.3,ledger,permits are where the edge is smallest: 2.3% (0.1 to 4.2) against si
+0.1,ledger,s are where the edge is smallest: 2.3% (0.1 to 4.2) against similar 
+4.2,ledger,here the edge is smallest: 2.3% (0.1 to 4.2) against similar permits
+4.8,ledger," against similar permits, compared with 4.8% (4.1 to 5.5) for other "
+4.1,ledger,"st similar permits, compared with 4.8% (4.1 to 5.5) for other permit"
+5.5,ledger,"lar permits, compared with 4.8% (4.1 to 5.5) for other permits. Thei"
+30.9,ledger,to 5.5) for other permits. Their MAE is 30.9 days against 17.3 for ot
+17.3,ledger,permits. Their MAE is 30.9 days against 17.3 for other permits.
+18.58,ledger,July labels (continuity with October): 18.58 days on the October test
+"15,840",ledger,": 18.58 days on the October test set of 15,840 permits; the October ran"
+18.719,ledger,rmits; the October random forest scored 18.719 on the original July fil
+4.3,ledger,al July file. Gain over similar permits 4.3% (3.0 to 5.5).
+3.0,ledger,y file. Gain over similar permits 4.3% (3.0 to 5.5).
+5.5,ledger, Gain over similar permits 4.3% (3.0 to 5.5).
+208,ledger,"Issued within 208 days (diagnostic, easier"
+16.59,ledger,"8 days (diagnostic, easier population): 16.59 days."
+2026,year,Jan–Mar 2026 holdout (never scored be
+17.34,ledger,Mar 2026 holdout (never scored before): 17.34 days (95% CI 16.50–18.22
+95,ledger,"dout (never scored before): 17.34 days (95% CI 16.50–18.22) on 16,2"
+16.50,ledger,"ever scored before): 17.34 days (95% CI 16.50–18.22) on 16,226 permits"
+18.22,ledger,"cored before): 17.34 days (95% CI 16.50–18.22) on 16,226 permits; simi"
+"16,226",ledger,"re): 17.34 days (95% CI 16.50–18.22) on 16,226 permits; similar permits"
+18.00,ledger,".22) on 16,226 permits; similar permits 18.00. Its labels have at leas"
+219,ledger,"permits 18.00. Its labels have at least 219 days of follow-up, so it"
+309,ledger, comparators: the frozen recipe under a 309-day snapshot rule scores
+19.23,ledger,pe under a 309-day snapshot rule scores 19.23 (similar permits 19.98);
+19.98,ledger,"shot rule scores 19.23 (similar permits 19.98); the test window, at 21"
+21.66,ledger,"lar permits 19.98); the test window, at 21.66, is about two days harde"
+219,ledger,"lidation under equal follow-up. Under a 219-day rule, 16.75 against "
+16.75,ledger," equal follow-up. Under a 219-day rule, 16.75 against the holdout's 17"
+17.34,ledger,"9-day rule, 16.75 against the holdout's 17.34."
+30,ledger,rest was 'substantially better' within ±30 days is withdrawn: on th
+30,ledger,ithdrawn: on this test the share within 30 days is 80.7% for the mo
+80.7,ledger,n this test the share within 30 days is 80.7% for the model against 8
+80.2,ledger," 30 days is 80.7% for the model against 80.2% for similar permits, a "
+80,ledger,B. Test Results: 80% Ranges
+80,ledger,The 80% ranges contain the actu
+80.4,ledger, contain the actual processing time for 80.4% of test permits (median
+28.9,ledger,"for 80.4% of test permits (median width 28.9 days), 82.2% on the hold"
+82.2,ledger," test permits (median width 28.9 days), 82.2% on the holdout, and 81."
+81.4,ledger,"h 28.9 days), 82.2% on the holdout, and 81.4% on the October test set"
+78.8,ledger,"n the October test set (October method: 78.8%, median width 21.1 days"
+21.1,ledger,"et (October method: 78.8%, median width 21.1 days). The wider ranges "
+9,ledger,"TABLE 9.  80% RANGE COVERAGE, TE"
+80,ledger,"TABLE 9.  80% RANGE COVERAGE, TEST WI"
+76.6,ledger,"By type, coverage runs from 76.6% (NEW) to 86.4% (EXPEDIT"
+86.4,ledger,"type, coverage runs from 76.6% (NEW) to 86.4% (EXPEDIT CHANGE OUT). A"
+77.1,ledger,". Alteration permits are under-covered (77.1%), with the widest range"
+237,ledger,. The ranges miss the slow tail: of the 237 test permits issued afte
+"27,",ledger," the 237 test permits issued after July 27, 2026 (the ones the July "
+2026,year," 237 test permits issued after July 27, 2026 (the ones the July file "
+12.2,ledger,"6 (the ones the July file missed), only 12.2% fall inside their range"
+10,ledger,TABLE 10.  LONG-PROCESSING FLAG (
+30,ledger,LE 10.  LONG-PROCESSING FLAG (MORE THAN 30 BUSINESS DAYS).
+0.873,ledger,The flag ranks permits well (ROC AUC 0.873 against 0.802 for the hi
+0.802,ledger,nks permits well (ROC AUC 0.873 against 0.802 for the historical rate 
+19.2,ledger,oup) and is well calibrated on average: 19.2% predicted against 20.5%
+20.5,ledger,ted on average: 19.2% predicted against 20.5% observed. It is weaker 
+11,ledger,"TABLE 11.  ERROR BURDEN, TEST WIN"
+32,ledger,lteration permits are the error burden: 32% of permits and 46% of t
+46,ledger,"re the error burden: 32% of permits and 46% of the absolute error, "
+46,ledger,"e absolute error, about the same as the 46% the October report foun"
+34,ledger," very different scopes of work, which a 34-character comment captur"
+3,ledger,Fig. 3.  Left: 80% range covera
+80,ledger,Fig. 3.  Left: 80% range coverage by appli
+80,ledger,rage by application type (dashed line = 80% target). Right: share o
+1,ledger,"l with SHAP (TreeExplainer), on the log(1 + days) scale, for all t"
+"1,000",setting / design," risk classifier for a random sample of 1,000 test permits. One-hot co"
+64,ledger," category codes into one field, and the 64 text components of each "
+41.3,ledger, category text carries the most weight (41.3% of total |SHAP|; 47.2% 
+47.2,ledger,the most weight (41.3% of total |SHAP|; 47.2% for alteration permits 
+38.1,ledger,"SHAP|; 47.2% for alteration permits and 38.1% for others), followed b"
+16.0,ledger, permit is filed under a master permit (16.0%) and the contractor's p
+13.0,ledger, the contractor's past processing time (13.0%). Comment text adds 4.2
+4.2,ledger,"cessing time (13.0%). Comment text adds 4.2%, again more for alterat"
+4.7,ledger," adds 4.2%, again more for alterations (4.7%). For the long-processi"
+14.2,ledger,"ding fields are the master-permit flag (14.2%), the category codes (1"
+12.8,ledger,"ermit flag (14.2%), the category codes (12.8%) and the permit type (1"
+12.7,ledger,gory codes (12.8%) and the permit type (12.7%).
+4,ledger,Fig. 4.  Share of total |SHAP| 
+42,ledger,he test run: one permit at random (seed 42) from each of ALTER - IN
+0,ledger,"chanical ventilation permit): issued in 0 days; predicted 0 days, "
+0,ledger,"on permit): issued in 0 days; predicted 0 days, range 0–4; P(long)"
+0,ledger,"sued in 0 days; predicted 0 days, range 0–4; P(long) 0.02. The mec"
+4,ledger,"ed in 0 days; predicted 0 days, range 0–4; P(long) 0.02. The mecha"
+0.02,ledger,"s; predicted 0 days, range 0–4; P(long) 0.02. The mechanical-ventilat"
+11,ledger,"EPAIR (a commercial re-roof): issued in 11 days; predicted 17, rang"
+"17,",ledger," re-roof): issued in 11 days; predicted 17, range 3–66; P(long) 0.19"
+3,ledger," issued in 11 days; predicted 17, range 3–66; P(long) 0.19. A cont"
+66,ledger,"ssued in 11 days; predicted 17, range 3–66; P(long) 0.19. A contrac"
+0.19,ledger,"days; predicted 17, range 3–66; P(long) 0.19. A contractor whose perm"
+1,ledger," A/C and ventilation permit): issued in 1 day; predicted 0, range "
+"0,",ledger,"ion permit): issued in 1 day; predicted 0, range 0–5; P(long) 0.02."
+0,ledger,"t): issued in 1 day; predicted 0, range 0–5; P(long) 0.02. Same pa"
+5,ledger,": issued in 1 day; predicted 0, range 0–5; P(long) 0.02. Same patt"
+0.02,ledger," 1 day; predicted 0, range 0–5; P(long) 0.02. Same pattern as the fir"
+5,ledger,Fig. 5.  The three example perm
+1,ledger,"rmits: each field's contribution to log(1 + days), labelled with t"
+9,ledger,9. DISCUSSION
+20,ledger,ine that simply takes the median of the 20 most similar past applic
+90,ledger,ast applications captures approximately 90% of the total improvemen
+80,ledger,"le worst case, not a single number. Our 80% interval achieves 80.4%"
+80.4,ledger,ingle number. Our 80% interval achieves 80.4% measured coverage overa
+12,ledger,sion; but the same interval covers only 12% of the slowest test per
+7,ledger,ons in its most recent cohorts. Section 7 attributes the falling c
+2026,year," observation windows: issue horizons of 2026-07-27, 2026-11-05 and 20"
+07,ledger,"rvation windows: issue horizons of 2026-07-27, 2026-11-05 and 2026-"
+"27,",ledger,"tion windows: issue horizons of 2026-07-27, 2026-11-05 and 2026-11-1"
+2026,year," windows: issue horizons of 2026-07-27, 2026-11-05 and 2026-11-18."
+11,ledger,"ows: issue horizons of 2026-07-27, 2026-11-05 and 2026-11-18."
+05,ledger,": issue horizons of 2026-07-27, 2026-11-05 and 2026-11-18."
+2026,year," horizons of 2026-07-27, 2026-11-05 and 2026-11-18."
+11,ledger,"zons of 2026-07-27, 2026-11-05 and 2026-11-18."
+18,ledger,"s of 2026-07-27, 2026-11-05 and 2026-11-18."
+"139,595",ledger,"Of the 139,595 permits common to the ea"
+12,ledger,TABLE 12.  COHORT GROWTH AND LABE
+256,ledger,The 256 permits that joined the 
+303,ledger,horizons have a mean processing time of 303 days against 27.6 days f
+27.6,ledger,ean processing time of 303 days against 27.6 days for permits already
+180,setting / design," present, and every one of them exceeds 180 days. The reported test "
+30,ledger,"nce in calendar days, and the flag uses 30 business days. Neither m"
+553.792,setting / design,"res the review periods under Fla. Stat. 553.792, which pause and restart"
+2024,year,ts and SHAP values describe patterns in 2024–25 records. They do not 
+25,ledger,d SHAP values describe patterns in 2024–25 records. They do not sho
+80,ledger,"t permits. Overall coverage is close to 80%, but only 12% of the sl"
+12,ledger,"rall coverage is close to 80%, but only 12% of the slowest test per"
+"5,",ledger,"dow that were still pending on November 5, 2026; the holdout, with "
+2026,year," that were still pending on November 5, 2026; the holdout, with short"
+4,ledger,d the November audit rescored it (Table 4). It is therefore not a 
+2026,year,"pristine test; the never-scored Jan–Mar 2026 holdout, which agrees wi"
+220,ledger,Regex labels made by an AI. The 220 comments used to check t
+99,ledger,"Short comments. Across the full export, 99% of comment values are 1"
+19,ledger," full export, 99% of comment values are 19 characters or fewer and "
+34,ledger, characters or fewer and the longest is 34; the field is truncated 
+2.3,ledger,ately fitted quantile models can cross; 2.3% of permits had some cro
+10,ledger,10. CONTRIBUTIONS & CONCLUS
+23.7,ledger,timezone artifact that silently deleted 23.7% of the working rows — a
+90,ledger,val over similar permits captures about 90% of the achievable impro
+1.5,ledger,m forest comes from alteration permits (1.5% (0.5 to 2.4)); for othe
+0.5,ledger,st comes from alteration permits (1.5% (0.5 to 2.4)); for other perm
+2.4,ledger,s from alteration permits (1.5% (0.5 to 2.4)); for other permits the
+0.4,ledger,o 2.4)); for other permits the two tie (0.4% (-0.3 to 1.0)). This co
+-0.3,ledger,); for other permits the two tie (0.4% (-0.3 to 1.0)). This compariso
+1.0,ledger,ther permits the two tie (0.4% (-0.3 to 1.0)). This comparison was n
+6.2,ledger,tays a cross-validation result (Section 6.2) and a candidate for a p
+2026,year,"n model, the test window or the Jan–Mar 2026 holdout. Any winner woul"
+2,ledger,Character-level TF-IDF of the comments (2–5-character pieces withi
+5,ledger,aracter-level TF-IDF of the comments (2–5-character pieces within 
+0.005,ledger,ent text). Overall it changed nothing: +0.005 days added to the word f
+-0.002,ledger,"+0.005 days added to the word features, -0.002 days instead of them. Fo"
+-0.046,ledger,eration permits it was slightly better: -0.046 days added and -0.053 da
+-0.053,ledger, slightly better: -0.046 days added and -0.053 days instead (4 of 5 fol
+4,ledger,"046 days added and -0.053 days instead (4 of 5 folds), which passe"
+5,ledger,"ays added and -0.053 days instead (4 of 5 folds), which passes the"
+0.05,ledger,up by a small margin. The gain is about 0.05 days on an alteration MA
+33,ledger,"out 0.05 days on an alteration MAE near 33 days, it is one of sever"
+0.299,ledger," the global model on the same permits (+0.299 days, worse in all five "
+0.093,ledger,se than the frozen embedding baseline (+0.093 days; 3 of 5 folds bette
+3,ledger,"frozen embedding baseline (+0.093 days; 3 of 5 folds better), so t"
+5,ledger,"n embedding baseline (+0.093 days; 3 of 5 folds better), so the ba"
+3.6,ledger," and on a holdout no one had scored, by 3.6% and 3.7% over the stron"
+3.7,ledger," holdout no one had scored, by 3.6% and 3.7% over the strongest. Mos"
+86.4,ledger,"le shows the consequence directly, from 86.4% on expedited change-out"
+77.0,ledger, from 86.4% on expedited change-outs to 77.0% on exterior alterations
+12.2,ledger,ts to 77.0% on exterior alterations and 12.2% on the slowest permits.
+12,ledger,12. APPENDIX
+2026,year,"Data.  .csv (November 2026 download, 237,571,006 by"
+"237,571,006",ledger,"Data.  .csv (November 2026 download, 237,571,006 bytes, SHA-256  ). July "
+256,ledger,"r 2026 download, 237,571,006 bytes, SHA-256  ). July labels = permit"
+"27,",ledger,"bels = permits issued on or before July 27, 2026 (data/july_cut.csv,"
+2026,year," = permits issued on or before July 27, 2026 (data/july_cut.csv, SHA-"
+256,ledger,"e July 27, 2026 (data/july_cut.csv, SHA-256  )."
+42,ledger,"Seeds. 42 for every model, split a"
+7,ledger,"every model, split and bootstrap; seeds 7 and 2024 added for the t"
+2024,year,"model, split and bootstrap; seeds 7 and 2024 added for the three-seed"
+"18,",ledger,"notebook was executed twice on November 18, 2026 (Table 4): the firs"
+2026,year,"book was executed twice on November 18, 2026 (Table 4): the first exe"
+4,ledger,"cuted twice on November 18, 2026 (Table 4): the first execution st"
+"28,",ledger,"Jul 28, 2024 – Dec 31, 2025"
+2024,year,"Jul 28, 2024 – Dec 31, 2025"
+"31,",ledger,"Jul 28, 2024 – Dec 31, 2025"
+2025,year,"Jul 28, 2024 – Dec 31, 2025"
+"98,124",ledger,"98,124"
+"98,693",ledger,"98,693"
+"28,",ledger,"Jul 28, 2024 – Sep 30, 2025"
+2024,year,"Jul 28, 2024 – Sep 30, 2025"
+"30,",ledger,"Jul 28, 2024 – Sep 30, 2025"
+2025,year,"Jul 28, 2024 – Sep 30, 2025"
+"82,284",ledger,"82,284"
+"82,616",ledger,"82,616"
+1,ledger,"Oct 1 – Dec 31, 2025"
+"31,",ledger,"Oct 1 – Dec 31, 2025"
+2025,year,"Oct 1 – Dec 31, 2025"
+"15,840",ledger,"15,840"
+"16,077",ledger,"16,077"
+7,ledger,Scored once (Section 7)
+1,ledger,"Jan 1 – Mar 31, 2026"
+"31,",ledger,"Jan 1 – Mar 31, 2026"
+2026,year,"Jan 1 – Mar 31, 2026"
+"16,226",ledger,"16,226"
+1,ledger,"log(1 + x) for value, square f"
+20,ledger,"One-hot, rare levels pooled (fewer than 20)"
+1,ledger,TF-IDF (1–2 word terms) → 64 SVD c
+2,ledger,TF-IDF (1–2 word terms) → 64 SVD com
+64,ledger,TF-IDF (1–2 word terms) → 64 SVD components
+1,ledger,TF-IDF (1–2 word terms) → 64 SVD c
+2,ledger,TF-IDF (1–2 word terms) → 64 SVD com
+64,ledger,TF-IDF (1–2 word terms) → 64 SVD components
+1,ledger,1
+28,ledger,"Jul 28 – Oct 9, 2024"
+"9,",ledger,"Jul 28 – Oct 9, 2024"
+2024,year,"Jul 28 – Oct 9, 2024"
+"14,317",ledger,"14,317"
+10,ledger,"Oct 10 – Dec 20, 2024"
+"20,",ledger,"Oct 10 – Dec 20, 2024"
+2024,year,"Oct 10 – Dec 20, 2024"
+"13,018",ledger,"13,018"
+2,ledger,2
+"20,",ledger,"through Dec 20, 2024"
+2024,year,"through Dec 20, 2024"
+"27,335",ledger,"27,335"
+"21,",ledger,"Dec 21, 2024 – Mar 3, 2025"
+2024,year,"Dec 21, 2024 – Mar 3, 2025"
+"3,",ledger,"Dec 21, 2024 – Mar 3, 2025"
+2025,year,"Dec 21, 2024 – Mar 3, 2025"
+"11,921",ledger,"11,921"
+3,ledger,3
+"3,",ledger,"through Mar 3, 2025"
+2025,year,"through Mar 3, 2025"
+"39,256",ledger,"39,256"
+4,ledger,"Mar 4 – May 12, 2025"
+"12,",ledger,"Mar 4 – May 12, 2025"
+2025,year,"Mar 4 – May 12, 2025"
+"14,598",ledger,"14,598"
+4,ledger,4
+"12,",ledger,"through May 12, 2025"
+2025,year,"through May 12, 2025"
+"53,854",ledger,"53,854"
+13,ledger,"May 13 – Jul 21, 2025"
+"21,",ledger,"May 13 – Jul 21, 2025"
+2025,year,"May 13 – Jul 21, 2025"
+"14,277",ledger,"14,277"
+5,ledger,5
+"21,",ledger,"through Jul 21, 2025"
+2025,year,"through Jul 21, 2025"
+"68,131",ledger,"68,131"
+22,ledger,"Jul 22 – Sep 30, 2025"
+"30,",ledger,"Jul 22 – Sep 30, 2025"
+2025,year,"Jul 22 – Sep 30, 2025"
+"14,485",ledger,"14,485"
+2026,year,Oct 2026 notebook
+25,ledger,"Random forest, depth 25"
+18.719,ledger,18.719
+21.568,ledger,Group median 21.568
+"8,",ledger,"Nov 8, 2026 audit"
+2026,year,"Nov 8, 2026 audit"
+18.728,ledger,18.728
+"8,",ledger,"Nov 8, 2026 audit"
+2026,year,"Nov 8, 2026 audit"
+21.868,ledger,21.868
+25.140,ledger,Group median 25.140; range coverage 77.8%
+77.8,ledger,Group median 25.140; range coverage 77.8%
+"8,",ledger,"Nov 8, 2026 audit"
+2026,year,"Nov 8, 2026 audit"
+208,ledger,Issued within 208 days
+16.674,ledger,16.674
+"18,",ledger,"Nov 18, 2026, execution 1"
+"2026,",year,"Nov 18, 2026, execution 1"
+1,ledger,"Nov 18, 2026, execution 1"
+2,ledger,(identical to execution 2)
+"18,",ledger,"Nov 18, 2026, execution 2"
+"2026,",year,"Nov 18, 2026, execution 2"
+2,ledger,"Nov 18, 2026, execution 2"
+21.658,ledger,21.658
+-13,ledger,e-identical; largest result difference  -13 days (random-forest aver
+18.580,ledger,18.580
+208,ledger,Issued within 208 days
+16.594,ledger,16.594
+31.859,ledger,31.859
+27.698,ledger,27.698 [19.034]
+19.034,ledger,27.698 [19.034]
+24.790,ledger,24.790 [17.430]
+17.430,ledger,24.790 [17.430]
+24.550,ledger,24.550 [17.188]
+17.188,ledger,24.550 [17.188]
+0,ledger,0
+23.940,ledger,23.940
+23.934,ledger,23.934 [16.444]
+16.444,ledger,23.934 [16.444]
+23.976,ledger,23.976 [16.423]
+16.423,ledger,23.976 [16.423]
+23.773,ledger,23.773 [16.391]
+16.391,ledger,23.773 [16.391]
+3.2,ledger,3.2% (arithmetic)
+0.042,ledger,+0.042
+0.002,ledger,+0.002
+2,ledger,2/5
+5,ledger,2/5
+7,ledger,Add workload: permits filed in prior 7/30 days
+30,ledger,Add workload: permits filed in prior 7/30 days
+0.119,ledger,+0.119
+0,ledger,0/5
+5,ledger,0/5
+7,ledger,Add workload: permits issued in prior 7/30 days
+30,ledger,Add workload: permits issued in prior 7/30 days
+0.128,ledger,+0.128
+1,ledger,1/5
+5,ledger,1/5
+-0.019,ledger,-0.019
+1,ledger,1/5
+5,ledger,1/5
+-0.203,ledger,-0.203
+5,ledger,5/5
+5,ledger,5/5
+-0.017,ledger,-0.017
+1,ledger,1/5 by > margin
+5,ledger,1/5 by > margin
+4,ledger,Rejected (needed ≥ 4/5)
+5,ledger,Rejected (needed ≥ 4/5)
+-0.011,ledger,-0.011
+4,ledger,4/5
+5,ledger,4/5
+0.0000,ledger,+0.0000
+95,ledger,95% CI
+21.66,ledger,21.66
+20.93,ledger,20.93–22.34
+22.34,ledger,20.93–22.34
+4.79,ledger,4.79
+0.276,ledger,0.276
+-14.1,ledger,-14.1
+21.86,ledger,21.86
+21.14,ledger,21.14–22.55
+22.55,ledger,21.14–22.55
+5.02,ledger,5.02
+0.272,ledger,0.272
+-13.9,ledger,-13.9
+22.48,ledger,22.48
+21.87,ledger,21.87–23.09
+23.09,ledger,21.87–23.09
+5.00,ledger,5.00
+0.231,ledger,0.231
+-15.2,ledger,-15.2
+22.70,ledger,22.70
+22.13,ledger,22.13–23.28
+23.28,ledger,22.13–23.28
+5.00,ledger,5.00
+0.231,ledger,0.231
+-14.8,ledger,-14.8
+25.13,ledger,25.13
+24.50,ledger,24.50–25.73
+25.73,ledger,24.50–25.73
+6.00,ledger,6.00
+0.081,ledger,0.081
+-18.2,ledger,-18.2
+29.61,ledger,29.61
+28.75,ledger,28.75–30.43
+30.43,ledger,28.75–30.43
+7.00,ledger,7.00
+-0.191,ledger,-0.191
+-24.6,ledger,-24.6
+2026,year,Jan–Mar 2026 holdout
+3.6,ledger,3.6% (2.6 to 4.7)
+2.6,ledger,3.6% (2.6 to 4.7)
+4.7,ledger,3.6% (2.6 to 4.7)
+2.3,ledger,2.3% (0.1 to 4.2)
+0.1,ledger,2.3% (0.1 to 4.2)
+4.2,ledger,2.3% (0.1 to 4.2)
+4.8,ledger,4.8% (4.1 to 5.5)
+4.1,ledger,4.8% (4.1 to 5.5)
+5.5,ledger,4.8% (4.1 to 5.5)
+3.7,ledger,3.7% (2.8 to 4.5)
+2.8,ledger,3.7% (2.8 to 4.5)
+4.5,ledger,3.7% (2.8 to 4.5)
+4.6,ledger,4.6% (3.4 to 6.0)
+3.4,ledger,4.6% (3.4 to 6.0)
+6.0,ledger,4.6% (3.4 to 6.0)
+4.2,ledger,4.2% (2.5 to 6.2)
+2.5,ledger,4.2% (2.5 to 6.2)
+6.2,ledger,4.2% (2.5 to 6.2)
+4.9,ledger,4.9% (3.6 to 6.3)
+3.6,ledger,4.9% (3.6 to 6.3)
+6.3,ledger,4.9% (3.6 to 6.3)
+4.3,ledger,4.3% (3.3 to 5.2)
+3.3,ledger,4.3% (3.3 to 5.2)
+5.2,ledger,4.3% (3.3 to 5.2)
+13.8,ledger,13.8% (12.5 to 15.2)
+12.5,ledger,13.8% (12.5 to 15.2)
+15.2,ledger,13.8% (12.5 to 15.2)
+11.3,ledger,11.3% (9.8 to 13.0)
+9.8,ledger,11.3% (9.8 to 13.0)
+13.0,ledger,11.3% (9.8 to 13.0)
+15.8,ledger,15.8% (14.2 to 17.6)
+14.2,ledger,15.8% (14.2 to 17.6)
+17.6,ledger,15.8% (14.2 to 17.6)
+15.2,ledger,15.2% (13.0 to 17.4)
+13.0,ledger,15.2% (13.0 to 17.4)
+17.4,ledger,15.2% (13.0 to 17.4)
+26.9,ledger,26.9% (25.5 to 28.1)
+25.5,ledger,26.9% (25.5 to 28.1)
+28.1,ledger,26.9% (25.5 to 28.1)
+25.6,ledger,25.6% (23.3 to 27.6)
+23.3,ledger,25.6% (23.3 to 27.6)
+27.6,ledger,25.6% (23.3 to 27.6)
+27.9,ledger,27.9% (26.2 to 29.8)
+26.2,ledger,27.9% (26.2 to 29.8)
+29.8,ledger,27.9% (26.2 to 29.8)
+26.2,ledger,26.2% (24.1 to 28.2)
+24.1,ledger,26.2% (24.1 to 28.2)
+28.2,ledger,26.2% (24.1 to 28.2)
+0.9,ledger,0.9% (0.2 to 1.5)
+0.2,ledger,0.9% (0.2 to 1.5)
+1.5,ledger,0.9% (0.2 to 1.5)
+1.5,ledger,1.5% (0.5 to 2.4)
+0.5,ledger,1.5% (0.5 to 2.4)
+2.4,ledger,1.5% (0.5 to 2.4)
+0.4,ledger,0.4% (-0.3 to 1.0)
+-0.3,ledger,0.4% (-0.3 to 1.0)
+1.0,ledger,0.4% (-0.3 to 1.0)
+1.1,ledger,1.1% (0.3 to 2.1)
+0.3,ledger,1.1% (0.3 to 2.1)
+2.1,ledger,1.1% (0.3 to 2.1)
+"2,904",ledger,"2,904"
+77.2,ledger,77.2%
+66.1,ledger,66.1
+"2,274",ledger,"2,274"
+77.0,ledger,77.0%
+66.2,ledger,66.2
+"2,236",ledger,"2,236"
+76.6,ledger,76.6%
+9.0,ledger,9.0
+"2,318",ledger,"2,318"
+86.4,ledger,86.4%
+15.6,ledger,15.6
+"1,027",ledger,"1,027"
+83.9,ledger,83.9%
+14.7,ledger,14.7
+957,ledger,957
+85.0,ledger,85.0%
+14.0,ledger,14.0
+926,ledger,926
+81.2,ledger,81.2%
+21.6,ledger,21.6
+598,ledger,598
+82.6,ledger,82.6%
+75.8,ledger,75.8
+567,ledger,567
+79.7,ledger,79.7%
+12.5,ledger,12.5
+509,ledger,509
+82.3,ledger,82.3%
+49.1,ledger,49.1
+362,ledger,362
+84.0,ledger,84.0%
+56.2,ledger,56.2
+355,ledger,355
+77.5,ledger,77.5%
+51.6,ledger,51.6
+"5,178",ledger,"5,178"
+77.1,ledger,77.1%
+66.1,ledger,66.1
+"10,899",ledger,"10,899"
+82.0,ledger,82.0%
+20.2,ledger,20.2
+237,ledger,237
+12.2,ledger,12.2%
+146.9,ledger,146.9
+0.873,ledger,0.873
+0.660,ledger,0.660
+0.108,ledger,0.108
+0.802,ledger,0.802
+0.493,ledger,0.493
+0.129,ledger,0.129
+0.816,ledger,0.816
+0.644,ledger,0.644
+0.157,ledger,0.157
+0.869,ledger,0.869
+0.635,ledger,0.635
+0.106,ledger,0.106
+0.869,ledger,0.869
+0.634,ledger,0.634
+0.106,ledger,0.106
+0.869,ledger,0.869
+0.609,ledger,0.609
+0.100,ledger,0.100
+"2,904",ledger,"2,904"
+18.1,ledger,18.1%
+25.6,ledger,25.6%
+30.7,ledger,30.7
+"2,274",ledger,"2,274"
+14.1,ledger,14.1%
+20.3,ledger,20.3%
+31.1,ledger,31.1
+"2,236",ledger,"2,236"
+13.9,ledger,13.9%
+12.1,ledger,12.1%
+18.8,ledger,18.8
+598,ledger,598
+3.7,ledger,3.7%
+5.6,ledger,5.6%
+32.4,ledger,32.4
+957,ledger,957
+6.0,ledger,6.0%
+5.1,ledger,5.1%
+18.7,ledger,18.7
+"2,318",ledger,"2,318"
+14.4,ledger,14.4%
+4.7,ledger,4.7%
+7.0,ledger,7.0
+567,ledger,567
+3.5,ledger,3.5%
+4.5,ledger,4.5%
+27.3,ledger,27.3
+926,ledger,926
+5.8,ledger,5.8%
+4.1,ledger,4.1%
+15.6,ledger,15.6
+"1,027",ledger,"1,027"
+6.4,ledger,6.4%
+2.5,ledger,2.5%
+8.6,ledger,8.6
+1,ledger,Other types (each < 1%)
+395,ledger,395
+2.5,ledger,2.5%
+2.5,ledger,2.5%
+22.5,ledger,22.5
+"5,178",ledger,"5,178"
+32.2,ledger,32.2%
+45.9,ledger,45.9%
+30.9,ledger,30.9
+2024,year,2024  
+0.2,ledger,+0.2%
+1.3,ledger,+1.3 d
+2024,year,2024  
+0.3,ledger,+0.3%
+1.6,ledger,+1.6 d
+2025,year,2025  
+0.3,ledger,+0.3%
+1.4,ledger,+1.4 d
+2025,year,2025  
+0.6,ledger,+0.6%
+2.5,ledger,+2.5 d
+2025,year,2025  
+0.8,ledger,+0.8%
+3.1,ledger,+3.1 d
+2025,year,2025   (test window)
+1.6,ledger,+1.6%
+4.4,ledger,+4.4 d
+2026,year,2026   (holdout)
+3.9,ledger,+3.9%
+6.6,ledger,+6.6 d
+2026,year,2026  
+11.6,ledger,+11.6%
+9.6,ledger,+9.6 d
+2026,year,2026  
+66.7,ledger,+66.7%
+14.2,ledger,+14.2 d
+0.5,ledger,LightGBM median (quantile 0.5) regression on log(1 + d
+1,ledger,"median (quantile 0.5) regression on log(1 + days), with 0.1/0.9 qu"
+0.1,ledger," 0.5) regression on log(1 + days), with 0.1/0.9 quantile models for "
+0.9,ledger,") regression on log(1 + days), with 0.1/0.9 quantile models for the "
+80,ledger,"), with 0.1/0.9 quantile models for the 80% range and a random-fore"
+"18,",ledger,"e long-processing flag. Frozen November 18, 2026 (results/ .json)."
+2026,year,"ng-processing flag. Frozen November 18, 2026 (results/ .json)."
+30,ledger,"pical outcomes, the chance of more than 30 business days, and the a"
+2024,year,tside Miami-Dade County or far from the 2024–25 period.
+25,ledger, Miami-Dade County or far from the 2024–25 period.
+2026,year,"County issued-permits data, November 2026 download; applications J"
+"28,",ledger,"vember 2026 download; applications July 28, 2024 – September 30, 202"
+2024,year,"er 2026 download; applications July 28, 2024 – September 30, 2025 (82"
+"30,",ledger," applications July 28, 2024 – September 30, 2025 (82,616 issued perm"
+2025,year,"lications July 28, 2024 – September 30, 2025 (82,616 issued permits)."
+"82,616",ledger,"ons July 28, 2024 – September 30, 2025 (82,616 issued permits). Issued "
+2025,year,Oct–Dec 2025: MAE 21.7 days (95% CI 2
+21.7,ledger,Oct–Dec 2025: MAE 21.7 days (95% CI 20.9–22.3);
+95,ledger,Oct–Dec 2025: MAE 21.7 days (95% CI 20.9–22.3); 3.6% bet
+20.9,ledger,Oct–Dec 2025: MAE 21.7 days (95% CI 20.9–22.3); 3.6% better than 
+22.3,ledger,ct–Dec 2025: MAE 21.7 days (95% CI 20.9–22.3); 3.6% better than simil
+3.6,ledger,2025: MAE 21.7 days (95% CI 20.9–22.3); 3.6% better than similar per
+2026,year,6% better than similar permits. Jan–Mar 2026 holdout: MAE 17.3 days. 
+17.3,ledger,ilar permits. Jan–Mar 2026 holdout: MAE 17.3 days. Ranges: 80.4% cove
+80.4,ledger,ar 2026 holdout: MAE 17.3 days. Ranges: 80.4% coverage. Flag: ROC AUC
+0.873,ledger,. Ranges: 80.4% coverage. Flag: ROC AUC 0.873.
+30.9,ledger,"Alteration permits: MAE 30.9 days, range coverage 77."
+77.1,ledger," permits: MAE 30.9 days, range coverage 77.1%, flag ROC AUC 0.816. Ot"
+0.816,ledger,"ays, range coverage 77.1%, flag ROC AUC 0.816. Other permits: MAE 17.3"
+17.3,ledger, flag ROC AUC 0.816. Other permits: MAE 17.3 days.
+-14.1,ledger,Underpredicts slow permits (mean bias -14.1 days); ranges contain on
+12,ledger,n bias -14.1 days); ranges contain only 12% of the slowest permits;
+34,ledger,ions; the comment field is truncated at 34 characters.

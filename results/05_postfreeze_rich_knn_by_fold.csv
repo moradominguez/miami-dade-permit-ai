@@ -1,0 +1,21 @@
+Regime,Fold,Baseline,MAE all,MAE ALTER
+november,1,"Similar permits, embedding (frozen baseline)",29.3724458442157,38.367294117647056
+november,1,"Similar permits, rich (embedding + value + codes + jurisdiction)",29.31967276079275,38.19858823529412
+november,2,"Similar permits, embedding (frozen baseline)",24.581872326147135,33.32881526104418
+november,2,"Similar permits, rich (embedding + value + codes + jurisdiction)",24.889187148729132,33.61608935742972
+november,3,"Similar permits, embedding (frozen baseline)",23.846211809836962,33.51928752107926
+november,3,"Similar permits, rich (embedding + value + codes + jurisdiction)",24.20913823811481,34.068929173693085
+november,4,"Similar permits, embedding (frozen baseline)",23.935140435665755,33.95301573426573
+november,4,"Similar permits, rich (embedding + value + codes + jurisdiction)",23.932899068431745,33.87281468531469
+november,5,"Similar permits, embedding (frozen baseline)",21.01425612702796,29.683308173387967
+november,5,"Similar permits, rich (embedding + value + codes + jurisdiction)",20.865999309630652,29.84009057580332
+asof,1,"Similar permits, embedding (frozen baseline)",18.584064794127034,25.24002463054187
+asof,1,"Similar permits, rich (embedding + value + codes + jurisdiction)",18.591046919885095,25.16933497536946
+asof,2,"Similar permits, embedding (frozen baseline)",17.002588214994393,23.151692708333332
+asof,2,"Similar permits, rich (embedding + value + codes + jurisdiction)",17.407902683116212,23.572265625
+asof,3,"Similar permits, embedding (frozen baseline)",16.800802421341594,22.237912087912086
+asof,3,"Similar permits, rich (embedding + value + codes + jurisdiction)",17.13056943760118,22.773736263736264
+asof,4,"Similar permits, embedding (frozen baseline)",17.100692191217824,23.86905574516496
+asof,4,"Similar permits, rich (embedding + value + codes + jurisdiction)",17.120268224096908,23.736860068259386
+asof,5,"Similar permits, embedding (frozen baseline)",16.451807228915662,22.87661039537983
+asof,5,"Similar permits, rich (embedding + value + codes + jurisdiction)",16.339533572888044,22.990781874722344

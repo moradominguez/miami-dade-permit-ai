@@ -1,0 +1,6 @@
+Method,Late permits,Coverage on late permits (%)
+Raw 0.1/0.9 quantiles (uncalibrated),116,4.310344827586207
+October method (fixed x/÷ multiplier),116,25.862068965517242
+CQR-A refit + pooled OOF (folds 2-4),116,4.310344827586207
+CQR-A Mondrian by application type,116,5.172413793103448
+"CQR-B no refit (fold-4 model, calibrated on fold 4)",116,4.310344827586207

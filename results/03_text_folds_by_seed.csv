@@ -1,0 +1,501 @@
+Regime,Fold,Model,Text,Arm,Seed,MAE all,MAE ALTER
+november,1,Baseline,none,Baseline: group median,42,33.4418881548625,42.05564705882353
+november,1,Baseline,none,Baseline: similar permits (TF-IDF),42,29.37017975111384,38.45964705882353
+november,1,Ridge,none,Structured only,42,30.291403021118345,38.97939654521349
+november,1,Ridge,TF-IDF,Text only: comments,42,36.5061391283381,47.0960355156001
+november,1,Ridge,TF-IDF,Text only: category descriptions,42,31.4348238158459,39.95681354751184
+november,1,Ridge,TF-IDF,Text only: both texts,42,30.655339730322574,38.84270919105821
+november,1,Ridge,TF-IDF,Structured + comments,42,29.85017429864,38.197035582086315
+november,1,Ridge,TF-IDF,Structured + category descriptions,42,30.087487718902878,38.57050218975551
+november,1,Ridge,TF-IDF,Structured + both texts,42,29.556651149025303,37.722743229596475
+november,1,Ridge,Sentence embedding,Text only: comments,42,36.56716202328491,47.19647911929821
+november,1,Ridge,Sentence embedding,Text only: category descriptions,42,31.59498533521939,40.12931516455202
+november,1,Ridge,Sentence embedding,Text only: both texts,42,30.83260082581591,39.13639512009436
+november,1,Ridge,Sentence embedding,Structured + comments,42,29.791334341369417,38.22292316600872
+november,1,Ridge,Sentence embedding,Structured + category descriptions,42,30.074635874118364,38.552620500908866
+november,1,Ridge,Sentence embedding,Structured + both texts,42,29.555730886188186,37.842265254412425
+november,1,Ridge,regex flags,Structured + specified flags,42,30.291693258305582,38.98093567652588
+november,1,Ridge,regex flags,Structured + broadened flags,42,30.204515131097747,38.81555045516483
+november,1,LightGBM,none,Structured only,42,29.368716885111667,38.21539079022039
+november,1,LightGBM,none,Structured only,7,29.29047190956979,38.05314557444214
+november,1,LightGBM,none,Structured only,2024,29.478659152018018,38.28315968981012
+november,1,LightGBM,TF-IDF,Text only: comments,42,36.5498946942978,46.706844385702574
+november,1,LightGBM,TF-IDF,Text only: comments,7,36.584003615335995,46.70018072870526
+november,1,LightGBM,TF-IDF,Text only: comments,2024,36.54596647520314,46.6691007340383
+november,1,LightGBM,TF-IDF,Text only: category descriptions,42,30.992882511666238,39.306371831681275
+november,1,LightGBM,TF-IDF,Text only: category descriptions,7,30.995467237613457,39.313880866628196
+november,1,LightGBM,TF-IDF,Text only: category descriptions,2024,30.996074422417628,39.33081676652105
+november,1,LightGBM,TF-IDF,Text only: both texts,42,29.808075941733986,38.822352873056055
+november,1,LightGBM,TF-IDF,Text only: both texts,7,29.853596991677975,38.81419672884893
+november,1,LightGBM,TF-IDF,Text only: both texts,2024,29.93810803845573,38.81363264255558
+november,1,LightGBM,TF-IDF,Structured + comments,42,29.20102261416084,38.064322352261684
+november,1,LightGBM,TF-IDF,Structured + comments,7,29.118867298054433,37.81937156422665
+november,1,LightGBM,TF-IDF,Structured + comments,2024,29.17749862015648,37.959330496950564
+november,1,LightGBM,TF-IDF,Structured + category descriptions,42,29.19168771985798,38.00848505112256
+november,1,LightGBM,TF-IDF,Structured + category descriptions,7,29.15365687115038,37.7917108129457
+november,1,LightGBM,TF-IDF,Structured + category descriptions,2024,29.2160440353122,37.90212851746403
+november,1,LightGBM,TF-IDF,Structured + both texts,42,28.94031925153037,37.63484794765058
+november,1,LightGBM,TF-IDF,Structured + both texts,7,28.871406171564608,37.286490315628726
+november,1,LightGBM,TF-IDF,Structured + both texts,2024,28.94638463131259,37.576576175201865
+november,1,LightGBM,Sentence embedding,Text only: comments,42,36.292695445854186,46.568449265607185
+november,1,LightGBM,Sentence embedding,Text only: comments,7,36.24937085498272,46.461681096928125
+november,1,LightGBM,Sentence embedding,Text only: comments,2024,36.32718920257396,46.67775769394385
+november,1,LightGBM,Sentence embedding,Text only: category descriptions,42,30.940068390543146,39.32994800645877
+november,1,LightGBM,Sentence embedding,Text only: category descriptions,7,30.94010065400574,39.39929230314822
+november,1,LightGBM,Sentence embedding,Text only: category descriptions,2024,30.952910108225577,39.35690328895436
+november,1,LightGBM,Sentence embedding,Text only: both texts,42,29.571185828990515,38.19984426289186
+november,1,LightGBM,Sentence embedding,Text only: both texts,7,29.576572643332096,38.25564468518991
+november,1,LightGBM,Sentence embedding,Text only: both texts,2024,29.54168631670937,38.07868937500281
+november,1,LightGBM,Sentence embedding,Structured + comments,42,29.090590559229447,37.97911081983288
+november,1,LightGBM,Sentence embedding,Structured + comments,7,29.109705536023966,37.91864246100622
+november,1,LightGBM,Sentence embedding,Structured + comments,2024,29.09685707446473,37.887596698805346
+november,1,LightGBM,Sentence embedding,Structured + category descriptions,42,29.185840552964457,38.18893483083144
+november,1,LightGBM,Sentence embedding,Structured + category descriptions,7,29.179993207931354,37.94800968426064
+november,1,LightGBM,Sentence embedding,Structured + category descriptions,2024,29.223664697358615,37.97628174622157
+november,1,LightGBM,Sentence embedding,Structured + both texts,42,28.720987744457666,37.31490947388236
+november,1,LightGBM,Sentence embedding,Structured + both texts,7,28.578929329941754,37.14864538282056
+november,1,LightGBM,Sentence embedding,Structured + both texts,2024,28.6993198368731,37.181531272023214
+november,1,LightGBM,regex flags,Structured + specified flags,42,29.259629709358386,38.13092289984049
+november,1,LightGBM,regex flags,Structured + specified flags,7,29.338093870235504,38.18378664796496
+november,1,LightGBM,regex flags,Structured + specified flags,2024,29.426295386684174,38.188982309978954
+november,1,LightGBM,regex flags,Structured + broadened flags,42,29.288424655358938,38.161692899760304
+november,1,LightGBM,regex flags,Structured + broadened flags,7,29.240901955644123,37.94366098762547
+november,1,LightGBM,regex flags,Structured + broadened flags,2024,29.366739441587136,38.25334625556878
+november,1,Ridge,TF-IDF + flags,Structured + both texts + broadened flags,42,29.55653430999279,37.733965011579805
+november,1,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,42,28.94213415007538,37.43471181315496
+november,1,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,7,28.93930564289804,37.382682290005334
+november,1,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,2024,28.859742843699088,37.368818348680534
+november,2,Baseline,none,Baseline: group median,42,27.781310292760676,37.092871485943775
+november,2,Baseline,none,Baseline: similar permits (TF-IDF),42,24.973030786007886,33.64947289156626
+november,2,Ridge,none,Structured only,42,25.8864694380577,34.851303425705844
+november,2,Ridge,TF-IDF,Text only: comments,42,30.450412968967033,40.58040899982221
+november,2,Ridge,TF-IDF,Text only: category descriptions,42,26.04284822675448,34.69402910098076
+november,2,Ridge,TF-IDF,Text only: both texts,42,25.504095508089932,34.20582963335228
+november,2,Ridge,TF-IDF,Structured + comments,42,25.48843385228499,34.3811995924037
+november,2,Ridge,TF-IDF,Structured + category descriptions,42,25.75794431532328,34.743728590530104
+november,2,Ridge,TF-IDF,Structured + both texts,42,25.36067559670505,34.274245715729755
+november,2,Ridge,Sentence embedding,Text only: comments,42,30.555644480030143,40.690888405776576
+november,2,Ridge,Sentence embedding,Text only: category descriptions,42,26.189636885807033,34.91314512350499
+november,2,Ridge,Sentence embedding,Text only: both texts,42,25.776966832865995,34.501110915823965
+november,2,Ridge,Sentence embedding,Structured + comments,42,25.515601617959973,34.29985509020134
+november,2,Ridge,Sentence embedding,Structured + category descriptions,42,25.764711263123278,34.761156362140454
+november,2,Ridge,Sentence embedding,Structured + both texts,42,25.387758616325524,34.14489343746385
+november,2,Ridge,regex flags,Structured + specified flags,42,25.885635939075936,34.809170662456815
+november,2,Ridge,regex flags,Structured + broadened flags,42,25.74676238548086,34.745924543612595
+november,2,LightGBM,none,Structured only,42,24.162495364169715,33.27998664393816
+november,2,LightGBM,none,Structured only,7,24.069355165625474,33.219289247641804
+november,2,LightGBM,none,Structured only,2024,24.12535507959785,33.37299500532048
+november,2,LightGBM,TF-IDF,Text only: comments,42,31.16709238123149,41.495292203986246
+november,2,LightGBM,TF-IDF,Text only: comments,7,31.16301070834759,41.499569781128514
+november,2,LightGBM,TF-IDF,Text only: comments,2024,31.153737975325036,41.52295944930135
+november,2,LightGBM,TF-IDF,Text only: category descriptions,42,26.20069269904044,35.46610474371209
+november,2,LightGBM,TF-IDF,Text only: category descriptions,7,26.194593961164415,35.508729679305645
+november,2,LightGBM,TF-IDF,Text only: category descriptions,2024,26.184659130503878,35.492258198839394
+november,2,LightGBM,TF-IDF,Text only: both texts,42,25.213948195918157,34.00497804562011
+november,2,LightGBM,TF-IDF,Text only: both texts,7,25.247584038434468,33.931316751084495
+november,2,LightGBM,TF-IDF,Text only: both texts,2024,25.23353837131217,34.011706042089855
+november,2,LightGBM,TF-IDF,Structured + comments,42,23.979544672456186,32.61786656209188
+november,2,LightGBM,TF-IDF,Structured + comments,7,24.178849251084074,32.81789773659341
+november,2,LightGBM,TF-IDF,Structured + comments,2024,24.04336775788383,32.61712701667658
+november,2,LightGBM,TF-IDF,Structured + category descriptions,42,24.08320633486246,33.11760789901969
+november,2,LightGBM,TF-IDF,Structured + category descriptions,7,24.196965459813498,33.25608825732314
+november,2,LightGBM,TF-IDF,Structured + category descriptions,2024,24.103764789055745,33.16425169424395
+november,2,LightGBM,TF-IDF,Structured + both texts,42,24.009371394576217,32.522305438063334
+november,2,LightGBM,TF-IDF,Structured + both texts,7,24.107326460687577,32.66311843168109
+november,2,LightGBM,TF-IDF,Structured + both texts,2024,24.098139739810495,32.56796177338429
+november,2,LightGBM,Sentence embedding,Text only: comments,42,30.65986196778206,41.037198309748426
+november,2,LightGBM,Sentence embedding,Text only: comments,7,30.632255560528186,40.959357176296294
+november,2,LightGBM,Sentence embedding,Text only: comments,2024,30.77293658241234,41.08315832516216
+november,2,LightGBM,Sentence embedding,Text only: category descriptions,42,26.21014574544796,35.471210591902235
+november,2,LightGBM,Sentence embedding,Text only: category descriptions,7,26.250115622925176,35.56660389942456
+november,2,LightGBM,Sentence embedding,Text only: category descriptions,2024,26.189317404584827,35.40475977700548
+november,2,LightGBM,Sentence embedding,Text only: both texts,42,25.27904318686824,33.68606036360282
+november,2,LightGBM,Sentence embedding,Text only: both texts,7,25.19232631977049,33.70153517324345
+november,2,LightGBM,Sentence embedding,Text only: both texts,2024,25.24170507244838,33.734922032056126
+november,2,LightGBM,Sentence embedding,Structured + comments,42,24.047281359797953,32.808686067398185
+november,2,LightGBM,Sentence embedding,Structured + comments,7,23.939470146009704,32.737781167772944
+november,2,LightGBM,Sentence embedding,Structured + comments,2024,24.10016582719667,32.87989505249103
+november,2,LightGBM,Sentence embedding,Structured + category descriptions,42,24.10851905014529,33.043414509091484
+november,2,LightGBM,Sentence embedding,Structured + category descriptions,7,24.056948946163516,33.12532309068288
+november,2,LightGBM,Sentence embedding,Structured + category descriptions,2024,24.085292784112,33.02733646392904
+november,2,LightGBM,Sentence embedding,Structured + both texts,42,24.123643498663938,32.815572251423106
+november,2,LightGBM,Sentence embedding,Structured + both texts,7,24.117518487851193,32.713447602057784
+november,2,LightGBM,Sentence embedding,Structured + both texts,2024,23.990781313216317,32.44819967085272
+november,2,LightGBM,regex flags,Structured + specified flags,42,24.078822249478176,33.070038239565065
+november,2,LightGBM,regex flags,Structured + specified flags,7,24.107363694186894,33.14061270058811
+november,2,LightGBM,regex flags,Structured + specified flags,2024,24.101587654827394,33.13348640815316
+november,2,LightGBM,regex flags,Structured + broadened flags,42,23.9540112763075,32.92433341157426
+november,2,LightGBM,regex flags,Structured + broadened flags,7,23.972301420349652,33.01675900511175
+november,2,LightGBM,regex flags,Structured + broadened flags,2024,24.03073282456116,32.919483877266245
+november,2,Ridge,TF-IDF + flags,Structured + both texts + broadened flags,42,25.321531816506937,34.19458125537367
+november,2,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,42,24.086993031999818,32.56930141563796
+november,2,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,7,24.10266052903588,32.5351209161128
+november,2,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,2024,24.140207529131715,32.652597833037944
+november,3,Baseline,none,Baseline: group median,42,26.376387176325522,36.23629848229342
+november,3,Baseline,none,Baseline: similar permits (TF-IDF),42,24.023153856692698,34.15704047217538
+november,3,Ridge,none,Structured only,42,25.337891660663967,34.56843651693287
+november,3,Ridge,TF-IDF,Text only: comments,42,28.771732501121924,39.455425255337694
+november,3,Ridge,TF-IDF,Text only: category descriptions,42,25.066876315287427,34.52818597218702
+november,3,Ridge,TF-IDF,Text only: both texts,42,24.563268085439685,34.31541520071976
+november,3,Ridge,TF-IDF,Structured + comments,42,24.63083225126437,34.27375990725286
+november,3,Ridge,TF-IDF,Structured + category descriptions,42,25.245685102804728,34.55213248372421
+november,3,Ridge,TF-IDF,Structured + both texts,42,24.57098180082495,34.338981048204026
+november,3,Ridge,Sentence embedding,Text only: comments,42,28.847532182199405,39.579428844876425
+november,3,Ridge,Sentence embedding,Text only: category descriptions,42,25.16662608073206,34.597341127628475
+november,3,Ridge,Sentence embedding,Text only: both texts,42,24.692041142612908,34.57767757864058
+november,3,Ridge,Sentence embedding,Structured + comments,42,24.629371038069085,34.31189399923697
+november,3,Ridge,Sentence embedding,Structured + category descriptions,42,25.174449531260297,34.508273442556764
+november,3,Ridge,Sentence embedding,Structured + both texts,42,24.51130316850033,34.38764412812722
+november,3,Ridge,regex flags,Structured + specified flags,42,25.356992461851668,34.5843169857915
+november,3,Ridge,regex flags,Structured + broadened flags,42,25.26185618534623,34.67415361470444
+november,3,LightGBM,none,Structured only,42,22.965570797293047,33.36541233042241
+november,3,LightGBM,none,Structured only,7,22.933546816957218,33.28446282647608
+november,3,LightGBM,none,Structured only,2024,22.95923714892867,33.3231761189655
+november,3,LightGBM,TF-IDF,Text only: comments,42,29.462332543448113,40.19390207988115
+november,3,LightGBM,TF-IDF,Text only: comments,7,29.419068057959965,40.25415751361841
+november,3,LightGBM,TF-IDF,Text only: comments,2024,29.442501597809905,40.20959042478589
+november,3,LightGBM,TF-IDF,Text only: category descriptions,42,25.3602475438981,35.02601529763898
+november,3,LightGBM,TF-IDF,Text only: category descriptions,7,25.37744750949472,35.052866633275926
+november,3,LightGBM,TF-IDF,Text only: category descriptions,2024,25.38243919068613,35.04899885878097
+november,3,LightGBM,TF-IDF,Text only: both texts,42,24.73374534711045,33.79323938901397
+november,3,LightGBM,TF-IDF,Text only: both texts,7,24.707186817295877,33.925993740110926
+november,3,LightGBM,TF-IDF,Text only: both texts,2024,24.643541886275536,33.89198190191052
+november,3,LightGBM,TF-IDF,Structured + comments,42,22.825750073866985,32.97997840040384
+november,3,LightGBM,TF-IDF,Structured + comments,7,22.945422981196167,33.00022451141201
+november,3,LightGBM,TF-IDF,Structured + comments,2024,22.895985472142755,33.030611248115235
+november,3,LightGBM,TF-IDF,Structured + category descriptions,42,22.880326809369983,33.20455422041101
+november,3,LightGBM,TF-IDF,Structured + category descriptions,7,22.927062518602366,33.33069631701156
+november,3,LightGBM,TF-IDF,Structured + category descriptions,2024,22.93641977475892,33.31873806283022
+november,3,LightGBM,TF-IDF,Structured + both texts,42,22.852545671447057,32.92300927571507
+november,3,LightGBM,TF-IDF,Structured + both texts,7,22.77655063692551,33.07378092927955
+november,3,LightGBM,TF-IDF,Structured + both texts,2024,22.76724647155152,32.90228433675533
+november,3,LightGBM,Sentence embedding,Text only: comments,42,28.972832029261202,39.69326649228166
+november,3,LightGBM,Sentence embedding,Text only: comments,7,28.9365423954848,39.70502396897708
+november,3,LightGBM,Sentence embedding,Text only: comments,2024,28.94813830472704,39.70369048104403
+november,3,LightGBM,Sentence embedding,Text only: category descriptions,42,25.355606704094924,35.03730048602283
+november,3,LightGBM,Sentence embedding,Text only: category descriptions,7,25.36486224656663,35.044621101824795
+november,3,LightGBM,Sentence embedding,Text only: category descriptions,2024,25.31687232872811,35.01613596990081
+november,3,LightGBM,Sentence embedding,Text only: both texts,42,24.64246550670925,33.74077678766096
+november,3,LightGBM,Sentence embedding,Text only: both texts,7,24.65451194067441,33.78044386578898
+november,3,LightGBM,Sentence embedding,Text only: both texts,2024,24.64000673965441,33.85693861310433
+november,3,LightGBM,Sentence embedding,Structured + comments,42,22.801932846122174,32.98337601005985
+november,3,LightGBM,Sentence embedding,Structured + comments,7,22.94889778325289,33.08335393700591
+november,3,LightGBM,Sentence embedding,Structured + comments,2024,22.86666944940081,32.90292688898909
+november,3,LightGBM,Sentence embedding,Structured + category descriptions,42,22.89662622391079,33.31139492532686
+november,3,LightGBM,Sentence embedding,Structured + category descriptions,7,22.983500514818488,33.359551162222026
+november,3,LightGBM,Sentence embedding,Structured + category descriptions,2024,23.00524438537463,33.294335328725104
+november,3,LightGBM,Sentence embedding,Structured + both texts,42,22.886636958035744,33.09052029335185
+november,3,LightGBM,Sentence embedding,Structured + both texts,7,22.898765013508918,33.058101866772645
+november,3,LightGBM,Sentence embedding,Structured + both texts,2024,22.91699713185965,32.993670849071506
+november,3,LightGBM,regex flags,Structured + specified flags,42,22.920309457598375,33.35306618632605
+november,3,LightGBM,regex flags,Structured + specified flags,7,22.885876974342352,33.22440522717601
+november,3,LightGBM,regex flags,Structured + specified flags,2024,22.891578239564765,33.31334424203009
+november,3,LightGBM,regex flags,Structured + broadened flags,42,22.91107333421421,33.22082143000246
+november,3,LightGBM,regex flags,Structured + broadened flags,7,22.915230759391008,33.143193671508925
+november,3,LightGBM,regex flags,Structured + broadened flags,2024,22.836508377088855,33.12487069085167
+november,3,Ridge,TF-IDF + flags,Structured + both texts + broadened flags,42,24.553903850086748,34.30434101761705
+november,3,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,42,22.734574399905686,32.89152977261979
+november,3,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,7,22.751903114629584,32.94238064036679
+november,3,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,2024,22.75224247546063,32.96655193411519
+november,4,Baseline,none,Baseline: group median,42,26.90498704209568,37.08315122377623
+november,4,Baseline,none,Baseline: similar permits (TF-IDF),42,24.24357357988373,34.46186625874126
+november,4,Ridge,none,Structured only,42,25.043948010938838,35.210100943740535
+november,4,Ridge,TF-IDF,Text only: comments,42,29.019826805089114,39.386293874899394
+november,4,Ridge,TF-IDF,Text only: category descriptions,42,24.8440129194258,34.01580737239161
+november,4,Ridge,TF-IDF,Text only: both texts,42,24.332809262889857,33.64701445819341
+november,4,Ridge,TF-IDF,Structured + comments,42,24.449583632816953,34.88583180394402
+november,4,Ridge,TF-IDF,Structured + category descriptions,42,24.80429352368767,34.924628305343326
+november,4,Ridge,TF-IDF,Structured + both texts,42,24.269289138019086,34.56329534198367
+november,4,Ridge,Sentence embedding,Text only: comments,42,29.147599746961983,39.955502118589685
+november,4,Ridge,Sentence embedding,Text only: category descriptions,42,24.990506966963046,34.32775218018259
+november,4,Ridge,Sentence embedding,Text only: both texts,42,24.41910333649074,33.609512741119
+november,4,Ridge,Sentence embedding,Structured + comments,42,24.406373394993313,34.68988071177305
+november,4,Ridge,Sentence embedding,Structured + category descriptions,42,24.797264011443552,34.95048537326697
+november,4,Ridge,Sentence embedding,Structured + both texts,42,24.17923564888765,34.33729848287682
+november,4,Ridge,regex flags,Structured + specified flags,42,25.039684591448076,35.20264479606417
+november,4,Ridge,regex flags,Structured + broadened flags,42,24.871820961306426,35.0263089930619
+november,4,LightGBM,none,Structured only,42,22.85883817228166,32.82821227442561
+november,4,LightGBM,none,Structured only,7,22.851988902868865,32.84710710572661
+november,4,LightGBM,none,Structured only,2024,22.862732039670476,32.86481125875782
+november,4,LightGBM,TF-IDF,Text only: comments,42,29.712405392779658,40.45501653788508
+november,4,LightGBM,TF-IDF,Text only: comments,7,29.7299747249104,40.52277235494694
+november,4,LightGBM,TF-IDF,Text only: comments,2024,29.72927845113767,40.48498427902361
+november,4,LightGBM,TF-IDF,Text only: category descriptions,42,25.067429496186612,34.5672119028689
+november,4,LightGBM,TF-IDF,Text only: category descriptions,7,25.068278770517992,34.591704704995436
+november,4,LightGBM,TF-IDF,Text only: category descriptions,2024,25.07569517811256,34.58571456151574
+november,4,LightGBM,TF-IDF,Text only: both texts,42,24.226353488566165,33.77878801379844
+november,4,LightGBM,TF-IDF,Text only: both texts,7,24.276924069485442,33.81827869366719
+november,4,LightGBM,TF-IDF,Text only: both texts,2024,24.200180383163158,33.77905820050258
+november,4,LightGBM,TF-IDF,Structured + comments,42,22.744700434448866,32.63948428947341
+november,4,LightGBM,TF-IDF,Structured + comments,7,22.58618082316722,32.51589112508479
+november,4,LightGBM,TF-IDF,Structured + comments,2024,22.6637826640617,32.583771228715186
+november,4,LightGBM,TF-IDF,Structured + category descriptions,42,22.71416751710639,32.68263077342432
+november,4,LightGBM,TF-IDF,Structured + category descriptions,7,22.736198075750334,32.73223877075433
+november,4,LightGBM,TF-IDF,Structured + category descriptions,2024,22.708056749261807,32.71189175543966
+november,4,LightGBM,TF-IDF,Structured + both texts,42,22.58522622616592,32.43802059041477
+november,4,LightGBM,TF-IDF,Structured + both texts,7,22.654194929639694,32.53305455406404
+november,4,LightGBM,TF-IDF,Structured + both texts,2024,22.581494759401686,32.39879016039959
+november,4,LightGBM,Sentence embedding,Text only: comments,42,29.410389998552745,40.11793259983767
+november,4,LightGBM,Sentence embedding,Text only: comments,7,29.412158244812712,40.14763099514699
+november,4,LightGBM,Sentence embedding,Text only: comments,2024,29.431940706378473,40.077479102796396
+november,4,LightGBM,Sentence embedding,Text only: category descriptions,42,25.024570231976213,34.60027101821673
+november,4,LightGBM,Sentence embedding,Text only: category descriptions,7,25.110766359697166,34.6146716089055
+november,4,LightGBM,Sentence embedding,Text only: category descriptions,2024,25.120485985978963,34.61820362997315
+november,4,LightGBM,Sentence embedding,Text only: both texts,42,24.099851651914705,33.78568228391332
+november,4,LightGBM,Sentence embedding,Text only: both texts,7,24.0775903273754,33.8293639831913
+november,4,LightGBM,Sentence embedding,Text only: both texts,2024,24.086918001795077,33.78851156178938
+november,4,LightGBM,Sentence embedding,Structured + comments,42,22.688776594731806,32.428882509343694
+november,4,LightGBM,Sentence embedding,Structured + comments,7,22.71355730552431,32.52212828732521
+november,4,LightGBM,Sentence embedding,Structured + comments,2024,22.738233768073112,32.53364483875769
+november,4,LightGBM,Sentence embedding,Structured + category descriptions,42,22.80465596760065,32.65429454598424
+november,4,LightGBM,Sentence embedding,Structured + category descriptions,7,22.737300559871986,32.751032376365714
+november,4,LightGBM,Sentence embedding,Structured + category descriptions,2024,22.710850902328147,32.644750116850055
+november,4,LightGBM,Sentence embedding,Structured + both texts,42,22.58467938817541,32.35128782351968
+november,4,LightGBM,Sentence embedding,Structured + both texts,7,22.6713200793811,32.46739449126028
+november,4,LightGBM,Sentence embedding,Structured + both texts,2024,22.69619425875416,32.44967146275185
+november,4,LightGBM,regex flags,Structured + specified flags,42,22.801666869293133,32.804074910496134
+november,4,LightGBM,regex flags,Structured + specified flags,7,22.81302846366635,32.81329622231244
+november,4,LightGBM,regex flags,Structured + specified flags,2024,22.834090115301915,32.835518870695864
+november,4,LightGBM,regex flags,Structured + broadened flags,42,22.68471725860831,32.62840544336777
+november,4,LightGBM,regex flags,Structured + broadened flags,7,22.730344285368552,32.64774918172088
+november,4,LightGBM,regex flags,Structured + broadened flags,2024,22.743163754362833,32.64494510102447
+november,4,Ridge,TF-IDF + flags,Structured + both texts + broadened flags,42,24.260259148746876,34.55122212983179
+november,4,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,42,22.58455468003737,32.34095098404495
+november,4,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,7,22.559556073814583,32.44167821728802
+november,4,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,2024,22.58929420719251,32.422511421135965
+november,5,Baseline,none,Baseline: group median,42,23.983569209527097,33.06189346560276
+november,5,Baseline,none,Baseline: similar permits (TF-IDF),42,21.30897480151881,30.00614621522536
+november,5,Ridge,none,Structured only,42,21.91519017446905,31.093516844473964
+november,5,Ridge,TF-IDF,Text only: comments,42,26.48356640417057,36.04115581819739
+november,5,Ridge,TF-IDF,Text only: category descriptions,42,22.256243790656924,30.92158256813013
+november,5,Ridge,TF-IDF,Text only: both texts,42,21.650013701262445,30.374324366988827
+november,5,Ridge,TF-IDF,Structured + comments,42,21.440206118865394,30.651115334912294
+november,5,Ridge,TF-IDF,Structured + category descriptions,42,21.64536514708532,30.66233342414033
+november,5,Ridge,TF-IDF,Structured + both texts,42,21.208595318532304,30.297960449760822
+november,5,Ridge,Sentence embedding,Text only: comments,42,26.548789763009427,36.33622669284781
+november,5,Ridge,Sentence embedding,Text only: category descriptions,42,22.299982052187612,30.988073750003185
+november,5,Ridge,Sentence embedding,Text only: both texts,42,21.844195431664417,30.547211384010684
+november,5,Ridge,Sentence embedding,Structured + comments,42,21.47356460274562,30.652238110249687
+november,5,Ridge,Sentence embedding,Structured + category descriptions,42,21.661942109557373,30.71051865031139
+november,5,Ridge,Sentence embedding,Structured + both texts,42,21.254232621830955,30.309263015501802
+november,5,Ridge,regex flags,Structured + specified flags,42,21.906075529171442,31.05573024383469
+november,5,Ridge,regex flags,Structured + broadened flags,42,21.84031190902466,31.00849002489782
+november,5,LightGBM,none,Structured only,42,20.568409978507212,29.192162963206222
+november,5,LightGBM,none,Structured only,7,20.5879783638439,29.23873273182597
+november,5,LightGBM,none,Structured only,2024,20.559835776208413,29.197528693394492
+november,5,LightGBM,TF-IDF,Text only: comments,42,26.77612835252498,36.17530655323702
+november,5,LightGBM,TF-IDF,Text only: comments,7,26.75484396925859,36.118340794137644
+november,5,LightGBM,TF-IDF,Text only: comments,2024,26.7462799437722,36.17596292378504
+november,5,LightGBM,TF-IDF,Text only: category descriptions,42,22.072410646680105,30.801545201495326
+november,5,LightGBM,TF-IDF,Text only: category descriptions,7,22.07027195346245,30.796642607015304
+november,5,LightGBM,TF-IDF,Text only: category descriptions,2024,22.058755067499856,30.76376500019638
+november,5,LightGBM,TF-IDF,Text only: both texts,42,21.391512700432724,30.148609815835687
+november,5,LightGBM,TF-IDF,Text only: both texts,7,21.41838133525103,30.21179188178553
+november,5,LightGBM,TF-IDF,Text only: both texts,2024,21.42738922699288,30.12311040581365
+november,5,LightGBM,TF-IDF,Structured + comments,42,20.563853446926554,28.976498306723766
+november,5,LightGBM,TF-IDF,Structured + comments,7,20.522860694838357,29.059620377320567
+november,5,LightGBM,TF-IDF,Structured + comments,2024,20.578415212017433,29.10400347522684
+november,5,LightGBM,TF-IDF,Structured + category descriptions,42,20.462165340485605,29.061064918474088
+november,5,LightGBM,TF-IDF,Structured + category descriptions,7,20.49043737203607,29.109652388318462
+november,5,LightGBM,TF-IDF,Structured + category descriptions,2024,20.50820879162775,29.134080741757554
+november,5,LightGBM,TF-IDF,Structured + both texts,42,20.430627520090002,28.86190481017948
+november,5,LightGBM,TF-IDF,Structured + both texts,7,20.4932800999491,29.017921040353748
+november,5,LightGBM,TF-IDF,Structured + both texts,2024,20.478606378575567,28.99755997235681
+november,5,LightGBM,Sentence embedding,Text only: comments,42,26.378306626446943,35.898920664488514
+november,5,LightGBM,Sentence embedding,Text only: comments,7,26.42238526392663,36.01535543910462
+november,5,LightGBM,Sentence embedding,Text only: comments,2024,26.469489415095634,35.979688174283886
+november,5,LightGBM,Sentence embedding,Text only: category descriptions,42,22.071767372322178,30.80563875503137
+november,5,LightGBM,Sentence embedding,Text only: category descriptions,7,22.078458505016656,30.79495660132355
+november,5,LightGBM,Sentence embedding,Text only: category descriptions,2024,22.072505691034646,30.786172435932578
+november,5,LightGBM,Sentence embedding,Text only: both texts,42,21.324658169123676,29.905373532599523
+november,5,LightGBM,Sentence embedding,Text only: both texts,7,21.345411388450977,30.02385088121521
+november,5,LightGBM,Sentence embedding,Text only: both texts,2024,21.3552676778118,29.991999335177727
+november,5,LightGBM,Sentence embedding,Structured + comments,42,20.54881161048241,28.943950710271846
+november,5,LightGBM,Sentence embedding,Structured + comments,7,20.53495425754349,29.069008870538994
+november,5,LightGBM,Sentence embedding,Structured + comments,2024,20.54504167698672,29.054011795217026
+november,5,LightGBM,Sentence embedding,Structured + category descriptions,42,20.50928305640777,29.137254052109707
+november,5,LightGBM,Sentence embedding,Structured + category descriptions,7,20.54279441038427,29.142833548759015
+november,5,LightGBM,Sentence embedding,Structured + category descriptions,2024,20.512372679332238,29.14059466890487
+november,5,LightGBM,Sentence embedding,Structured + both texts,42,20.49614852871554,29.079527397554465
+november,5,LightGBM,Sentence embedding,Structured + both texts,7,20.451514701593023,29.005475389325706
+november,5,LightGBM,Sentence embedding,Structured + both texts,2024,20.49847981912284,29.059626948696746
+november,5,LightGBM,regex flags,Structured + specified flags,42,20.610009911477338,29.20188605681897
+november,5,LightGBM,regex flags,Structured + specified flags,7,20.594702892016798,29.188322656303505
+november,5,LightGBM,regex flags,Structured + specified flags,2024,20.54964075404224,29.11858220170672
+november,5,LightGBM,regex flags,Structured + broadened flags,42,20.54298265170991,29.146476311276434
+november,5,LightGBM,regex flags,Structured + broadened flags,7,20.49446343112168,29.019617433664465
+november,5,LightGBM,regex flags,Structured + broadened flags,2024,20.504127807981458,29.077054588506066
+november,5,Ridge,TF-IDF + flags,Structured + both texts + broadened flags,42,21.231024343515926,30.33510248755702
+november,5,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,42,20.467089738593835,28.939612970359267
+november,5,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,7,20.457458836422475,28.880484107534137
+november,5,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,2024,20.469061286139755,28.871458674508904
+asof,1,Baseline,none,Baseline: group median,42,20.81882381104373,28.093472906403942
+asof,1,Baseline,none,Baseline: similar permits (TF-IDF),42,18.654404723906797,25.300615763546798
+asof,1,Ridge,none,Structured only,42,18.8454686336556,25.60404924924122
+asof,1,Ridge,TF-IDF,Text only: comments,42,23.310141148347,32.36710428558324
+asof,1,Ridge,TF-IDF,Text only: category descriptions,42,19.641384338940064,26.55836909119889
+asof,1,Ridge,TF-IDF,Text only: both texts,42,19.25344436723168,26.046350193122247
+asof,1,Ridge,TF-IDF,Structured + comments,42,18.695931739589977,25.399548555826577
+asof,1,Ridge,TF-IDF,Structured + category descriptions,42,18.72158524459365,25.455347593478848
+asof,1,Ridge,TF-IDF,Structured + both texts,42,18.48325589259852,24.976428503326094
+asof,1,Ridge,Sentence embedding,Text only: comments,42,23.39393407471952,32.51239522717253
+asof,1,Ridge,Sentence embedding,Text only: category descriptions,42,19.843989884063664,26.809485014776236
+asof,1,Ridge,Sentence embedding,Text only: both texts,42,19.521314319037376,26.49232100025737
+asof,1,Ridge,Sentence embedding,Structured + comments,42,18.673999974440143,25.35494831006077
+asof,1,Ridge,Sentence embedding,Structured + category descriptions,42,18.719412623990866,25.44598932908661
+asof,1,Ridge,Sentence embedding,Structured + both texts,42,18.47568396700351,24.934971392501396
+asof,1,Ridge,regex flags,Structured + specified flags,42,18.848569673976666,25.62098800740327
+asof,1,Ridge,regex flags,Structured + broadened flags,42,18.8105172678927,25.549896910458447
+asof,1,LightGBM,none,Structured only,42,18.207598738110487,25.026039090757326
+asof,1,LightGBM,TF-IDF,Text only: comments,42,23.302787836411188,31.809109969860003
+asof,1,LightGBM,TF-IDF,Text only: category descriptions,42,19.33740439558233,26.103318731164364
+asof,1,LightGBM,TF-IDF,Text only: both texts,42,18.910266191966986,25.72841005118738
+asof,1,LightGBM,TF-IDF,Structured + comments,42,18.268188038195532,25.236007280040187
+asof,1,LightGBM,TF-IDF,Structured + category descriptions,42,18.251493187718417,25.141364012093884
+asof,1,LightGBM,TF-IDF,Structured + both texts,42,18.136532298486646,24.873921638197263
+asof,1,LightGBM,Sentence embedding,Text only: comments,42,23.200545021187903,31.8847380635882
+asof,1,LightGBM,Sentence embedding,Text only: category descriptions,42,19.326241405147968,26.0983352670561
+asof,1,LightGBM,Sentence embedding,Text only: both texts,42,18.80919271906821,25.337143906067283
+asof,1,LightGBM,Sentence embedding,Structured + comments,42,18.14028007469134,24.93393830824104
+asof,1,LightGBM,Sentence embedding,Structured + category descriptions,42,18.274708750258668,24.89514500048134
+asof,1,LightGBM,Sentence embedding,Structured + both texts,42,18.074461695054357,24.60046766262779
+asof,1,LightGBM,regex flags,Structured + specified flags,42,18.251796953316955,25.24075068668704
+asof,1,LightGBM,regex flags,Structured + broadened flags,42,18.186787923057068,25.162811123368236
+asof,1,Ridge,TF-IDF + flags,Structured + both texts + broadened flags,42,18.46399004019891,24.923666568675785
+asof,1,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,42,18.14865619256267,24.808692511661395
+asof,2,Baseline,none,Baseline: group median,42,18.938271072383746,26.296223958333332
+asof,2,Baseline,none,Baseline: similar permits (TF-IDF),42,17.405530152704685,23.516927083333332
+asof,2,Ridge,none,Structured only,42,17.738448958654292,24.57369043234779
+asof,2,Ridge,TF-IDF,Text only: comments,42,21.168147890850058,29.309815447900974
+asof,2,Ridge,TF-IDF,Text only: category descriptions,42,17.624480319541107,24.093169474090164
+asof,2,Ridge,TF-IDF,Text only: both texts,42,17.34334567803568,23.761873033355602
+asof,2,Ridge,TF-IDF,Structured + comments,42,17.485775475002683,24.134209896001007
+asof,2,Ridge,TF-IDF,Structured + category descriptions,42,17.575569099872084,24.390925385222328
+asof,2,Ridge,TF-IDF,Structured + both texts,42,17.342216897519695,23.96828986852955
+asof,2,Ridge,Sentence embedding,Text only: comments,42,21.310411556742068,29.49341387721749
+asof,2,Ridge,Sentence embedding,Text only: category descriptions,42,17.774620524470603,24.293874242348828
+asof,2,Ridge,Sentence embedding,Text only: both texts,42,17.634861947234455,24.194647363124144
+asof,2,Ridge,Sentence embedding,Structured + comments,42,17.560822359369087,24.2383465051515
+asof,2,Ridge,Sentence embedding,Structured + category descriptions,42,17.581566792665495,24.380433166477523
+asof,2,Ridge,Sentence embedding,Structured + both texts,42,17.420468151499474,23.987170733745224
+asof,2,Ridge,regex flags,Structured + specified flags,42,17.73973965081874,24.5449668712029
+asof,2,Ridge,regex flags,Structured + broadened flags,42,17.65796956398331,24.508090073849157
+asof,2,LightGBM,none,Structured only,42,16.60504191760622,23.27894268824004
+asof,2,LightGBM,TF-IDF,Text only: comments,42,21.763665219045638,30.115954963506592
+asof,2,LightGBM,TF-IDF,Text only: category descriptions,42,17.79485097001773,24.685820571392792
+asof,2,LightGBM,TF-IDF,Text only: both texts,42,17.531875124967197,23.668449802986796
+asof,2,LightGBM,TF-IDF,Structured + comments,42,16.59509400658711,22.968535962681063
+asof,2,LightGBM,TF-IDF,Structured + category descriptions,42,16.59761566118949,23.119181085829727
+asof,2,LightGBM,TF-IDF,Structured + both texts,42,16.472551072386793,22.55473580909993
+asof,2,LightGBM,Sentence embedding,Text only: comments,42,21.41986018788087,29.618088918217577
+asof,2,LightGBM,Sentence embedding,Text only: category descriptions,42,17.765687769939852,24.636893074658836
+asof,2,LightGBM,Sentence embedding,Text only: both texts,42,17.316837602082536,23.507180750850953
+asof,2,LightGBM,Sentence embedding,Structured + comments,42,16.550837183883715,22.96001633060163
+asof,2,LightGBM,Sentence embedding,Structured + category descriptions,42,16.580926962829693,23.09774029801672
+asof,2,LightGBM,Sentence embedding,Structured + both texts,42,16.443324658377623,22.744984254390587
+asof,2,LightGBM,regex flags,Structured + specified flags,42,16.559449572838332,23.087028398876967
+asof,2,LightGBM,regex flags,Structured + broadened flags,42,16.545604647023787,23.15628984822187
+asof,2,Ridge,TF-IDF + flags,Structured + both texts + broadened flags,42,17.347674464631986,23.980359445510565
+asof,2,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,42,16.481884645356622,22.62307644509114
+asof,3,Baseline,none,Baseline: group median,42,18.117829239107483,24.33043956043956
+asof,3,Baseline,none,Baseline: similar permits (TF-IDF),42,16.95312170057014,22.896043956043957
+asof,3,Ridge,none,Structured only,42,17.272757241078732,22.968019439765605
+asof,3,Ridge,TF-IDF,Text only: comments,42,20.06183664738624,26.84098449455106
+asof,3,Ridge,TF-IDF,Text only: category descriptions,42,16.883464847750474,22.65742499463286
+asof,3,Ridge,TF-IDF,Text only: both texts,42,16.700139479883646,22.492721221383693
+asof,3,Ridge,TF-IDF,Structured + comments,42,16.947424018067828,22.74552879718093
+asof,3,Ridge,TF-IDF,Structured + category descriptions,42,17.147167134049077,22.901989239481907
+asof,3,Ridge,TF-IDF,Structured + both texts,42,16.84082185609407,22.741968307491216
+asof,3,Ridge,Sentence embedding,Text only: comments,42,20.156080758146572,26.976262143539202
+asof,3,Ridge,Sentence embedding,Text only: category descriptions,42,16.98207823452894,22.682819935432175
+asof,3,Ridge,Sentence embedding,Text only: both texts,42,16.798243999731877,22.77840171137231
+asof,3,Ridge,Sentence embedding,Structured + comments,42,16.89792682710147,22.824113104746278
+asof,3,Ridge,Sentence embedding,Structured + category descriptions,42,17.07718963671314,22.857560405527227
+asof,3,Ridge,Sentence embedding,Structured + both texts,42,16.746843962863135,22.859739251136247
+asof,3,Ridge,regex flags,Structured + specified flags,42,17.28679185106973,22.98216472869366
+asof,3,Ridge,regex flags,Structured + broadened flags,42,17.205157555044604,23.065602766133953
+asof,3,LightGBM,none,Structured only,42,15.656145960249606,21.877813115509472
+asof,3,LightGBM,TF-IDF,Text only: comments,42,20.63216391813236,27.591674761496034
+asof,3,LightGBM,TF-IDF,Text only: category descriptions,42,17.282283552835644,23.282204477455323
+asof,3,LightGBM,TF-IDF,Text only: both texts,42,17.21602462491823,22.436215390910657
+asof,3,LightGBM,TF-IDF,Structured + comments,42,15.682453497672546,21.56943115382191
+asof,3,LightGBM,TF-IDF,Structured + category descriptions,42,15.671256299754459,21.867036047643218
+asof,3,LightGBM,TF-IDF,Structured + both texts,42,15.761020693249453,21.707271563881815
+asof,3,LightGBM,Sentence embedding,Text only: comments,42,20.28146567874597,27.046285932957566
+asof,3,LightGBM,Sentence embedding,Text only: category descriptions,42,17.249048904427177,23.299231862529314
+asof,3,LightGBM,Sentence embedding,Text only: both texts,42,17.104135393714383,22.275115320847995
+asof,3,LightGBM,Sentence embedding,Structured + comments,42,15.641309648919739,21.648011399954466
+asof,3,LightGBM,Sentence embedding,Structured + category descriptions,42,15.636169804903226,21.906793227523927
+asof,3,LightGBM,Sentence embedding,Structured + both texts,42,15.685095546110212,21.690002087678863
+asof,3,LightGBM,regex flags,Structured + specified flags,42,15.719176001410457,21.973713187789837
+asof,3,LightGBM,regex flags,Structured + broadened flags,42,15.610597639386706,21.735709121606735
+asof,3,Ridge,TF-IDF + flags,Structured + both texts + broadened flags,42,16.830539138950932,22.747233910526802
+asof,3,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,42,15.684986154646474,21.67207884895177
+asof,4,Baseline,none,Baseline: group median,42,18.761734804239673,26.13344709897611
+asof,4,Baseline,none,Baseline: similar permits (TF-IDF),42,17.401543009589734,24.37053469852105
+asof,4,Ridge,none,Structured only,42,17.489090439984164,25.03914096001327
+asof,4,Ridge,TF-IDF,Text only: comments,42,20.4368553899988,27.916037645718756
+asof,4,Ridge,TF-IDF,Text only: category descriptions,42,17.219234935581063,23.573573917833787
+asof,4,Ridge,TF-IDF,Text only: both texts,42,17.0417323149829,23.607584099730403
+asof,4,Ridge,TF-IDF,Structured + comments,42,17.182993390401165,25.024296858763044
+asof,4,Ridge,TF-IDF,Structured + category descriptions,42,17.30941976399124,24.733960703643902
+asof,4,Ridge,TF-IDF,Structured + both texts,42,17.03659957928224,24.6774481198293
+asof,4,Ridge,Sentence embedding,Text only: comments,42,20.583828277005292,28.469700785480498
+asof,4,Ridge,Sentence embedding,Text only: category descriptions,42,17.3696849511955,23.87744074299406
+asof,4,Ridge,Sentence embedding,Text only: both texts,42,17.089912418516676,23.504018452672014
+asof,4,Ridge,Sentence embedding,Structured + comments,42,17.09817357165301,24.740221016662485
+asof,4,Ridge,Sentence embedding,Structured + category descriptions,42,17.31364627637416,24.787205441846584
+asof,4,Ridge,Sentence embedding,Structured + both texts,42,16.932978723920325,24.41987928253899
+asof,4,Ridge,regex flags,Structured + specified flags,42,17.48707696109359,25.039782454410837
+asof,4,Ridge,regex flags,Structured + broadened flags,42,17.39504148904406,24.980755508924805
+asof,4,LightGBM,none,Structured only,42,15.806724155070476,22.53605568611206
+asof,4,LightGBM,TF-IDF,Text only: comments,42,21.161202008425647,29.035123019588777
+asof,4,LightGBM,TF-IDF,Text only: category descriptions,42,17.41675134827447,24.22175602376722
+asof,4,LightGBM,TF-IDF,Text only: both texts,42,17.06319858431709,23.755413729926005
+asof,4,LightGBM,TF-IDF,Structured + comments,42,15.814292044624004,22.51307486466398
+asof,4,LightGBM,TF-IDF,Structured + category descriptions,42,15.848402377917784,22.50485054284833
+asof,4,LightGBM,TF-IDF,Structured + both texts,42,15.756947235548386,22.33417272881985
+asof,4,LightGBM,Sentence embedding,Text only: comments,42,20.844295920849405,28.649444921142145
+asof,4,LightGBM,Sentence embedding,Text only: category descriptions,42,17.414654020710095,24.258554597459263
+asof,4,LightGBM,Sentence embedding,Text only: both texts,42,16.957995409991387,23.611966516744815
+asof,4,LightGBM,Sentence embedding,Structured + comments,42,15.790608277605529,22.37203963883584
+asof,4,LightGBM,Sentence embedding,Structured + category descriptions,42,15.848808508238884,22.549635538582017
+asof,4,LightGBM,Sentence embedding,Structured + both texts,42,15.713112105975322,22.20239528779721
+asof,4,LightGBM,regex flags,Structured + specified flags,42,15.810342462219877,22.49190993984778
+asof,4,LightGBM,regex flags,Structured + broadened flags,42,15.783158490821585,22.47049469947016
+asof,4,Ridge,TF-IDF + flags,Structured + both texts + broadened flags,42,17.0281241843518,24.657699099741997
+asof,4,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,42,15.752938302114865,22.394191831469954
+asof,5,Baseline,none,Baseline: group median,42,18.533396744874235,25.50355397601066
+asof,5,Baseline,none,Baseline: similar permits (TF-IDF),42,16.66758261114634,23.07318969346957
+asof,5,Ridge,none,Structured only,42,16.9408744097296,24.030506400513364
+asof,5,Ridge,TF-IDF,Text only: comments,42,20.650972112536305,28.04987880413239
+asof,5,Ridge,TF-IDF,Text only: category descriptions,42,17.1912394425832,23.780228887149825
+asof,5,Ridge,TF-IDF,Text only: both texts,42,16.81318006096384,23.499241367358145
+asof,5,Ridge,TF-IDF,Structured + comments,42,16.658765138189736,23.771365276096745
+asof,5,Ridge,TF-IDF,Structured + category descriptions,42,16.768360953566226,23.712207418549973
+asof,5,Ridge,TF-IDF,Structured + both texts,42,16.503667290219944,23.52352387352371
+asof,5,Ridge,Sentence embedding,Text only: comments,42,20.744349383978832,28.336885439752475
+asof,5,Ridge,Sentence embedding,Text only: category descriptions,42,17.236593118417904,23.849499574357246
+asof,5,Ridge,Sentence embedding,Text only: both texts,42,17.004612579946475,23.702935640662098
+asof,5,Ridge,Sentence embedding,Structured + comments,42,16.679125941163985,23.800102412785368
+asof,5,Ridge,Sentence embedding,Structured + category descriptions,42,16.781987364283296,23.751837510122275
+asof,5,Ridge,Sentence embedding,Structured + both texts,42,16.534813931686482,23.559575116230505
+asof,5,Ridge,regex flags,Structured + specified flags,42,16.940270091413957,24.015848630767415
+asof,5,Ridge,regex flags,Structured + broadened flags,42,16.909300060575344,24.033008521017727
+asof,5,LightGBM,none,Structured only,42,15.838599176986547,22.167596411555177
+asof,5,LightGBM,TF-IDF,Text only: comments,42,20.890142869803114,28.121943511128677
+asof,5,LightGBM,TF-IDF,Text only: category descriptions,42,17.05757914774169,23.751533341842293
+asof,5,LightGBM,TF-IDF,Text only: both texts,42,16.600175104091143,23.328683213043764
+asof,5,LightGBM,TF-IDF,Structured + comments,42,15.945227764197709,22.20588296237531
+asof,5,LightGBM,TF-IDF,Structured + category descriptions,42,15.819931032446126,22.263442025304577
+asof,5,LightGBM,TF-IDF,Structured + both texts,42,15.827522534851386,22.110062486348628
+asof,5,LightGBM,Sentence embedding,Text only: comments,42,20.61789909586273,27.996850002280443
+asof,5,LightGBM,Sentence embedding,Text only: category descriptions,42,17.058444955571453,23.74754504876631
+asof,5,LightGBM,Sentence embedding,Text only: both texts,42,16.59429201103575,23.133045563937372
+asof,5,LightGBM,Sentence embedding,Structured + comments,42,15.936356253076287,22.192668870490202
+asof,5,LightGBM,Sentence embedding,Structured + category descriptions,42,15.818795227093059,22.266172553672746
+asof,5,LightGBM,Sentence embedding,Structured + both texts,42,15.86539149080631,22.29184252896441
+asof,5,LightGBM,regex flags,Structured + specified flags,42,15.881661982482761,22.312954296945346
+asof,5,LightGBM,regex flags,Structured + broadened flags,42,15.826500208843337,22.15473054993505
+asof,5,Ridge,TF-IDF + flags,Structured + both texts + broadened flags,42,16.519799073106196,23.550099470201555
+asof,5,LightGBM,TF-IDF + flags,Structured + both texts + broadened flags,42,15.834201530668496,22.120156830581465

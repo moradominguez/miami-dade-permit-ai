@@ -1,0 +1,3 @@
+Scope,Rich lookup CV MAE,Frozen embedding baseline CV MAE,Change (November),Folds better,Fold changes,Change (snapshot-matched),Margin,Passes keep rule
+All permits,24.643379305139817,24.549985308578705,0.09339399656111524,3,-0.053 +0.307 +0.363 -0.002 -0.148,0.1298731973981866,0.053,False
+ALTER permits,33.91930240550699,33.770344161484836,0.14895824402214827,2,-0.169 +0.287 +0.550 -0.080 +0.157,0.17353664795107449,0.053,False

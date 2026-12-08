@@ -1,0 +1,85 @@
+{
+  "frozen_on": "2026-11-18, before any Part 4 test scoring (Oct-Dec 2025 and Jan-Mar 2026 untouched in this chat)",
+  "code": "notebooks/capstone_frozen.py (models and features), notebooks/capstone_part4_lib.py (deterministic similar-permit search)",
+  "data": {
+    "file": "miamidade_permit_data_9070608812524464777.csv",
+    "sha256": "c4468b42bf9b10437ae8768b56ad1cf36a28588d6ec8c563e2e39c20bac61224",
+    "issue_date_cut_for_july_labels": "PermitIssuedDate <= 2026-07-27 (data/july_cut.csv, sha256 70f92513...2197)",
+    "label_source_for_training_and_primary_evaluation": "November download (issued by 2026-11-05)"
+  },
+  "training_window": {
+    "applications": "2024-07-28 to 2025-09-30",
+    "labels": "November labels",
+    "permits": 82616,
+    "note": "82,284 in the July file + 332 issued Jul 28 - Nov 5, 2026"
+  },
+  "estimand": "MAE in calendar days over every ISSUED permit in the window, labels from the November download (D2). Conditional on issuance: withdrawn, denied and pending applications are not in the data.",
+  "features": {
+    "numeric": ["log_value", "value_missing", "log_sqft", "sqft_missing", "log_units", "StructureFloors", "category_count", "text_len",
+                "comments_missing", "has_master_permit", "contractor_mean_log_days", "contractor_log_n_prior", "contractor_new"],
+    "categorical_one_hot": ["PermitType", "ResidentialCommercial", "ApplicationTypeCode", "ProposedUseCode", "PrimaryCategory", "application_dayofweek"],
+    "category_codes": "binary bag of the Category1-10 codes",
+    "dropped": "application_month (D4); no workload or similar-permit features (D6); no regex flags",
+    "text": "TF-IDF (1-2 grams, min_df 10, max 5,000 terms, sublinear tf) -> TruncatedSVD 64 components (random_state 42), separately for the comments (DetailDescriptionComments, cleaned, upper case) and the category descriptions; fitted on the training rows only",
+    "preprocessing": "median imputation; one-hot with min_frequency 20 and infrequent bucket; all fitted on the training rows only"
+  },
+  "point_model": {
+    "model": "LightGBM quantile regression, alpha 0.5, on log(1 + days); prediction = max(0, exp(z) - 1)",
+    "params": {"n_estimators": 170, "learning_rate": 0.0409293594057058, "num_leaves": 223, "min_child_samples": 19,
+               "subsample": 0.7247803550911194, "subsample_freq": 1, "colsample_bytree": 0.724502112384538, "reg_lambda": 0.3883330022828307},
+    "seed": 42,
+    "cv_mae_november_labels": "23.773 (mean of 3 seeds; seed 42: 23.764), ledger P3.LightGBM.TF-IDF.Structured_+_both_texts"
+  },
+  "reference_model": {
+    "model": "Random forest regressor on log(1 + days), structured features only (no text), 200 trees",
+    "params": {"max_depth": 21, "max_features": 0.2635591653821217, "min_samples_leaf": 2},
+    "seed": 42,
+    "role": "reported alongside the point model (D5); not the headline"
+  },
+  "risk_model": {
+    "target": "more than 30 business days from application to issuance (long-processing flag; NOT the statutory clock under Fla. Stat. 553.792)",
+    "model": "Random forest classifier, 200 trees, max_depth 20, min_samples_leaf 5, structured features without application_month, no text (D7)",
+    "seed": 42
+  },
+  "range_method": {
+    "method": "CQR-A: LightGBM q0.1 and q0.9 (same params and features as the point model) refit on all training data; per permit the three predicted quantiles are sorted; range = [q0.1 - c, q0.9 + c] on log(1 + days), back-transformed and clipped at 0",
+    "correction_c": 0.026447888437474264,
+    "correction_source": "80% conformal quantile of pooled out-of-fold scores, folds 2-5, November labels, with text features (results/04_cqr_text_cv_summary.json)",
+    "nominal_level": "80%",
+    "guarantee": "none claimed (time shift and truncation break exchangeability); coverage reported as measured"
+  },
+  "baselines": {
+    "overall_median": "median days of the training window",
+    "group_median": "median by PermitType x ApplicationTypeCode in the training window; overall median if the group is unseen",
+    "similar_permit_embedding_MAIN": "median days of the 20 most similar permits ISSUED before the target's filing week (filed within 730 days; same PermitType x ApplicationTypeCode, fallback PermitType), sentence-embedding text space, deterministic search (data/04_knn_det_embedding.pkl); CV MAE 24.550 (D8)",
+    "similar_permit_tfidf_FOOTNOTE": "same, TF-IDF/SVD text space, deterministic search (data/04_knn_det_tfidf.pkl); CV MAE 24.790",
+    "missing_similar_permit_value": "filled with the training-window median"
+  },
+  "evaluation_windows": {
+    "test": "applications 2025-10-01 to 2025-12-31 (seen before: see the test-set history table, ledger HIST.test.*); scored ONCE",
+    "secondary_holdout": "applications 2026-01-01 to 2026-03-31, never scored (D3.4); permits issued by 2026-11-05; minimum follow-up 219 days; features built with the same code (contractor track record from permits issued before each filing date); scored with the SAME frozen models, not retrained"
+  },
+  "label_rules_reported": {
+    "november": "PRIMARY. Every issued permit in the window (test: minimum follow-up 309 days)",
+    "july": "continuity with October: test permits issued by 2026-07-27 (the 15,840-permit October test set). Same frozen models (trained on November labels)",
+    "within_208_days": "DIAGNOSTIC only (different, easier population): permits issued within 208 days of filing",
+    "cv_comparator_test": "CV with the frozen recipe under a 309-day snapshot rule: in fold k, training and validation labels = permits issued by (validation window end + 309 days); mean of 5 folds",
+    "cv_comparator_holdout": "same with a 219-day snapshot rule"
+  },
+  "metrics": {
+    "point": "MAE with 95% week-block bootstrap CI (whole application weeks resampled, B = 2000, seed 42, pooled over the window), median absolute error, R^2 (days), mean bias (prediction minus actual), within 30 days (%); for the point model, the RF reference and every baseline",
+    "gain": "% MAE gain of the point model over each baseline with its 95% week-block CI",
+    "range": "coverage and median width, overall, by application type (12 largest in the test window), ALTER types, and on permits the July file missed (issued after 2026-07-27)",
+    "risk": "ROC AUC, PR AUC, Brier score",
+    "subgroups": "ALTER permits (ApplicationTypeDescription starts with ALTER) reported separately for every metric",
+    "error_burden": "by application type in the test window (November labels): share of permits vs share of total absolute error of the point model",
+    "seeds": "every model seed 42; bootstrap seed 42"
+  },
+  "explanations": {
+    "method": "SHAP TreeExplainer on the frozen LightGBM q0.5 model (log(1 + days) scale) for all test permits; on the RF classifier (probability of the long-processing flag) for a random sample of 1,000 test permits (numpy default_rng(42)) plus the 3 examples",
+    "grouping": "one-hot columns summed per field; Category codes summed into one field; the 64 comment components summed into 'comment text' and the 64 category components into 'category text'",
+    "labels": "each field shown with the permit's actual value",
+    "example_rule": "One permit from each of three application types, in this order: ALTER - INTERIOR (largest type in training; alteration work, the error burden), RE-ROOF/REPAIR (second largest; repair work), NEW (largest new-construction type). ALTER - EXTERIOR (third largest) is skipped because it is the same kind of work as ALTER - INTERIOR. Within each type, draw one permit uniformly at random with numpy.random.default_rng(42) (one generator, draws in the order above) from the Oct-Dec 2025 test permits (November labels) of that type with a non-empty comment field. The draw uses no outcome, prediction or error."
+  },
+  "not_allowed_after_freeze": "no change to features, models, settings, correction, baselines, label rules or metrics after any test number is seen; any idea goes to future work"
+}
